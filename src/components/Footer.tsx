@@ -7,7 +7,7 @@ interface FooterProps {
 
 export function Footer({ onNavigate, lastSyncedAt }: FooterProps) {
   return (
-    <footer className="mx-auto max-w-[1460px] px-3 sm:px-6 pb-8 pt-6">
+    <footer className="mx-auto w-full max-w-[1680px] px-3 sm:px-5 lg:px-8 pb-8 pt-4">
       <div className="glass-card rounded-3xl px-6 py-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <div className="font-display text-base font-extrabold text-[var(--text-primary)]">

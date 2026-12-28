@@ -48,24 +48,26 @@ export function StoreHub({ strings, cart, onAddToCart, onOpenCart }: StoreHubPro
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 animate-panel-reveal">
       {/* Header & Tabs */}
-      <div className="glass-card rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div className="glass-card rounded-3xl p-5 sm:p-7 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
         <div>
           <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">
             {strings.storeTitle}
           </h1>
-          <p className="mt-1 text-sm text-[var(--text-secondary)] max-w-3xl">
+          <p className="mt-1 text-xs sm:text-sm text-[var(--text-secondary)] max-w-3xl">
             {strings.storeSubtitle}
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="skeuo-well clay-rail rounded-2xl p-1.5 flex items-center gap-1.5 overflow-x-auto shrink-0">
           <button
             type="button"
             onClick={() => setTab('all')}
-            className={`rounded-2xl px-4 py-2 text-xs font-bold cursor-pointer ${
-              tab === 'all' ? 'mint-pill-btn' : 'glass-card text-[var(--text-secondary)]'
+            className={`shrink-0 whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-bold cursor-pointer transition ${
+              tab === 'all'
+                ? 'mint-pill-btn'
+                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-white/60 dark:hover:bg-emerald-950/50'
             }`}
           >
             All ({STORE_CATALOG.length})
@@ -73,8 +75,10 @@ export function StoreHub({ strings, cart, onAddToCart, onOpenCart }: StoreHubPro
           <button
             type="button"
             onClick={() => setTab('laptop')}
-            className={`flex items-center gap-1.5 rounded-2xl px-4 py-2 text-xs font-bold cursor-pointer ${
-              tab === 'laptop' ? 'mint-pill-btn' : 'glass-card text-[var(--text-secondary)]'
+            className={`shrink-0 whitespace-nowrap flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold cursor-pointer transition ${
+              tab === 'laptop'
+                ? 'sky-pill-btn'
+                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-white/60 dark:hover:bg-emerald-950/50'
             }`}
           >
             <Laptop className="h-3.5 w-3.5" />
@@ -83,8 +87,10 @@ export function StoreHub({ strings, cart, onAddToCart, onOpenCart }: StoreHubPro
           <button
             type="button"
             onClick={() => setTab('software')}
-            className={`flex items-center gap-1.5 rounded-2xl px-4 py-2 text-xs font-bold cursor-pointer ${
-              tab === 'software' ? 'mint-pill-btn' : 'glass-card text-[var(--text-secondary)]'
+            className={`shrink-0 whitespace-nowrap flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold cursor-pointer transition ${
+              tab === 'software'
+                ? 'violet-pill-btn'
+                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-white/60 dark:hover:bg-emerald-950/50'
             }`}
           >
             <PackageCheck className="h-3.5 w-3.5" />
@@ -93,7 +99,7 @@ export function StoreHub({ strings, cart, onAddToCart, onOpenCart }: StoreHubPro
           <button
             type="button"
             onClick={onOpenCart}
-            className="flex items-center gap-2 rounded-2xl border border-emerald-500/35 bg-emerald-500/12 px-4 py-2 text-xs font-bold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 cursor-pointer"
+            className="gold-pill-btn shrink-0 whitespace-nowrap flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold cursor-pointer"
           >
             <ShoppingBag className="h-3.5 w-3.5" />
             <span>
@@ -207,7 +213,7 @@ export function StoreHub({ strings, cart, onAddToCart, onOpenCart }: StoreHubPro
       </section>
 
       {/* Catalog Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-5">
         {filtered.map((item) => {
           const inCartQty = cart.find((c) => c.item.id === item.id)?.qty || 0;
           return (

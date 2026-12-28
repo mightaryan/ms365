@@ -157,17 +157,22 @@ export function TenantSetupStudio({ articles, strings }: TenantSetupStudioProps)
   });
 
   return (
-    <div className="space-y-6">
-      {/* Studio Banner with Cute 3D Isometric Tenant Artwork */}
-      <section className="glass-card rounded-[2rem] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        <div className="lg:col-span-8 space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/12 border border-emerald-500/25 px-3.5 py-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
-            <Server className="h-3.5 w-3.5" /> ms365.help IT Admin Onboarding Suite • {articles.length} Crawled Articles
+    <div className="space-y-6 animate-panel-reveal">
+      {/* Compact Balanced Studio Banner — Zero Dead Space */}
+      <section className="glass-card rounded-3xl p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div className="lg:col-span-7 space-y-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="sky-accent-badge inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold">
+              <Server className="h-3.5 w-3.5" /> ms365.help Onboarding Suite
+            </span>
+            <span className="gold-accent-badge inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-extrabold">
+              {articles.length} Live Articles Indexed
+            </span>
           </div>
           <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">
             {strings.tenantTitle}
           </h1>
-          <p className="text-sm text-[var(--text-secondary)] max-w-3xl">
+          <p className="text-sm text-[var(--text-secondary)]">
             {strings.tenantSubtitle}
           </p>
 
@@ -175,46 +180,65 @@ export function TenantSetupStudio({ articles, strings }: TenantSetupStudioProps)
             <button
               type="button"
               onClick={() => setTab('wizard')}
-              className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-bold cursor-pointer ${
-                tab === 'wizard' ? 'mint-pill-btn' : 'glass-card text-[var(--text-secondary)]'
+              className={`flex items-center gap-2 rounded-2xl px-4 py-2 text-xs font-bold cursor-pointer ${
+                tab === 'wizard' ? 'mint-pill-btn' : 'skeuo-well text-[var(--text-secondary)]'
               }`}
             >
               <ShieldCheck className="h-4 w-4" />
-              Tenant Wizard &amp; PS1 Builder ({completedTasks.length}/{totalWizardTasks})
+              Tenant Wizard &amp; PS1 ({completedTasks.length}/{totalWizardTasks})
             </button>
             <button
               type="button"
               onClick={() => setTab('dns')}
-              className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-bold cursor-pointer ${
-                tab === 'dns' ? 'mint-pill-btn' : 'glass-card text-[var(--text-secondary)]'
+              className={`flex items-center gap-2 rounded-2xl px-4 py-2 text-xs font-bold cursor-pointer ${
+                tab === 'dns' ? 'sky-pill-btn' : 'skeuo-well text-[var(--text-secondary)]'
               }`}
             >
               <Globe className="h-4 w-4" />
-              DNS &amp; Mail Security Generator
+              DNS &amp; Mail Security
             </button>
             <button
               type="button"
               onClick={() => setTab('articles')}
-              className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-bold cursor-pointer ${
-                tab === 'articles' ? 'mint-pill-btn' : 'glass-card text-[var(--text-secondary)]'
+              className={`flex items-center gap-2 rounded-2xl px-4 py-2 text-xs font-bold cursor-pointer ${
+                tab === 'articles' ? 'gold-pill-btn' : 'skeuo-well text-[var(--text-secondary)]'
               }`}
             >
               <BookOpen className="h-4 w-4" />
-              200+ Tenant &amp; Admin Articles ({articles.length})
+              All Tenant Guides ({articles.length})
             </button>
           </div>
         </div>
 
-        <div className="lg:col-span-4 flex justify-center">
-          <div className="relative rounded-3xl overflow-hidden border border-emerald-500/25 shadow-xl shadow-emerald-500/15 max-w-[280px] bg-white/75 dark:bg-emerald-950/50">
-            <img
-              src="/images/tenant-shield.jpg"
-              alt="3D Microsoft 365 Tenant Setup Shield & Cloud Infrastructure"
-              className="w-full h-48 object-cover"
-            />
-            <div className="p-3 flex items-center justify-between text-[11px] font-bold text-[var(--text-primary)]">
-              <span>Zero-to-Production Tenant</span>
+        <div className="lg:col-span-5 skeuo-well rounded-3xl p-4 flex flex-col sm:flex-row items-center gap-4">
+          <img
+            src="/images/tenant-shield.jpg"
+            alt="3D Microsoft 365 Tenant Setup Shield & Cloud Infrastructure"
+            className="w-full sm:w-44 h-40 rounded-2xl object-cover shrink-0 shadow-md"
+          />
+          <div className="flex-1 w-full space-y-2.5">
+            <div className="flex items-center justify-between text-xs font-extrabold text-[var(--text-primary)]">
+              <span>Tenant Readiness</span>
               <span className="font-mono text-emerald-600 dark:text-emerald-300">{progressPct}%</span>
+            </div>
+            <div className="h-2.5 w-full rounded-full bg-emerald-500/15 overflow-hidden">
+              <div
+                className="h-full bg-gradient-to-r from-emerald-500 via-teal-500 to-sky-500 transition-all duration-300"
+                style={{ width: `${progressPct}%` }}
+              />
+            </div>
+            <div className="space-y-1 text-[11px] text-[var(--text-secondary)]">
+              {TENANT_SETUP_PHASES.slice(0, 4).map((p) => {
+                const phaseDone = p.tasks.filter((t) => completedTasks.includes(t.id)).length;
+                return (
+                  <div key={p.id} className="flex items-center justify-between gap-2">
+                    <span className="truncate">P{p.phaseNumber}: {p.title.split(',')[0]}</span>
+                    <span className="font-mono font-bold text-emerald-700 dark:text-emerald-300 shrink-0">
+                      {phaseDone}/{p.tasks.length}
+                    </span>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -509,7 +533,7 @@ export function TenantSetupStudio({ articles, strings }: TenantSetupStudioProps)
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4">
             {filteredArticles.slice(0, visibleCount).map((art) => (
               <a
                 key={art.uid}

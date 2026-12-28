@@ -260,14 +260,14 @@ export function ITToolsHub({ strings }: { strings: UIStrings }) {
   const azureUsableIps = Math.max(0, totalIps - 5);
 
   const toolsTabs = [
-    { id: 'tenantid', label: 'WhatIsMyTenantID', icon: Fingerprint },
-    { id: 'myip', label: 'MyIP & Conditional Access', icon: Globe },
-    { id: 'network', label: 'M365 Network Test', icon: Network },
-    { id: 'dns', label: 'Live MX / SPF / DKIM', icon: Server },
-    { id: 'jwt', label: 'Entra JWT Decoder', icon: KeyRound },
-    { id: 'vault', label: 'Script, KQL & Copilot Vault', icon: Terminal },
-    { id: 'rbac', label: 'Least-Privilege RBAC Finder', icon: ShieldCheck },
-    { id: 'utilities', label: 'CIDR, GUID & Portals', icon: Wrench },
+    { id: 'tenantid', label: 'WhatIsMyTenantID', sub: 'Entra GUID Lookup', icon: Fingerprint },
+    { id: 'myip', label: 'MyIP & Named CIDR', sub: 'Conditional Access IP', icon: Globe },
+    { id: 'network', label: 'M365 Network Test', sub: '8 Endpoint Latency', icon: Network },
+    { id: 'dns', label: 'Live MX / SPF / DKIM', sub: 'Mail Health Audit', icon: Server },
+    { id: 'jwt', label: 'Entra JWT Decoder', sub: 'Local Claims Reader', icon: KeyRound },
+    { id: 'vault', label: 'Scripts, KQL & Copilot', sub: '17 Ready Recipes', icon: Terminal },
+    { id: 'rbac', label: 'Least-Privilege RBAC', sub: 'Zero Trust Role Guide', icon: ShieldCheck },
+    { id: 'utilities', label: 'CIDR, GUID & Portals', sub: 'Subnet & Admin Links', icon: Wrench },
   ] as const;
 
   const vaultCategories = ['All', ...Array.from(new Set(AUTOMATION_VAULT.map((v) => v.category)))];
@@ -289,44 +289,57 @@ export function ITToolsHub({ strings }: { strings: UIStrings }) {
   );
 
   return (
-    <div className="space-y-6">
-      {/* Header & Tool Navigation */}
-      <div className="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div>
-            <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/12 border border-emerald-500/25 px-3.5 py-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
-              <Wrench className="h-3.5 w-3.5" /> ms365.help Daily Microsoft IT Admin &amp; Network Toolkit
-            </div>
-            <h1 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">
-              Microsoft IT Tools Hub (TenantID, MyIP, NetworkTest, DNS &amp; JWT)
-            </h1>
-            <p className="mt-1 text-sm text-[var(--text-secondary)] max-w-3xl">
-              Live OpenID Tenant ID lookup, public IP &amp; Named Location CIDR helper, real-time Microsoft cloud endpoint latency tester, DNS/SPF/DKIM/DMARC inspector, local Entra JWT decoder, Azure VNet CIDR calculator, and 1-click Admin Portals.
-            </p>
+    <div className="space-y-5 animate-panel-reveal">
+      {/* Compact Header Strip */}
+      <div className="glass-card rounded-3xl px-5 py-4 sm:px-7 sm:py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="sky-accent-badge inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 text-[11px] font-bold">
+              <Wrench className="h-3 w-3" /> ms365.help Daily Toolkit
+            </span>
+            <span className="gold-accent-badge inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold">
+              Live APIs + Zero-Trust Utilities
+            </span>
           </div>
+          <h1 className="mt-1.5 font-display text-xl sm:text-2xl font-extrabold text-[var(--text-primary)]">
+            Microsoft IT Tools Hub &amp; Live Diagnostics
+          </h1>
         </div>
+        <p className="text-xs text-[var(--text-secondary)] max-w-xl">
+          Live OpenID Tenant ID lookup, public IP &amp; Named Location CIDR helper, real-time M365 connectivity probes, live MX/SPF/DKIM audit, local JWT decoder, PowerShell/KQL vault, and RBAC role finder.
+        </p>
+      </div>
 
-        <div className="flex flex-wrap gap-2">
+      {/* Split Workbench: Left Tool Rail + Right Active Live Workspace */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <aside className="lg:col-span-3 glass-card rounded-3xl p-2.5 flex lg:flex-col gap-1.5 overflow-x-auto lg:sticky lg:top-20">
           {toolsTabs.map((t) => {
             const Icon = t.icon;
+            const active = activeTool === t.id;
             return (
               <button
                 key={t.id}
                 type="button"
                 onClick={() => setActiveTool(t.id)}
-                className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-bold cursor-pointer transition ${
-                  activeTool === t.id
+                className={`flex shrink-0 lg:w-full items-center gap-3 rounded-2xl px-3.5 py-2.5 text-left transition cursor-pointer ${
+                  active
                     ? 'mint-pill-btn'
-                    : 'glass-card text-[var(--text-secondary)] hover:border-emerald-500/45'
+                    : 'hover:bg-emerald-500/8 text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
-                <Icon className="h-3.5 w-3.5" />
-                <span>{t.label}</span>
+                <Icon className="h-4 w-4 shrink-0" />
+                <div className="min-w-0">
+                  <div className="text-xs font-bold whitespace-nowrap lg:whitespace-normal">{t.label}</div>
+                  <div className={`text-[10px] hidden lg:block ${active ? 'text-white/85' : 'text-[var(--text-muted)]'}`}>
+                    {t.sub}
+                  </div>
+                </div>
               </button>
             );
           })}
-        </div>
-      </div>
+        </aside>
+
+        <div className="lg:col-span-9 space-y-5 min-w-0">
 
       {/* TOOL 1: WHAT IS MY TENANT ID */}
       {activeTool === 'tenantid' && (
@@ -1039,8 +1052,8 @@ export function ITToolsHub({ strings }: { strings: UIStrings }) {
               type="text"
               value={rbacQuery}
               onChange={(e) => setRbacQuery(e.target.value)}
-              placeholder="Search task (e.g., Key Vault, password, billing)..."
-              className="skeuo-well w-full md:w-72 rounded-2xl px-4 py-2 text-xs text-[var(--text-primary)]"
+              placeholder="Search role (Key Vault, MFA, billing)..."
+              className="skeuo-well w-full md:w-88 rounded-2xl px-4 py-2.5 text-xs text-[var(--text-primary)]"
             />
           </div>
 
@@ -1061,6 +1074,8 @@ export function ITToolsHub({ strings }: { strings: UIStrings }) {
           </div>
         </section>
       )}
+        </div>
+      </div>
     </div>
   );
 }

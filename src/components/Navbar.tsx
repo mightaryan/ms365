@@ -69,40 +69,34 @@ export function Navbar({
   const currentLang = LANGUAGES.find((l) => l.code === lang) || LANGUAGES[0];
 
   return (
-    <header className="sticky top-3 z-40 mx-auto max-w-[1460px] px-3 sm:px-6">
-      <div className="glass-card-strong rounded-2xl px-3 py-2.5 sm:px-5">
-        <div className="flex flex-wrap items-center justify-between gap-2.5">
-          {/* MS365.help Brand Logo */}
+    <header className="sticky top-2.5 z-40 w-full px-3 sm:px-5 lg:px-8">
+      <div className="glass-card-strong mx-auto max-w-[1680px] rounded-2xl px-2.5 py-2 sm:px-4 lg:px-5">
+        {/* Always Single-Row Desktop Bar (lg+), Clean Compact Top + Scrollable Strip on Mobile/Tablet (<lg) */}
+        <div className="flex items-center justify-between gap-1.5 sm:gap-2 lg:gap-3">
+          {/* Brand Logo */}
           <button
             type="button"
             onClick={() => onSelectSection('overview')}
-            className="flex items-center gap-2.5 text-left group cursor-pointer"
+            className="flex items-center gap-2 sm:gap-2.5 shrink-0 text-left group cursor-pointer"
           >
-            <div className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 via-teal-500 to-sky-600 shadow-lg shadow-emerald-500/30 transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3">
-              <div className="grid grid-cols-2 gap-1">
-                <span className="h-2.5 w-2.5 rounded-[3px] bg-rose-200/95" />
-                <span className="h-2.5 w-2.5 rounded-[3px] bg-emerald-200/95" />
-                <span className="h-2.5 w-2.5 rounded-[3px] bg-sky-200/95" />
-                <span className="h-2.5 w-2.5 rounded-[3px] bg-amber-200/95" />
+            <div className="relative flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 via-teal-500 to-sky-600 shadow-md shadow-emerald-500/25 transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3">
+              <div className="grid grid-cols-2 gap-0.5">
+                <span className="h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-[2px] bg-rose-200" />
+                <span className="h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-[2px] bg-emerald-200" />
+                <span className="h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-[2px] bg-sky-200" />
+                <span className="h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-[2px] bg-amber-200" />
               </div>
             </div>
-            <div>
-              <div className="flex items-center gap-1.5">
-                <span className="font-display text-lg font-extrabold tracking-tight text-[var(--text-primary)]">
-                  ms365<span className="text-emerald-500">.help</span>
-                </span>
-                <span className="hidden 2xl:inline-block rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-300">
-                  Suite
-                </span>
-              </div>
-              <p className="text-[11px] font-medium text-[var(--text-muted)] hidden 2xl:block">
-                {strings.brandSubtitle}
-              </p>
-            </div>
+            <span className="font-display text-sm sm:text-lg font-extrabold tracking-tight text-[var(--text-primary)] whitespace-nowrap">
+              ms365<span className="text-emerald-500">.help</span>
+            </span>
           </button>
 
-          {/* Desktop Navigation Pills */}
-          <nav className="hidden xl:flex items-center gap-0.5 rounded-xl bg-emerald-500/6 p-1 border border-emerald-500/12">
+          {/* Reflexive Desktop Single-Row Navigation (lg+ fits cleanly without wrapping!) */}
+          <nav
+            aria-label="Primary Navigation"
+            className="hidden lg:flex flex-1 items-center justify-center gap-0.5 min-w-0 overflow-x-auto no-scrollbar rounded-xl skeuo-well px-1.5 py-1"
+          >
             {navItems.map((item) => {
               const Icon = item.icon;
               const active = activeSection === item.id;
@@ -111,38 +105,39 @@ export function Navbar({
                   key={item.id}
                   type="button"
                   onClick={() => onSelectSection(item.id)}
-                  className={`flex items-center gap-1 rounded-lg px-2 2xl:px-2.5 py-1.5 text-[11px] 2xl:text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                  className={`flex items-center gap-1.5 rounded-lg px-2 xl:px-2.5 2xl:px-3 py-1.5 text-[11px] xl:text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                     active
                       ? 'mint-pill-btn'
                       : 'text-[var(--text-secondary)] hover:bg-emerald-500/10 hover:text-[var(--text-primary)]'
                   }`}
                 >
-                  <Icon className="h-3.5 w-3.5 shrink-0 hidden 2xl:inline" />
+                  <Icon className="h-3.5 w-3.5 shrink-0 hidden xl:inline" />
                   <span>{item.label}</span>
                 </button>
               );
             })}
           </nav>
 
-          {/* Action Controls */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          {/* Right Action Cluster (Never wraps) */}
+          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
             <button
               type="button"
               onClick={onOpenSearch}
-              className="flex items-center gap-1.5 rounded-xl border border-emerald-500/20 bg-white/60 dark:bg-emerald-950/40 px-2.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:border-emerald-500/45 transition cursor-pointer"
-              title="Search (Ctrl+K)"
+              className="skeuo-well flex items-center gap-1.5 rounded-xl px-2 sm:px-2.5 py-1.5 text-xs font-semibold text-[var(--text-secondary)] hover:border-emerald-500/45 transition cursor-pointer"
+              title="Search Everything (Ctrl+K)"
+              aria-label="Global Search"
             >
-              <Search className="h-3.5 w-3.5 text-emerald-500" />
-              <span className="hidden 2xl:inline max-w-[120px] truncate">{strings.searchPlaceholder}</span>
-              <kbd className="hidden 2xl:inline-block rounded bg-emerald-500/10 px-1.5 py-0.5 font-mono text-[10px] text-emerald-600 dark:text-emerald-300">
-                Ctrl+K
+              <Search className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+              <span className="hidden 2xl:inline text-[11px]">Search</span>
+              <kbd className="hidden 2xl:inline-block rounded bg-emerald-500/12 px-1.5 py-0.5 font-mono text-[10px] text-emerald-700 dark:text-emerald-300">
+                ⌘K
               </kbd>
             </button>
 
             <button
               type="button"
               onClick={onOpenAutopilot}
-              className="flex items-center gap-1.5 rounded-xl border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-2 text-xs font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 transition cursor-pointer"
+              className="flex items-center gap-1 sm:gap-1.5 rounded-xl border border-emerald-500/25 bg-emerald-500/12 px-2 sm:px-2.5 py-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 transition cursor-pointer"
               title={strings.autopilotLabel}
             >
               {isSyncing ? (
@@ -153,7 +148,7 @@ export function Navbar({
                 </span>
               )}
               <Cpu className="h-3.5 w-3.5 hidden sm:inline" />
-              <span className="hidden sm:inline">
+              <span className="font-mono text-[11px]">
                 {liveFeedsCount}/{totalFeedsCount}
               </span>
             </button>
@@ -163,10 +158,10 @@ export function Navbar({
               <button
                 type="button"
                 onClick={() => setLangOpen((v) => !v)}
-                className="flex items-center gap-1 rounded-xl border border-emerald-500/20 bg-white/60 dark:bg-emerald-950/40 px-2.5 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-emerald-500/45 transition cursor-pointer"
+                className="skeuo-well flex items-center gap-1 rounded-xl px-2 sm:px-2.5 py-1.5 text-xs font-bold text-[var(--text-primary)] hover:border-emerald-500/45 transition cursor-pointer"
                 aria-label="Select Language"
               >
-                <Globe className="h-3.5 w-3.5 text-emerald-500" />
+                <Globe className="h-3.5 w-3.5 text-sky-500" />
                 <span>{currentLang.code.toUpperCase()}</span>
               </button>
 
@@ -206,24 +201,22 @@ export function Navbar({
             <button
               type="button"
               onClick={onToggleTheme}
-              className="flex items-center gap-1.5 rounded-xl border border-emerald-500/20 bg-white/60 dark:bg-emerald-950/40 px-2.5 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-emerald-500/45 transition cursor-pointer"
+              className="skeuo-well flex items-center gap-1.5 rounded-xl px-2 sm:px-2.5 py-1.5 text-xs font-bold text-[var(--text-primary)] hover:border-amber-500/50 transition cursor-pointer"
               title={theme === 'light' ? strings.darkMode : strings.lightMode}
+              aria-label="Toggle Light or Dark Theme"
             >
               {theme === 'light' ? (
-                <Moon className="h-3.5 w-3.5 text-emerald-600" />
+                <Moon className="h-3.5 w-3.5 text-amber-600" />
               ) : (
-                <Sun className="h-3.5 w-3.5 text-emerald-300" />
+                <Sun className="h-3.5 w-3.5 text-amber-300" />
               )}
-              <span className="hidden 2xl:inline">
-                {theme === 'light' ? strings.lightMode : strings.darkMode}
-              </span>
             </button>
 
             {cartCount > 0 && (
               <button
                 type="button"
                 onClick={onOpenCart}
-                className="mint-pill-btn flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold cursor-pointer"
+                className="gold-pill-btn flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-xs font-bold cursor-pointer"
               >
                 <ShoppingBag className="h-3.5 w-3.5" />
                 <span>{cartCount}</span>
@@ -232,8 +225,11 @@ export function Navbar({
           </div>
         </div>
 
-        {/* Mobile / Tablet Nav Strip */}
-        <nav className="mt-2.5 flex xl:hidden items-center gap-1.5 overflow-x-auto pb-1">
+        {/* Mobile & Small Tablet Scrollable Navigation Strip (< lg) */}
+        <nav
+          aria-label="Mobile Navigation"
+          className="mt-2 flex lg:hidden items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"
+        >
           {navItems.map((item) => {
             const Icon = item.icon;
             const active = activeSection === item.id;
@@ -242,10 +238,10 @@ export function Navbar({
                 key={item.id}
                 type="button"
                 onClick={() => onSelectSection(item.id)}
-                className={`flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                className={`flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
                   active
                     ? 'mint-pill-btn'
-                    : 'bg-emerald-500/8 text-[var(--text-secondary)] hover:bg-emerald-500/15'
+                    : 'skeuo-well text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />

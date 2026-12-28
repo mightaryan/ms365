@@ -124,35 +124,35 @@ export function ServiceHealthHub({ items, strings }: ServiceHealthHubProps) {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="glass-card rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+    <div className="space-y-5 animate-panel-reveal">
+      <div className="glass-card rounded-3xl p-5 sm:p-7 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
         <div>
           <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">
             {strings.healthTitle}
           </h1>
-          <p className="mt-1.5 text-sm text-[var(--text-secondary)] max-w-3xl">
+          <p className="mt-1 text-xs sm:text-sm text-[var(--text-secondary)] max-w-3xl">
             {strings.healthSubtitle}
           </p>
         </div>
 
-        {/* Filter Pills */}
-        <div className="flex flex-wrap gap-2">
+        {/* Filter Pills inside Recessed Clay Segmented Control */}
+        <div className="skeuo-well clay-rail rounded-2xl p-1.5 flex items-center gap-1.5 overflow-x-auto shrink-0">
           {(
             [
-              { id: 'all', label: `${strings.filterAll} (${counts.all})` },
-              { id: 'incident', label: `${strings.filterIncidents} (${counts.incident})` },
-              { id: 'advisory', label: `${strings.filterAdvisories} (${counts.advisory})` },
-              { id: 'degradation', label: `${strings.filterDegradations} (${counts.degradation})` },
+              { id: 'all', label: `${strings.filterAll} (${counts.all})`, activeClass: 'mint-pill-btn' },
+              { id: 'incident', label: `${strings.filterIncidents} (${counts.incident})`, activeClass: 'gold-pill-btn' },
+              { id: 'advisory', label: `${strings.filterAdvisories} (${counts.advisory})`, activeClass: 'sky-pill-btn' },
+              { id: 'degradation', label: `${strings.filterDegradations} (${counts.degradation})`, activeClass: 'violet-pill-btn' },
             ] as const
           ).map((f) => (
             <button
               key={f.id}
               type="button"
               onClick={() => setFilter(f.id)}
-              className={`rounded-2xl px-4 py-2 text-xs font-bold transition cursor-pointer ${
+              className={`shrink-0 whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-bold transition cursor-pointer ${
                 filter === f.id
-                  ? 'mint-pill-btn'
-                  : 'glass-card text-[var(--text-secondary)] hover:border-emerald-500/45'
+                  ? f.activeClass
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-white/60 dark:hover:bg-emerald-950/50'
               }`}
             >
               {f.label}
@@ -162,7 +162,7 @@ export function ServiceHealthHub({ items, strings }: ServiceHealthHubProps) {
       </div>
 
       {/* Workload Health Cards Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3 gap-5">
         {filtered.map((item) => {
           const badgeIcon =
             item.kind === 'incident' ? (
@@ -221,15 +221,15 @@ export function ServiceHealthHub({ items, strings }: ServiceHealthHubProps) {
 
               {/* Admin Action + ETA */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="rounded-2xl border border-emerald-500/15 bg-white/50 dark:bg-emerald-950/30 p-3.5">
+                <div className="skeuo-well rounded-2xl p-3.5">
                   <div className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
                     {strings.adminActionLabel}
                   </div>
                   <p className="mt-1 text-xs text-[var(--text-secondary)]">{item.adminAction}</p>
                 </div>
 
-                <div className="rounded-2xl border border-emerald-500/15 bg-white/50 dark:bg-emerald-950/30 p-3.5">
-                  <div className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                <div className="skeuo-well rounded-2xl p-3.5">
+                  <div className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
                     <Clock className="h-3 w-3" />
                     <span>{strings.etaLabel}</span>
                   </div>
@@ -368,11 +368,11 @@ export function ServiceHealthHub({ items, strings }: ServiceHealthHubProps) {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4">
           {filteredErrors.map((err) => (
             <div
               key={err.code}
-              className="rounded-2xl border border-emerald-500/18 bg-white/60 dark:bg-emerald-950/35 p-4 space-y-2.5"
+              className="skeuo-well rounded-2xl p-4 space-y-2.5"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="rounded-lg bg-rose-500/12 border border-rose-500/25 px-2.5 py-0.5 font-mono text-xs font-extrabold text-rose-600 dark:text-rose-300">

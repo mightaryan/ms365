@@ -34,8 +34,8 @@ export function OverviewDashboard({
   onOpenAutopilot,
 }: OverviewDashboardProps) {
   const activeIncidents = snapshot.health.filter((h) => h.kind !== 'healthy');
-  const freshJobs = snapshot.jobs.items.filter((j) => j.within24h).slice(0, 4);
-  const topNews = snapshot.news.slice(0, 6);
+  const freshJobs = snapshot.jobs.items.filter((j) => j.within24h).slice(0, 5);
+  const topNews = snapshot.news.slice(0, 8);
   const tenantCount = snapshot.tenantArticles?.length || 0;
   const totalIndexedItems =
     tenantCount +
@@ -91,11 +91,14 @@ export function OverviewDashboard({
   const productShowcases = [
     {
       title: 'IT Admin Tenant Setup Studio',
-      desc: 'Step-by-step M365 checklist, SPF/DKIM/DMARC DNS generator, PowerShell builder & 240+ crawled guides.',
+      desc: 'Step-by-step M365 checklist, SPF/DKIM/DMARC DNS generator, PowerShell builder & 500+ crawled guides.',
       img: '/images/tenant-shield.jpg',
       cta: 'Open Tenant Studio',
       section: 'tenant' as SectionId,
       logo: 'entra' as const,
+      badge: 'Onboarding',
+      badgeClass: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25',
+      ctaClass: 'text-emerald-600 dark:text-emerald-400',
     },
     {
       title: 'Copilot AI & Microsoft Newsroom',
@@ -104,6 +107,9 @@ export function OverviewDashboard({
       cta: 'Explore AI & News',
       section: 'news' as SectionId,
       logo: 'copilot' as const,
+      badge: 'Copilot + AI',
+      badgeClass: 'violet-accent-badge',
+      ctaClass: 'text-violet-600 dark:text-violet-300',
     },
     {
       title: 'Surface Copilot+ PC & M365 Store',
@@ -112,6 +118,9 @@ export function OverviewDashboard({
       cta: 'Visit Store Hub',
       section: 'store' as SectionId,
       logo: 'surface' as const,
+      badge: 'Hardware + SKUs',
+      badgeClass: 'gold-accent-badge',
+      ctaClass: 'text-amber-600 dark:text-amber-300',
     },
     {
       title: '3D Solutions Architect Academy',
@@ -120,15 +129,18 @@ export function OverviewDashboard({
       cta: 'Launch 3D Academy',
       section: 'academy' as SectionId,
       logo: 'azure' as const,
+      badge: '18 3D Labs',
+      badgeClass: 'sky-accent-badge',
+      ctaClass: 'text-sky-600 dark:text-sky-300',
     },
   ];
 
   return (
-    <div className="space-y-8 animate-panel-reveal">
-      {/* 3D Minty Glass + Golden Skeuomorphic Hero */}
-      <section className="glass-card rounded-[2rem] p-5 sm:p-8 lg:p-10 relative overflow-hidden">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-6 space-y-5">
+    <div className="space-y-6 animate-panel-reveal">
+      {/* 3D Minty Clay + Multi-Hue Hero */}
+      <section className="glass-card rounded-[2rem] p-5 sm:p-7 lg:p-8 relative overflow-hidden">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div className="lg:col-span-6 space-y-4">
             <div className="flex flex-wrap items-center gap-2">
               <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/12 px-3.5 py-1.5 text-[11px] font-bold tracking-wider text-emerald-700 dark:text-emerald-300">
                 <Cpu className="h-3.5 w-3.5 text-emerald-500" />
@@ -191,9 +203,9 @@ export function OverviewDashboard({
               <button
                 type="button"
                 onClick={() => onNavigate('academy')}
-                className="glass-card flex items-center gap-2 rounded-2xl px-4 py-3 text-sm font-bold text-[var(--text-primary)] hover:border-emerald-500/45 cursor-pointer"
+                className="sky-pill-btn flex items-center gap-2 rounded-2xl px-4 py-3 text-sm font-bold cursor-pointer"
               >
-                <Box className="h-4 w-4 text-emerald-500" />
+                <Box className="h-4 w-4" />
                 <span>{strings.heroCtaAcademy}</span>
               </button>
 
@@ -209,7 +221,7 @@ export function OverviewDashboard({
               <button
                 type="button"
                 onClick={onOpenAutopilot}
-                className="rounded-2xl border border-emerald-500/20 bg-emerald-500/8 px-4 py-3 text-xs font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/15 transition cursor-pointer"
+                className="violet-accent-badge rounded-2xl px-4 py-3 text-xs font-extrabold hover:brightness-95 transition cursor-pointer"
               >
                 {snapshot.meta.liveFeedsCount}/{snapshot.meta.totalFeedsCount} Live Feeds
               </button>
@@ -232,14 +244,17 @@ export function OverviewDashboard({
             className="glass-card glass-3d-hover rounded-3xl overflow-hidden text-left cursor-pointer flex flex-col justify-between group"
           >
             <div>
-              <div className="relative h-40 w-full overflow-hidden bg-emerald-50 dark:bg-emerald-950/60">
+              <div className="relative h-36 sm:h-40 w-full overflow-hidden bg-emerald-50 dark:bg-emerald-950/60">
                 <img
                   src={card.img}
                   alt={card.title}
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <span className="absolute top-3 left-3 flex h-8 w-8 items-center justify-center rounded-xl bg-white/90 dark:bg-emerald-950/90 border border-emerald-500/25 shadow-sm">
+                <span className="absolute top-3 left-3 flex h-8 w-8 items-center justify-center rounded-xl bg-white/95 dark:bg-emerald-950/90 border border-emerald-500/25 shadow-sm">
                   <MsProductLogo product={card.logo} size={20} />
+                </span>
+                <span className={`absolute top-3 right-3 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold ${card.badgeClass}`}>
+                  {card.badge}
                 </span>
               </div>
               <div className="p-4 space-y-1.5">
@@ -249,7 +264,7 @@ export function OverviewDashboard({
                 <p className="text-xs text-[var(--text-secondary)] leading-relaxed">{card.desc}</p>
               </div>
             </div>
-            <div className="px-4 pb-4 flex items-center justify-between text-xs font-bold text-emerald-600 dark:text-emerald-400">
+            <div className={`px-4 pb-4 flex items-center justify-between text-xs font-bold ${card.ctaClass}`}>
               <span>{card.cta}</span>
               <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
             </div>
@@ -429,35 +444,45 @@ export function OverviewDashboard({
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-            {topNews.map((n) => (
-              <a
-                key={n.id}
-                href={n.url}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-2xl border border-emerald-500/15 bg-white/60 dark:bg-emerald-950/35 p-4 hover:border-emerald-500/45 transition flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center gap-2">
-                    <MsProductLogo product={n.productKey || inferProductLogo(`${n.title} ${n.category}`)} size={20} />
-                    <span className="inline-block rounded-full bg-emerald-500/12 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
-                      {n.category}
-                    </span>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            {topNews.map((n, idx) => {
+              const badgeStyle =
+                idx % 4 === 1
+                  ? 'violet-accent-badge'
+                  : idx % 4 === 2
+                  ? 'sky-accent-badge'
+                  : idx % 4 === 3
+                  ? 'gold-accent-badge'
+                  : 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20';
+              return (
+                <a
+                  key={n.id}
+                  href={n.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="skeuo-well rounded-2xl p-4 hover:border-amber-500/45 transition flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <MsProductLogo product={n.productKey || inferProductLogo(`${n.title} ${n.category}`)} size={20} />
+                      <span className={`inline-block rounded-full px-2.5 py-0.5 text-[10px] font-bold truncate ${badgeStyle}`}>
+                        {n.category}
+                      </span>
+                    </div>
+                    <h3 className="mt-2.5 text-xs font-bold text-[var(--text-primary)] line-clamp-2">
+                      {n.title}
+                    </h3>
+                    <p className="mt-1.5 text-[11px] text-[var(--text-secondary)] line-clamp-3">
+                      {n.summary}
+                    </p>
                   </div>
-                  <h3 className="mt-2 text-xs font-bold text-[var(--text-primary)] line-clamp-2">
-                    {n.title}
-                  </h3>
-                  <p className="mt-1.5 text-[11px] text-[var(--text-secondary)] line-clamp-3">
-                    {n.summary}
-                  </p>
-                </div>
-                <div className="mt-3 flex items-center justify-between text-[10px] text-[var(--text-muted)]">
-                  <span>{new Date(n.publishedAt).toLocaleDateString()}</span>
-                  <ExternalLink className="h-3 w-3 text-emerald-500" />
-                </div>
-              </a>
-            ))}
+                  <div className="mt-3 flex items-center justify-between text-[10px] text-[var(--text-muted)]">
+                    <span>{new Date(n.publishedAt).toLocaleDateString()}</span>
+                    <ExternalLink className="h-3 w-3 text-emerald-500" />
+                  </div>
+                </a>
+              );
+            })}
           </div>
         </section>
       )}

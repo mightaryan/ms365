@@ -20,6 +20,7 @@ export default defineConfig({
         manualChunks: {
           three: ['three'],
           react: ['react', 'react-dom'],
+          icons: ['lucide-react'],
         },
       },
     },

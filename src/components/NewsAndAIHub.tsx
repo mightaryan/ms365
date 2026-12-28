@@ -23,11 +23,11 @@ export function NewsAndAIHub({ news, strings }: NewsAndAIHubProps) {
   });
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 animate-panel-reveal">
       {/* Cute 3D Product & AI Showcase Banner */}
-      <section className="glass-card rounded-[2rem] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <section className="glass-card rounded-[2rem] p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
         <div className="lg:col-span-7 space-y-3">
-          <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/12 border border-emerald-500/25 px-3.5 py-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
+          <div className="violet-accent-badge inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-[11px] font-extrabold">
             <Sparkles className="h-3.5 w-3.5" /> {news.length} Live Microsoft, Copilot AI &amp; Product Stories Synced
           </div>
           <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">
@@ -76,28 +76,45 @@ export function NewsAndAIHub({ news, strings }: NewsAndAIHubProps) {
         </div>
       </section>
 
-      {/* Category Filter Pills */}
-      <div className="flex flex-wrap items-center gap-2">
-        {categories.map((cat) => (
-          <button
-            key={cat}
-            type="button"
-            onClick={() => setCategoryFilter(cat)}
-            className={`rounded-2xl px-4 py-2 text-xs font-bold cursor-pointer ${
-              categoryFilter === cat
-                ? 'mint-pill-btn'
-                : 'glass-card text-[var(--text-secondary)] hover:border-emerald-500/40'
-            }`}
-          >
-            {cat}
-          </button>
-        ))}
+      {/* Reflexive Single-Row Scrollable Clay Category Rail */}
+      <div className="skeuo-well clay-rail rounded-2xl p-2 flex items-center gap-1.5 overflow-x-auto">
+        {categories.map((cat) => {
+          const isActive = categoryFilter === cat;
+          const activeClass = /ai|copilot/i.test(cat)
+            ? 'violet-pill-btn'
+            : /windows|azure|graph/i.test(cat)
+            ? 'sky-pill-btn'
+            : /security|defender/i.test(cat)
+            ? 'gold-pill-btn'
+            : 'mint-pill-btn';
+          return (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setCategoryFilter(cat)}
+              className={`shrink-0 whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-bold transition cursor-pointer ${
+                isActive
+                  ? activeClass
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-white/60 dark:hover:bg-emerald-950/50'
+              }`}
+            >
+              {cat}
+            </button>
+          );
+        })}
       </div>
 
       {/* News Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4">
         {filtered.map((item) => {
           const logoKey = item.productKey || inferProductLogo(`${item.title} ${item.category}`);
+          const badgeTone = /ai|copilot/i.test(item.category)
+            ? 'violet-accent-badge'
+            : /windows|azure|graph/i.test(item.category)
+            ? 'sky-accent-badge'
+            : /security|defender/i.test(item.category)
+            ? 'gold-accent-badge'
+            : 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20';
           return (
             <a
               key={item.id}
@@ -109,10 +126,10 @@ export function NewsAndAIHub({ news, strings }: NewsAndAIHubProps) {
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/80 dark:bg-emerald-950/60 border border-emerald-500/20">
+                    <div className="skeuo-well flex h-9 w-9 shrink-0 items-center justify-center rounded-xl">
                       <MsProductLogo product={logoKey} size={22} />
                     </div>
-                    <span className="truncate rounded-full bg-emerald-500/12 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
+                    <span className={`truncate rounded-full px-2.5 py-0.5 text-[10px] font-bold ${badgeTone}`}>
                       {item.category}
                     </span>
                   </div>

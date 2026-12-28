@@ -63,27 +63,27 @@ export function RoadmapAndCompliance({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 animate-panel-reveal">
       {/* Header & Tabs */}
-      <div className="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div className="glass-card rounded-3xl p-5 sm:p-7 space-y-4">
+        <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
           <div>
             <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">
               {strings.roadmapTitle}
             </h1>
-            <p className="mt-1 text-sm text-[var(--text-secondary)] max-w-3xl">
+            <p className="mt-1 text-xs sm:text-sm text-[var(--text-secondary)] max-w-3xl">
               {strings.roadmapSubtitle}
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="skeuo-well clay-rail rounded-2xl p-1.5 flex items-center gap-1.5 overflow-x-auto shrink-0">
             <button
               type="button"
               onClick={() => setActiveTab('deprecations')}
-              className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-bold transition cursor-pointer ${
+              className={`shrink-0 whitespace-nowrap flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
                 activeTab === 'deprecations'
-                  ? 'mint-pill-btn'
-                  : 'glass-card text-[var(--text-secondary)] hover:border-emerald-500/45'
+                  ? 'gold-pill-btn'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-white/60 dark:hover:bg-emerald-950/50'
               }`}
             >
               <Terminal className="h-3.5 w-3.5" />
@@ -93,10 +93,10 @@ export function RoadmapAndCompliance({
             <button
               type="button"
               onClick={() => setActiveTab('roadmaps')}
-              className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-bold transition cursor-pointer ${
+              className={`shrink-0 whitespace-nowrap flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
                 activeTab === 'roadmaps'
-                  ? 'mint-pill-btn'
-                  : 'glass-card text-[var(--text-secondary)] hover:border-emerald-500/45'
+                  ? 'sky-pill-btn'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-white/60 dark:hover:bg-emerald-950/50'
               }`}
             >
               <GitBranch className="h-3.5 w-3.5" />
@@ -106,10 +106,10 @@ export function RoadmapAndCompliance({
             <button
               type="button"
               onClick={() => setActiveTab('guidelines')}
-              className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-bold transition cursor-pointer ${
+              className={`shrink-0 whitespace-nowrap flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
                 activeTab === 'guidelines'
                   ? 'mint-pill-btn'
-                  : 'glass-card text-[var(--text-secondary)] hover:border-emerald-500/45'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-white/60 dark:hover:bg-emerald-950/50'
               }`}
             >
               <FileCheck2 className="h-3.5 w-3.5" />
@@ -165,7 +165,7 @@ export function RoadmapAndCompliance({
 
       {/* TAB 1: DEPRECATED COMMANDS REGISTRY */}
       {activeTab === 'deprecations' && (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 xl:grid-cols-2 2xl:grid-cols-3 gap-5">
           {filteredDeprecations.map((dep) => (
             <article key={dep.id} className="glass-card glass-3d-hover rounded-3xl p-6 space-y-4">
               <div className="flex flex-wrap items-start justify-between gap-2">
@@ -253,7 +253,7 @@ export function RoadmapAndCompliance({
 
       {/* TAB 2: LIVE M365 & AZURE ROADMAPS */}
       {activeTab === 'roadmaps' && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4">
           {filteredRoadmaps.slice(0, 48).map((rm) => {
             const isLaunched = /launch|ga/i.test(rm.status);
             const isRolling = /roll/i.test(rm.status);
@@ -305,7 +305,7 @@ export function RoadmapAndCompliance({
 
       {/* TAB 3: IT ADMIN GUIDELINES */}
       {activeTab === 'guidelines' && (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 xl:grid-cols-2 2xl:grid-cols-3 gap-5">
           {filteredGuidelines.map((g) => (
             <article key={g.id} className="glass-card glass-3d-hover rounded-3xl p-6 space-y-4">
               <div className="flex flex-wrap items-start justify-between gap-2">

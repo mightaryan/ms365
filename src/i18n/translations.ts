@@ -109,7 +109,7 @@ const EN: UIStrings = {
   heroBadge: 'ms365.help • HOURLY AUTOPILOT MICROSOFT SUITE',
   heroTitle: 'The One-Stop Microsoft Hub for IT Admins, Architects & Everyday Builders',
   heroSubtitle:
-    'Set up and harden Microsoft 365 tenants with DNS/PowerShell builders & 200+ crawled guides, track Microsoft AI & product news, inspect live service incidents with ETAs, train in our 3D Solutions Architect Academy, migrate deprecated cmdlets, buy Surface & M365 licenses, and catch Microsoft jobs opened in the last 24h.',
+    'Set up and harden Microsoft 365 tenants with DNS/PowerShell builders & 500+ crawled guides, track Microsoft AI & product news, inspect live service incidents with ETAs, train in our 3D Certification Academy, migrate deprecated cmdlets, buy Surface & M365 licenses, and catch Microsoft jobs opened in the last 24h.',
   heroCtaAcademy: '3D Solutions Academy',
   heroCtaHealth: 'Service Health',
   heroCtaTenant: 'Setup M365 Tenant',
@@ -153,8 +153,8 @@ const EN: UIStrings = {
   applyMicrosoft: 'Open on Microsoft Careers',
   learnArticlesHeading: 'Fresh Microsoft Learn Modules & Articles',
   quoteCart: 'IT Quote Cart',
-  tenantTitle: 'IT Admin Tenant Setup Studio & 200+ Guides',
-  tenantSubtitle: 'Interactive M365 tenant deployment wizard, custom domain DNS (SPF/DKIM/DMARC) generator, PowerShell script builder, and 240+ crawled Microsoft technical articles.',
+  tenantTitle: 'IT Admin Tenant Setup Studio & 500+ Guides',
+  tenantSubtitle: 'Interactive M365 tenant deployment wizard, custom domain DNS (SPF/DKIM/DMARC) generator, PowerShell script builder, and 500+ crawled Microsoft technical articles.',
   newsTitle: 'Microsoft Official News, Copilot AI & Product Launches',
   newsSubtitle: 'Real-time dispatches crawled hourly across Microsoft Official Blog, Windows & Surface Blog, Security Blog, M365 Blog, Graph Changelog & PowerShell Engineering.',
 };

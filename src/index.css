@@ -2,71 +2,70 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg-canvas: #edf9f4;
-  --bg-gradient-1: rgba(52, 211, 153, 0.22);
-  --bg-gradient-2: rgba(251, 191, 36, 0.16);
-  --bg-gradient-3: rgba(56, 189, 248, 0.16);
+  --bg-canvas: #eef7f3;
+  --bg-gradient-1: rgba(16, 185, 129, 0.16);
+  --bg-gradient-2: rgba(245, 158, 11, 0.13);
+  --bg-gradient-3: rgba(14, 165, 233, 0.14);
 
-  /* Signature Light Claymorphism Tokens */
-  --clay-bg: linear-gradient(150deg, #ffffff 0%, #f1fdf8 58%, #e4f9f0 100%);
-  --clay-bg-strong: linear-gradient(150deg, #ffffff 0%, #f4fef9 65%, #eafbf3 100%);
-  --clay-border: rgba(255, 255, 255, 0.94);
+  /* Crisp Snow-White Clay Cards floating above soft Mint-Ivory Canvas */
+  --clay-bg: linear-gradient(155deg, #ffffff 0%, #fbfffd 65%, #f1fbf6 100%);
+  --clay-bg-strong: linear-gradient(155deg, #ffffff 0%, #ffffff 68%, #f2fbf7 100%);
+  --clay-border: rgba(16, 185, 129, 0.18);
   --clay-shadow:
-    0 20px 38px -14px rgba(12, 108, 78, 0.16),
-    0 8px 18px -6px rgba(15, 23, 42, 0.06),
-    inset 6px 6px 14px rgba(255, 255, 255, 0.98),
-    inset -6px -8px 16px rgba(16, 185, 129, 0.14);
+    0 16px 36px -14px rgba(10, 74, 54, 0.13),
+    0 4px 12px -4px rgba(15, 23, 42, 0.05),
+    inset 4px 4px 12px rgba(255, 255, 255, 0.98),
+    inset -4px -6px 14px rgba(16, 185, 129, 0.08);
 
-  --clay-well-bg: linear-gradient(145deg, #e5f6ee 0%, #f7fdfa 100%);
+  --clay-well-bg: linear-gradient(145deg, #e7f5ee 0%, #f5fcf9 100%);
   --clay-well-shadow:
-    inset 5px 5px 11px rgba(16, 118, 86, 0.11),
-    inset -5px -5px 11px rgba(255, 255, 255, 0.95),
-    0 1px 0 rgba(255, 255, 255, 0.85);
+    inset 4px 4px 9px rgba(16, 118, 86, 0.09),
+    inset -4px -4px 9px rgba(255, 255, 255, 0.94),
+    0 1px 0 rgba(255, 255, 255, 0.9);
 
-  --text-primary: #0b251e;
-  --text-secondary: #34544c;
-  --text-muted: #5b7d74;
+  --text-primary: #0a201a;
+  --text-secondary: #335249;
+  --text-muted: #58786f;
   --mint-primary: #059669;
   --mint-bright: #10b981;
-  --mint-soft: rgba(16, 185, 129, 0.14);
+  --mint-soft: rgba(16, 185, 129, 0.12);
   --gold-primary: #f59e0b;
   --orange-accent: #ea580c;
-  --code-bg: #e9f9f2;
-  --code-border: rgba(255, 255, 255, 0.92);
+  --code-bg: #eef9f4;
+  --code-border: rgba(16, 185, 129, 0.22);
 }
 
 html.dark {
-  --bg-canvas: #081512;
-  --bg-gradient-1: rgba(16, 185, 129, 0.22);
-  --bg-gradient-2: rgba(245, 158, 11, 0.13);
-  --bg-gradient-3: rgba(56, 189, 248, 0.14);
+  --bg-canvas: #07110e;
+  --bg-gradient-1: rgba(16, 185, 129, 0.2);
+  --bg-gradient-2: rgba(245, 158, 11, 0.12);
+  --bg-gradient-3: rgba(14, 165, 233, 0.15);
 
-  /* Signature Dark Matte Claymorphism Tokens */
-  --clay-bg: linear-gradient(145deg, #132d25 0%, #0d211b 65%, #0a1b16 100%);
-  --clay-bg-strong: linear-gradient(145deg, #16332a 0%, #0f251e 100%);
-  --clay-border: rgba(110, 231, 183, 0.16);
+  --clay-bg: linear-gradient(150deg, #122922 0%, #0d1f1a 68%, #0a1915 100%);
+  --clay-bg-strong: linear-gradient(150deg, #163028 0%, #0f241e 100%);
+  --clay-border: rgba(52, 211, 153, 0.2);
   --clay-shadow:
-    0 22px 44px -12px rgba(0, 0, 0, 0.72),
-    0 8px 18px -6px rgba(16, 185, 129, 0.12),
-    inset 4px 5px 12px rgba(167, 243, 208, 0.11),
-    inset -6px -8px 16px rgba(0, 0, 0, 0.56);
+    0 20px 42px -14px rgba(0, 0, 0, 0.72),
+    0 6px 16px -6px rgba(16, 185, 129, 0.12),
+    inset 3px 4px 10px rgba(167, 243, 208, 0.09),
+    inset -5px -7px 14px rgba(0, 0, 0, 0.54);
 
-  --clay-well-bg: linear-gradient(145deg, #071410 0%, #0c1f19 100%);
+  --clay-well-bg: linear-gradient(145deg, #071310 0%, #0c1d18 100%);
   --clay-well-shadow:
-    inset 5px 5px 12px rgba(0, 0, 0, 0.65),
-    inset -4px -4px 10px rgba(52, 211, 153, 0.08),
+    inset 4px 4px 10px rgba(0, 0, 0, 0.65),
+    inset -3px -3px 8px rgba(52, 211, 153, 0.07),
     0 1px 0 rgba(255, 255, 255, 0.05);
 
-  --text-primary: #ecfdf5;
-  --text-secondary: #b7ded0;
-  --text-muted: #7aa79a;
+  --text-primary: #f0fdf8;
+  --text-secondary: #bce0d3;
+  --text-muted: #7ea99c;
   --mint-primary: #34d399;
   --mint-bright: #10b981;
-  --mint-soft: rgba(52, 211, 153, 0.15);
+  --mint-soft: rgba(52, 211, 153, 0.14);
   --gold-primary: #fbbf24;
   --orange-accent: #fb923c;
-  --code-bg: #081814;
-  --code-border: rgba(52, 211, 153, 0.18);
+  --code-bg: #081713;
+  --code-border: rgba(52, 211, 153, 0.2);
 }
 
 * {
@@ -80,7 +79,7 @@ body {
   color: var(--text-primary);
   min-height: 100vh;
   overflow-x: hidden;
-  transition: background-color 0.35s ease, color 0.35s ease;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 h1, h2, h3, .font-display {
@@ -92,16 +91,16 @@ code, pre, .font-mono {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
-/* Soft Clay Pastel Mint + Amber-Gold Backdrop */
+/* Pastel Mint + Warm Gold + Azure Sky Canvas */
 .mint-aurora-bg {
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(54rem 38rem at 10% -4%, var(--bg-gradient-1), transparent 65%),
-    radial-gradient(44rem 34rem at 92% 6%, var(--bg-gradient-2), transparent 60%),
-    radial-gradient(48rem 34rem at 52% 96%, var(--bg-gradient-3), transparent 65%),
+    radial-gradient(56rem 38rem at 6% -6%, var(--bg-gradient-1), transparent 62%),
+    radial-gradient(48rem 34rem at 94% 4%, var(--bg-gradient-2), transparent 58%),
+    radial-gradient(52rem 36rem at 50% 98%, var(--bg-gradient-3), transparent 65%),
     var(--bg-canvas);
 }
 
@@ -110,24 +109,24 @@ code, pre, .font-mono {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image: radial-gradient(rgba(16, 185, 129, 0.13) 1.5px, transparent 1.5px);
-  background-size: 28px 28px;
+  background-image: radial-gradient(rgba(16, 185, 129, 0.12) 1.25px, transparent 1.25px);
+  background-size: 26px 26px;
   mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), transparent 88%);
 }
 
-/* Core Puffy Claymorphic Panels */
+/* Crisp Puffy Clay Cards */
 .glass-card {
   background: var(--clay-bg);
-  border: 2px solid var(--clay-border);
+  border: 1.5px solid var(--clay-border);
   box-shadow: var(--clay-shadow);
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .glass-card-strong {
   background: var(--clay-bg-strong);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 2px solid var(--clay-border);
+  border: 1.5px solid var(--clay-border);
   box-shadow: var(--clay-shadow);
 }
 
@@ -136,118 +135,183 @@ code, pre, .font-mono {
 }
 
 .glass-3d-hover:hover {
-  transform: translateY(-5px) scale(1.006);
-  border-color: rgba(251, 191, 36, 0.55);
+  transform: translateY(-4px);
+  border-color: rgba(245, 158, 11, 0.45);
   box-shadow:
-    0 28px 50px -16px rgba(12, 108, 78, 0.22),
-    0 12px 24px -10px rgba(245, 158, 11, 0.18),
-    inset 6px 6px 16px rgba(255, 255, 255, 0.96),
-    inset -6px -8px 16px rgba(16, 185, 129, 0.18);
+    0 24px 46px -16px rgba(10, 74, 54, 0.18),
+    0 10px 22px -10px rgba(245, 158, 11, 0.16),
+    inset 4px 4px 12px rgba(255, 255, 255, 0.98),
+    inset -4px -6px 14px rgba(16, 185, 129, 0.12);
 }
 
 html.dark .glass-3d-hover:hover {
   border-color: rgba(251, 191, 36, 0.42);
   box-shadow:
-    0 28px 52px -14px rgba(0, 0, 0, 0.8),
-    0 10px 24px -10px rgba(245, 158, 11, 0.18),
-    inset 4px 5px 12px rgba(167, 243, 208, 0.16),
-    inset -6px -8px 16px rgba(0, 0, 0, 0.6);
+    0 26px 48px -14px rgba(0, 0, 0, 0.8),
+    0 10px 22px -10px rgba(245, 158, 11, 0.16),
+    inset 3px 4px 10px rgba(167, 243, 208, 0.14),
+    inset -5px -7px 14px rgba(0, 0, 0, 0.58);
 }
 
-/* Soft Pressed Clay Wells (inputs, tables, checklists) */
+/* Soft Pressed Clay Wells */
 .skeuo-well {
   background: var(--clay-well-bg);
   box-shadow: var(--clay-well-shadow);
-  border: 1.5px solid var(--clay-border);
+  border: 1px solid rgba(16, 185, 129, 0.18);
 }
 
-/* Puffy Tactile Clay Mint Action Button */
+/* Raised Clay Mint Button */
 .mint-pill-btn {
   background: linear-gradient(155deg, #34d399 0%, #10b981 55%, #059669 100%);
   color: #ffffff;
-  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.48);
   box-shadow:
-    0 12px 22px -8px rgba(16, 185, 129, 0.55),
-    inset 3px 4px 8px rgba(255, 255, 255, 0.45),
-    inset -3px -5px 9px rgba(4, 120, 87, 0.55);
-  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, filter 0.18s ease;
+    0 10px 20px -8px rgba(16, 185, 129, 0.52),
+    inset 2px 3px 6px rgba(255, 255, 255, 0.42),
+    inset -2px -4px 8px rgba(4, 120, 87, 0.48);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, filter 0.16s ease;
 }
 
 .mint-pill-btn:hover {
-  transform: translateY(-2px) scale(1.015);
+  transform: translateY(-1.5px);
   filter: brightness(1.04);
   box-shadow:
-    0 16px 26px -8px rgba(16, 185, 129, 0.62),
-    inset 3px 4px 9px rgba(255, 255, 255, 0.55),
-    inset -3px -5px 9px rgba(4, 120, 87, 0.55);
+    0 14px 24px -8px rgba(16, 185, 129, 0.6),
+    inset 2px 3px 7px rgba(255, 255, 255, 0.52),
+    inset -2px -4px 8px rgba(4, 120, 87, 0.48);
 }
 
 .mint-pill-btn:active {
-  transform: translateY(1px) scale(0.985);
+  transform: translateY(1px) scale(0.988);
   box-shadow:
-    0 4px 10px -4px rgba(16, 185, 129, 0.45),
-    inset 4px 5px 10px rgba(4, 120, 87, 0.55),
-    inset -2px -2px 6px rgba(255, 255, 255, 0.25);
+    0 4px 10px -4px rgba(16, 185, 129, 0.4),
+    inset 3px 4px 8px rgba(4, 120, 87, 0.5);
 }
 
-/* Puffy Tactile Clay Amber-Gold Action Button */
+/* Raised Clay Sky-Azure Button */
+.sky-pill-btn {
+  background: linear-gradient(155deg, #38bdf8 0%, #0ea5e9 55%, #0284c7 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  box-shadow:
+    0 10px 20px -8px rgba(14, 165, 233, 0.48),
+    inset 2px 3px 6px rgba(255, 255, 255, 0.44),
+    inset -2px -4px 8px rgba(3, 105, 161, 0.48);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+.sky-pill-btn:hover {
+  transform: translateY(-1.5px);
+  filter: brightness(1.04);
+}
+
+/* Raised Clay Violet-Indigo Button */
+.violet-pill-btn {
+  background: linear-gradient(155deg, #a78bfa 0%, #8b5cf6 55%, #7c3aed 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  box-shadow:
+    0 10px 20px -8px rgba(139, 92, 246, 0.46),
+    inset 2px 3px 6px rgba(255, 255, 255, 0.42),
+    inset -2px -4px 8px rgba(91, 33, 182, 0.46);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+.violet-pill-btn:hover {
+  transform: translateY(-1.5px);
+  filter: brightness(1.04);
+}
+
+.clay-rail {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(16, 185, 129, 0.28) transparent;
+}
+
+.clay-rail::-webkit-scrollbar {
+  height: 5px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Raised Clay Sunset Amber-Gold Button */
 .gold-pill-btn {
   background: linear-gradient(155deg, #fbbf24 0%, #f59e0b 55%, #ea580c 100%);
   color: #ffffff;
-  border: 1.5px solid rgba(255, 255, 255, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.52);
   box-shadow:
-    0 12px 22px -8px rgba(245, 158, 11, 0.52),
-    inset 3px 4px 8px rgba(255, 255, 255, 0.52),
-    inset -3px -5px 9px rgba(194, 65, 12, 0.52);
-  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, filter 0.18s ease;
+    0 10px 20px -8px rgba(245, 158, 11, 0.5),
+    inset 2px 3px 6px rgba(255, 255, 255, 0.5),
+    inset -2px -4px 8px rgba(194, 65, 12, 0.48);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, filter 0.16s ease;
 }
 
 .gold-pill-btn:hover {
-  transform: translateY(-2px) scale(1.015);
+  transform: translateY(-1.5px);
   filter: brightness(1.04);
   box-shadow:
-    0 16px 26px -8px rgba(245, 158, 11, 0.62),
-    inset 3px 4px 9px rgba(255, 255, 255, 0.6),
-    inset -3px -5px 9px rgba(194, 65, 12, 0.52);
+    0 14px 24px -8px rgba(245, 158, 11, 0.6),
+    inset 2px 3px 7px rgba(255, 255, 255, 0.58),
+    inset -2px -4px 8px rgba(194, 65, 12, 0.48);
 }
 
 .gold-pill-btn:active {
-  transform: translateY(1px) scale(0.985);
-  box-shadow:
-    0 4px 10px -4px rgba(234, 88, 12, 0.45),
-    inset 4px 5px 10px rgba(194, 65, 12, 0.52),
-    inset -2px -2px 6px rgba(255, 255, 255, 0.28);
+  transform: translateY(1px) scale(0.988);
 }
 
-/* Soft Clay Orange-Gold Badge */
 .gold-accent-badge {
-  background: linear-gradient(145deg, #fef3c7 0%, #fde68a 100%);
-  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  background: linear-gradient(145deg, #fffbeb 0%, #fde68a 100%);
+  border: 1px solid rgba(245, 158, 11, 0.35);
   color: #b45309;
   box-shadow:
-    0 6px 14px -6px rgba(245, 158, 11, 0.35),
-    inset 2px 2px 5px rgba(255, 255, 255, 0.9),
-    inset -2px -3px 6px rgba(245, 158, 11, 0.22);
+    0 4px 10px -4px rgba(245, 158, 11, 0.28),
+    inset 1px 1px 4px rgba(255, 255, 255, 0.9);
 }
 
 html.dark .gold-accent-badge {
-  background: linear-gradient(145deg, rgba(245, 158, 11, 0.28) 0%, rgba(234, 88, 12, 0.22) 100%);
-  border: 1.5px solid rgba(251, 191, 36, 0.35);
+  background: linear-gradient(145deg, rgba(245, 158, 11, 0.26) 0%, rgba(234, 88, 12, 0.2) 100%);
+  border: 1px solid rgba(251, 191, 36, 0.38);
   color: #fcd34d;
-  box-shadow:
-    0 8px 16px -6px rgba(0, 0, 0, 0.55),
-    inset 2px 2px 6px rgba(253, 224, 71, 0.16),
-    inset -2px -3px 6px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.5);
 }
 
-/* Soft Clay Pressed Code Console */
+.sky-accent-badge {
+  background: linear-gradient(145deg, #f0f9ff 0%, #bae6fd 100%);
+  border: 1px solid rgba(14, 165, 233, 0.32);
+  color: #0369a1;
+  box-shadow: inset 1px 1px 4px rgba(255, 255, 255, 0.9);
+}
+
+html.dark .sky-accent-badge {
+  background: linear-gradient(145deg, rgba(14, 165, 233, 0.24) 0%, rgba(2, 132, 199, 0.18) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #7dd3fc;
+}
+
+.violet-accent-badge {
+  background: linear-gradient(145deg, #f5f3ff 0%, #ddd6fe 100%);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  color: #6d28d9;
+}
+
+html.dark .violet-accent-badge {
+  background: linear-gradient(145deg, rgba(139, 92, 246, 0.24) 0%, rgba(109, 40, 217, 0.18) 100%);
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  color: #c4b5fd;
+}
+
 .code-glass {
   background: var(--code-bg);
-  border: 1.5px solid var(--code-border);
+  border: 1px solid var(--code-border);
   box-shadow: var(--clay-well-shadow);
 }
 
-/* Custom sleek scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -303,7 +367,7 @@ html.dark .gold-accent-badge {
 @keyframes panel-reveal {
   from {
     opacity: 0;
-    transform: translateY(8px) scale(0.992);
+    transform: translateY(8px) scale(0.994);
   }
   to {
     opacity: 1;
@@ -312,5 +376,5 @@ html.dark .gold-accent-badge {
 }
 
 .animate-panel-reveal {
-  animation: panel-reveal 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: panel-reveal 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }

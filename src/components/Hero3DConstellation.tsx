@@ -8,7 +8,7 @@ interface Hero3DConstellationProps {
 }
 
 const PILLAR_NODES: { label: string; sub: string; section: SectionId; color: string }[] = [
-  { label: 'Tenant Setup', sub: '240+ Guides & DNS', section: 'tenant', color: '#10b981' },
+  { label: 'Tenant Setup', sub: '500+ Guides & DNS', section: 'tenant', color: '#10b981' },
   { label: 'IT Tools Hub', sub: 'TenantID, IP & NetTest', section: 'tools', color: '#06b6d4' },
   { label: 'AI & News', sub: 'Copilot & Products', section: 'news', color: '#8b5cf6' },
   { label: '3D Academy', sub: '18 Cert Labs (900-305)', section: 'academy', color: '#0ea5e9' },

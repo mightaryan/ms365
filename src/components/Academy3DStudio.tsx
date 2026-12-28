@@ -503,23 +503,23 @@ export function Academy3DStudio({
   const masteredPct = Math.round((completedLessons.length / ACADEMY_3D_LESSONS.length) * 100);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 animate-panel-reveal">
       {/* Academy Master Header + Progress Tracker */}
-      <div className="glass-card rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+      <div className="glass-card rounded-3xl p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/12 border border-emerald-500/25 px-3 py-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
+          <div className="sky-accent-badge inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] font-extrabold">
             <Box className="h-3.5 w-3.5" /> Interactive 3D Microsoft Certification Academy (Fundamentals → Expert)
           </div>
           <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">
             {strings.academyTitle}
           </h1>
-          <p className="text-sm text-[var(--text-secondary)] max-w-3xl">
+          <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-3xl">
             Learn every Microsoft certification concept from small fundamentals (AZ-900, MS-900, SC-900, AI-900) to Associate engineering (AZ-104, SC-300, MD-102, AI-102) and Expert architecture (AZ-305, MS-102, SC-100, AZ-400) inside interactive 3D topologies.
           </p>
         </div>
 
         {/* Mastery Progress Card */}
-        <div className="rounded-2xl border border-emerald-500/25 bg-emerald-500/8 px-5 py-4 min-w-[250px] space-y-2">
+        <div className="skeuo-well rounded-2xl px-5 py-4 min-w-[260px] space-y-2">
           <div className="flex items-center justify-between text-xs font-bold text-[var(--text-primary)]">
             <span>3D Lab Mastery</span>
             <span className="font-mono text-emerald-600 dark:text-emerald-300">
@@ -528,7 +528,7 @@ export function Academy3DStudio({
           </div>
           <div className="h-2.5 w-full rounded-full bg-emerald-500/15 overflow-hidden">
             <div
-              className="h-full bg-gradient-to-r from-emerald-500 to-sky-500 transition-all duration-300"
+              className="h-full bg-gradient-to-r from-emerald-500 via-sky-500 to-violet-500 transition-all duration-300"
               style={{ width: `${masteredPct}%` }}
             />
           </div>
@@ -538,24 +538,27 @@ export function Academy3DStudio({
         </div>
       </div>
 
-      {/* Track Filter + Search + Interactive 3D Lab Browser */}
-      <section className="glass-card rounded-[2rem] p-4 sm:p-6 space-y-5">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div className="flex flex-wrap gap-2">
+      {/* Track Filter + Search + Single-Row Scrollable 3D Lab Browser */}
+      <section className="glass-card rounded-[2rem] p-4 sm:p-6 space-y-4">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div className="skeuo-well clay-rail rounded-2xl p-1.5 flex items-center gap-1.5 overflow-x-auto">
             {(
               [
-                { id: 'All', label: `All Concepts (${ACADEMY_3D_LESSONS.length})` },
+                { id: 'All', label: `All Concepts (${ACADEMY_3D_LESSONS.length})`, activeClass: 'mint-pill-btn' },
                 {
                   id: 'Fundamentals',
                   label: `Fundamentals (${ACADEMY_3D_LESSONS.filter((l) => l.trackLevel === 'Fundamentals').length})`,
+                  activeClass: 'sky-pill-btn',
                 },
                 {
                   id: 'Associate',
                   label: `Associate (${ACADEMY_3D_LESSONS.filter((l) => l.trackLevel === 'Associate').length})`,
+                  activeClass: 'violet-pill-btn',
                 },
                 {
                   id: 'Expert',
                   label: `Expert (${ACADEMY_3D_LESSONS.filter((l) => l.trackLevel === 'Expert').length})`,
+                  activeClass: 'gold-pill-btn',
                 },
               ] as const
             ).map((t) => (
@@ -563,10 +566,10 @@ export function Academy3DStudio({
                 key={t.id}
                 type="button"
                 onClick={() => setTrackFilter(t.id)}
-                className={`rounded-2xl px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
+                className={`shrink-0 whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-bold transition cursor-pointer ${
                   trackFilter === t.id
-                    ? 'mint-pill-btn'
-                    : 'border border-emerald-500/20 bg-white/60 dark:bg-emerald-950/35 text-[var(--text-secondary)]'
+                    ? t.activeClass
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 {t.label}
@@ -574,7 +577,7 @@ export function Academy3DStudio({
             ))}
           </div>
 
-          <div className="relative w-full md:w-72">
+          <div className="relative w-full lg:w-80">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-emerald-500" />
             <input
               type="text"
@@ -586,8 +589,8 @@ export function Academy3DStudio({
           </div>
         </div>
 
-        {/* Scrollable Pill Selector for All Matching 3D Labs */}
-        <div className="flex flex-wrap gap-2 max-h-36 overflow-y-auto pr-1">
+        {/* Clean Single-Row Horizontally Scrollable Clay Pill Rail */}
+        <div className="skeuo-well clay-rail rounded-2xl p-2 flex items-center gap-2 overflow-x-auto">
           {filteredLessons.map((l) => {
             const active = l.id === lesson.id;
             const mastered = completedLessons.includes(l.id);
@@ -596,15 +599,15 @@ export function Academy3DStudio({
                 key={l.id}
                 type="button"
                 onClick={() => setSelectedLessonId(l.id)}
-                className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
+                className={`shrink-0 whitespace-nowrap flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
                   active
                     ? 'mint-pill-btn'
-                    : 'border border-emerald-500/20 bg-white/60 dark:bg-emerald-950/35 text-[var(--text-secondary)] hover:border-emerald-500/45'
+                    : 'bg-white/75 dark:bg-emerald-950/50 border border-emerald-500/15 text-[var(--text-secondary)] hover:border-amber-500/45'
                 }`}
               >
-                <span className="font-mono text-[10px] opacity-80">{l.certCode}</span>
+                <span className="font-mono text-[10px] opacity-85">{l.certCode}</span>
                 <span>{l.title}</span>
-                {mastered && <CheckCircle2 className="h-3.5 w-3.5 text-emerald-300 shrink-0" />}
+                {mastered && <CheckCircle2 className="h-3.5 w-3.5 text-amber-300 shrink-0" />}
               </button>
             );
           })}
@@ -967,21 +970,29 @@ export function Academy3DStudio({
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-2">
-          {CERT_BLUEPRINTS.map((c) => (
-            <button
-              key={c.code}
-              type="button"
-              onClick={() => setSelectedCertCode(c.code)}
-              className={`rounded-2xl px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
-                c.code === selectedCertCode
-                  ? 'mint-pill-btn'
-                  : 'glass-card text-[var(--text-secondary)] hover:border-emerald-500/45'
-              }`}
-            >
-              {c.code} • {c.level}
-            </button>
-          ))}
+        <div className="skeuo-well clay-rail rounded-2xl p-2 flex items-center gap-1.5 overflow-x-auto">
+          {CERT_BLUEPRINTS.map((c) => {
+            const activeClass =
+              c.level === 'Expert'
+                ? 'gold-pill-btn'
+                : c.level === 'Associate'
+                ? 'violet-pill-btn'
+                : 'sky-pill-btn';
+            return (
+              <button
+                key={c.code}
+                type="button"
+                onClick={() => setSelectedCertCode(c.code)}
+                className={`shrink-0 whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-bold transition cursor-pointer ${
+                  c.code === selectedCertCode
+                    ? activeClass
+                    : 'bg-white/70 dark:bg-emerald-950/45 text-[var(--text-secondary)] hover:border-amber-500/45 border border-emerald-500/15'
+                }`}
+              >
+                {c.code} • {c.level}
+              </button>
+            );
+          })}
         </div>
 
         <div className="rounded-3xl border border-emerald-500/20 bg-white/70 dark:bg-emerald-950/35 p-5 sm:p-6 space-y-5">
@@ -1234,7 +1245,7 @@ export function Academy3DStudio({
           <BookOpen className="h-5 w-5 text-emerald-500" />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4">
           {articles.slice(0, 12).map((art) => (
             <a
               key={art.uid}

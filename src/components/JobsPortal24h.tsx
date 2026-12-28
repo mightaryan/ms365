@@ -45,28 +45,28 @@ export function JobsPortal24h({
   });
 
   return (
-    <div className="space-y-6">
-      <div className="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+    <div className="space-y-5 animate-panel-reveal">
+      <div className="glass-card rounded-3xl p-5 sm:p-7 space-y-4">
+        <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/12 border border-emerald-500/25 px-3 py-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
+            <div className="gold-accent-badge inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] font-extrabold">
               <Sparkles className="h-3.5 w-3.5" /> {last24hCount} Roles Opened in Last 24h •{' '}
               {totalOpenings.toLocaleString()} Active Global Openings
             </div>
             <h1 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">
               {strings.jobsTitle}
             </h1>
-            <p className="mt-1 text-sm text-[var(--text-secondary)] max-w-3xl">
+            <p className="mt-1 text-xs sm:text-sm text-[var(--text-secondary)] max-w-3xl">
               {strings.jobsSubtitle}
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="skeuo-well rounded-2xl p-1.5 flex items-center gap-1.5 shrink-0 self-start xl:self-center">
             <button
               type="button"
               onClick={() => setOnly24h(true)}
-              className={`rounded-2xl px-4 py-2 text-xs font-bold cursor-pointer ${
-                only24h ? 'mint-pill-btn' : 'glass-card text-[var(--text-secondary)]'
+              className={`rounded-xl px-3.5 py-2 text-xs font-bold cursor-pointer transition ${
+                only24h ? 'gold-pill-btn' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
               {strings.last24Hours} ({last24hCount})
@@ -74,8 +74,8 @@ export function JobsPortal24h({
             <button
               type="button"
               onClick={() => setOnly24h(false)}
-              className={`rounded-2xl px-4 py-2 text-xs font-bold cursor-pointer ${
-                !only24h ? 'mint-pill-btn' : 'glass-card text-[var(--text-secondary)]'
+              className={`rounded-xl px-3.5 py-2 text-xs font-bold cursor-pointer transition ${
+                !only24h ? 'sky-pill-btn' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
               {strings.allRecent} ({jobs.length})
@@ -92,20 +92,20 @@ export function JobsPortal24h({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search role, city, country, AZ-305, SRE, Security, Data Center..."
-              className="w-full rounded-2xl border border-emerald-500/20 bg-white/65 dark:bg-emerald-950/40 pl-10 pr-4 py-2.5 text-xs sm:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-emerald-500"
+              className="w-full rounded-2xl border border-emerald-500/20 bg-white/75 dark:bg-emerald-950/40 pl-10 pr-4 py-2.5 text-xs sm:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-emerald-500"
             />
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="skeuo-well rounded-2xl p-1 flex flex-wrap gap-1 shrink-0">
             {(['All', 'Remote', 'Hybrid', 'Onsite'] as const).map((mode) => (
               <button
                 key={mode}
                 type="button"
                 onClick={() => setWorkMode(mode)}
-                className={`rounded-xl px-3.5 py-2 text-xs font-bold cursor-pointer ${
+                className={`rounded-xl px-3.5 py-1.5 text-xs font-bold cursor-pointer transition ${
                   workMode === mode
-                    ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/40'
-                    : 'border border-emerald-500/15 text-[var(--text-secondary)]'
+                    ? 'mint-pill-btn'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 {mode}
@@ -116,7 +116,7 @@ export function JobsPortal24h({
       </div>
 
       {/* Job Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
         {filtered.map((job) => (
           <article key={job.id} className="glass-card glass-3d-hover rounded-3xl p-6 flex flex-col justify-between gap-4">
             <div className="space-y-3">
@@ -152,20 +152,20 @@ export function JobsPortal24h({
                   <MapPin className="h-3 w-3 text-sky-500" />
                   {job.location}
                 </span>
-                <span className="rounded-xl bg-sky-500/12 border border-sky-500/20 px-2.5 py-1 font-semibold text-sky-700 dark:text-sky-300">
+                <span className="rounded-xl sky-accent-badge px-2.5 py-1 font-bold">
                   {job.workMode}
                 </span>
               </div>
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-emerald-500/15">
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-1.5 flex-wrap">
                 <Award className="h-3.5 w-3.5 text-emerald-500" />
                 <span className="text-[11px] font-semibold text-[var(--text-muted)]">Cert Match:</span>
                 {job.certMatch.map((c) => (
                   <span
                     key={c}
-                    className="rounded-lg bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-300"
+                    className="violet-accent-badge rounded-lg px-2 py-0.5 font-mono text-[10px] font-bold"
                   >
                     {c}
                   </span>

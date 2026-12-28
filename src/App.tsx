@@ -1,24 +1,45 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { ExternalLink, ShoppingBag, Trash2, X } from 'lucide-react';
-import { Academy3DStudio } from './components/Academy3DStudio';
-import { AutopilotDrawer } from './components/AutopilotDrawer';
 import { Footer } from './components/Footer';
-import { JobsPortal24h } from './components/JobsPortal24h';
-import { ITToolsHub } from './components/ITToolsHub';
 import { Navbar } from './components/Navbar';
-import { NewsAndAIHub } from './components/NewsAndAIHub';
 import { OverviewDashboard } from './components/OverviewDashboard';
-import { RoadmapAndCompliance } from './components/RoadmapAndCompliance';
-import { SearchModal } from './components/SearchModal';
-import { ServiceHealthHub } from './components/ServiceHealthHub';
-import { StoreHub } from './components/StoreHub';
-import { TenantSetupStudio } from './components/TenantSetupStudio';
 import { getLangMeta, getStrings } from './i18n/translations';
 import type { DashboardSnapshot, LanguageCode, SectionId, StoreItem } from './types';
 
+const Academy3DStudio = lazy(() =>
+  import('./components/Academy3DStudio').then((m) => ({ default: m.Academy3DStudio }))
+);
+const AutopilotDrawer = lazy(() =>
+  import('./components/AutopilotDrawer').then((m) => ({ default: m.AutopilotDrawer }))
+);
+const JobsPortal24h = lazy(() =>
+  import('./components/JobsPortal24h').then((m) => ({ default: m.JobsPortal24h }))
+);
+const ITToolsHub = lazy(() =>
+  import('./components/ITToolsHub').then((m) => ({ default: m.ITToolsHub }))
+);
+const NewsAndAIHub = lazy(() =>
+  import('./components/NewsAndAIHub').then((m) => ({ default: m.NewsAndAIHub }))
+);
+const RoadmapAndCompliance = lazy(() =>
+  import('./components/RoadmapAndCompliance').then((m) => ({ default: m.RoadmapAndCompliance }))
+);
+const SearchModal = lazy(() =>
+  import('./components/SearchModal').then((m) => ({ default: m.SearchModal }))
+);
+const ServiceHealthHub = lazy(() =>
+  import('./components/ServiceHealthHub').then((m) => ({ default: m.ServiceHealthHub }))
+);
+const StoreHub = lazy(() =>
+  import('./components/StoreHub').then((m) => ({ default: m.StoreHub }))
+);
+const TenantSetupStudio = lazy(() =>
+  import('./components/TenantSetupStudio').then((m) => ({ default: m.TenantSetupStudio }))
+);
+
 const EMPTY_SNAPSHOT: DashboardSnapshot = {
   meta: {
-    domain: 'MS365.help',
+    domain: 'ms365.help',
     reason: 'loading',
     lastSyncedAt: new Date().toISOString(),
     nextScheduledAt: new Date(Date.now() + 3600 * 1000).toISOString(),
@@ -215,16 +236,22 @@ export function App() {
         onOpenCart={() => setCartOpen(true)}
       />
 
-      <main className="flex-1 mx-auto w-full max-w-[1460px] px-3 sm:px-6 pt-6 pb-8">
+      <main className="flex-1 mx-auto w-full max-w-[1680px] px-3 sm:px-5 lg:px-8 pt-5 pb-10">
         {loading && snapshot.health.length === 0 ? (
           <div className="glass-card rounded-3xl p-12 text-center space-y-3">
             <div className="mx-auto h-10 w-10 rounded-2xl bg-emerald-500 animate-pulse" />
             <p className="text-sm font-bold text-[var(--text-primary)]">
-              Initializing MS365.help Autopilot Telemetry...
+              Initializing ms365.help Autopilot Telemetry...
             </p>
           </div>
         ) : (
-          <>
+          <Suspense
+            fallback={
+              <div className="glass-card rounded-3xl p-10 text-center text-xs font-bold text-[var(--text-muted)]">
+                Loading ms365.help module...
+              </div>
+            }
+          >
             {section === 'overview' && (
               <OverviewDashboard
                 snapshot={snapshot}
@@ -292,27 +319,33 @@ export function App() {
                 strings={strings}
               />
             )}
-          </>
+          </Suspense>
         )}
       </main>
 
       <Footer onNavigate={setSection} lastSyncedAt={snapshot.meta.lastSyncedAt} />
 
-      <SearchModal
-        open={searchOpen}
-        onClose={() => setSearchOpen(false)}
-        snapshot={snapshot}
-        onJump={setSection}
-      />
+      <Suspense fallback={null}>
+        {searchOpen && (
+          <SearchModal
+            open={searchOpen}
+            onClose={() => setSearchOpen(false)}
+            snapshot={snapshot}
+            onJump={setSection}
+          />
+        )}
 
-      <AutopilotDrawer
-        open={autopilotOpen}
-        onClose={() => setAutopilotOpen(false)}
-        snapshot={snapshot}
-        isSyncing={isSyncing}
-        onTriggerSync={triggerManualSync}
-        strings={strings}
-      />
+        {autopilotOpen && (
+          <AutopilotDrawer
+            open={autopilotOpen}
+            onClose={() => setAutopilotOpen(false)}
+            snapshot={snapshot}
+            isSyncing={isSyncing}
+            onTriggerSync={triggerManualSync}
+            strings={strings}
+          />
+        )}
+      </Suspense>
 
       {cartOpen && (
         <div className="fixed inset-0 z-50 flex justify-end bg-black/35 backdrop-blur-sm">
