@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getSnapshotOrSeed, runAutopilotSync } from './crawler.js';
 import {
+  generateBandwidthPayloadBuffer,
   inspectClientAndPublicIp,
   inspectDomainDns,
   lookupTenantByDomain,
@@ -16,7 +17,14 @@ const DIST_DIR = path.resolve(__dirname, '..', 'dist');
 const PORT = Number(process.env.PORT || 3001);
 
 const app = express();
-app.use(compression());
+app.use(
+  compression({
+    filter: (req, res) => {
+      if (req.path.includes('/bandwidth-sample')) return false;
+      return compression.filter(req, res);
+    },
+  })
+);
 app.use(express.json());
 
 const ROUTE_SEO = {
@@ -256,6 +264,20 @@ app.get('/api/tools/networktest', async (_req, res) => {
   } catch (err) {
     res.status(500).json({ ok: false, error: err.message });
   }
+});
+
+app.get('/api/tools/bandwidth-sample', (req, res) => {
+  const buf = generateBandwidthPayloadBuffer(req.query.kb || 512);
+  res.setHeader('Content-Type', 'application/octet-stream');
+  res.setHeader('Content-Length', String(buf.byteLength));
+  res.setHeader('Cache-Control', 'no-store, no-transform');
+  res.send(buf);
+});
+
+app.post('/api/tools/bandwidth-sample', express.raw({ type: '*/*', limit: '4mb' }), (req, res) => {
+  const receivedBytes = Buffer.isBuffer(req.body) ? req.body.byteLength : 0;
+  res.setHeader('Cache-Control', 'no-store');
+  res.json({ ok: true, receivedBytes, ts: Date.now() });
 });
 
 if (fs.existsSync(DIST_DIR)) {

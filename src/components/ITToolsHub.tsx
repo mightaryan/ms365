@@ -1,13 +1,18 @@
 import { useEffect, useState } from 'react';
 import {
   Activity,
+  AlertTriangle,
+  Ban,
   Check,
   CheckCircle2,
   Copy,
+  Download,
   ExternalLink,
   Fingerprint,
+  Gauge,
   Globe,
   KeyRound,
+  Lock,
   Network,
   RefreshCw,
   Search,
@@ -16,11 +21,13 @@ import {
   ShieldCheck,
   Sparkles,
   Terminal,
+  ThumbsUp,
+  Wifi,
   Wrench,
 } from 'lucide-react';
 import { AUTOMATION_VAULT, RBAC_LEAST_PRIVILEGE_MAP } from '../data/msArsenal';
 import type { UIStrings } from '../i18n/translations';
-import { MsProductLogo } from './MicrosoftLogos';
+import { MsProductLogo, type MsProductKey } from './MicrosoftLogos';
 
 interface TenantLookupResult {
   ok: boolean;
@@ -78,22 +85,70 @@ interface DnsAuditResult {
   error?: string;
 }
 
+interface AppLearnNetworkSpec {
+  minMbps: number;
+  recommendedMbps: number;
+  bandwidthBreakdown: string;
+  maxLatencyMs: number;
+  maxJitterMs: number;
+  maxLossPct: number;
+  optimizationTier: 'Optimize' | 'Allow' | 'Default';
+  tcpPorts: string;
+  udpPorts: string;
+  sslInspectionPolicy: 'MUST_BYPASS' | 'AVOID_INSPECTION' | 'STANDARD_INSPECTION_OK';
+  learnDocTitle: string;
+  learnDocUrl: string;
+}
+
+interface MicrosoftServiceProbe {
+  id: string;
+  name: string;
+  suiteRole: string;
+  productKey: MsProductKey;
+  category: string;
+  host: string;
+  browserProbeUrl: string;
+  resolvedIp: string | null;
+  dnsMs: number;
+  httpStatus: number;
+  statusNote: string;
+  latencyMs: number;
+  reachable: boolean;
+  quality: string;
+  learnSpec: AppLearnNetworkSpec;
+  allowedDomains: string[];
+  liveAreaDomainCount: number;
+  ipRanges: string[];
+  liveAreaIpCount: number;
+  improveAdvice: string;
+  doNotAdvice: string;
+}
+
+interface ClientAppProbe {
+  reachable: boolean;
+  coldRttMs: number;
+  warmRttMs: number;
+  jitterMs: number;
+}
+
+interface BandwidthTelemetry {
+  measuredMbps: number;
+  learnCdnMbps: number | null;
+  portalDownloadMbps: number | null;
+  portalUploadMbps: number | null;
+  navigatorDownlinkMbps: number | null;
+  avgJitterMs: number;
+  sourceLabel: string;
+  measuredAt: string;
+}
+
 interface NetworkTestResult {
   ok: boolean;
   reachableCount: number;
   totalCount: number;
   avgLatencyMs: number;
-  endpoints: {
-    id: string;
-    name: string;
-    host: string;
-    category: string;
-    resolvedIp: string | null;
-    httpStatus: number;
-    latencyMs: number;
-    reachable: boolean;
-    quality: string;
-  }[];
+  endpointsVersion?: string;
+  services: MicrosoftServiceProbe[];
   testedAt: string;
 }
 
@@ -154,9 +209,16 @@ export function ITToolsHub({ strings }: { strings: UIStrings }) {
   const [ipLoading, setIpLoading] = useState(false);
   const [ipResult, setIpResult] = useState<IpInspectResult | null>(null);
 
-  // 3. Network Test state
+  // 3. Network, Bandwidth & App Advisor state
   const [netLoading, setNetLoading] = useState(false);
   const [netResult, setNetResult] = useState<NetworkTestResult | null>(null);
+  const [clientProbes, setClientProbes] = useState<Record<string, ClientAppProbe>>({});
+  const [bandwidth, setBandwidth] = useState<BandwidthTelemetry | null>(null);
+  const [concurrentUsers, setConcurrentUsers] = useState<number>(1);
+  const [manualWanMbps, setManualWanMbps] = useState<string>('');
+  const [netSubTab, setNetSubTab] = useState<'apps' | 'advice' | 'domains'>('apps');
+  const [netFilter, setNetFilter] = useState<'all' | 'optimal' | 'attention' | 'blocked'>('all');
+  const [selectedDomainAppId, setSelectedDomainAppId] = useState<string>('all');
 
   // 4. DNS Audit state
   const [dnsDomain, setDnsDomain] = useState('microsoft.com');
@@ -203,12 +265,137 @@ export function ITToolsHub({ strings }: { strings: UIStrings }) {
     }
   }
 
+  async function runBrowserBandwidthAndAccessProbes(services: MicrosoftServiceProbe[]) {
+    // 1. Measure real Internet Download Bandwidth directly from Microsoft Learn CDN (CORS '*')
+    let learnCdnMbps: number | null = null;
+    let portalDownloadMbps: number | null = null;
+    let portalUploadMbps: number | null = null;
+
+    try {
+      const url = 'https://learn.microsoft.com/api/catalog/?locale=en-us&type=learningPaths';
+      const t0 = performance.now();
+      const res = await fetch(url, { cache: 'reload' });
+      const buf = await res.arrayBuffer();
+      const elapsedSec = Math.max(0.05, (performance.now() - t0) / 1000);
+      const perfEntries = performance.getEntriesByName(url);
+      const latestEntry = perfEntries[perfEntries.length - 1] as PerformanceResourceTiming | undefined;
+      // Known wire size of gzipped Learn learningPaths catalog is 262,982 bytes (~2.10 Mb)
+      const wireBytes =
+        latestEntry && latestEntry.encodedBodySize > 0
+          ? latestEntry.encodedBodySize
+          : Math.min(buf.byteLength, 262982);
+      learnCdnMbps = Number(((wireBytes * 8) / (elapsedSec * 1_000_000)).toFixed(2));
+    } catch {
+      learnCdnMbps = null;
+    }
+
+    // 2. Fallback / companion portal link speed test (uncompressed deterministic binary payload)
+    try {
+      const dlStart = performance.now();
+      const dlRes = await fetch('/api/tools/bandwidth-sample?kb=512', { cache: 'no-store' });
+      const dlBuf = await dlRes.arrayBuffer();
+      const dlSec = Math.max(0.008, (performance.now() - dlStart) / 1000);
+      portalDownloadMbps = Number(((dlBuf.byteLength * 8) / (dlSec * 1_000_000)).toFixed(2));
+
+      const ulPayload = new Uint8Array(128 * 1024);
+      const ulStart = performance.now();
+      await fetch('/api/tools/bandwidth-sample', {
+        method: 'POST',
+        body: ulPayload,
+        headers: { 'Content-Type': 'application/octet-stream' },
+      });
+      const ulSec = Math.max(0.008, (performance.now() - ulStart) / 1000);
+      portalUploadMbps = Number(((ulPayload.byteLength * 8) / (ulSec * 1_000_000)).toFixed(2));
+    } catch {
+      // ignore if offline
+    }
+
+    const navConn = (navigator as unknown as { connection?: { downlink?: number } }).connection;
+    const navigatorDownlinkMbps =
+      typeof navConn?.downlink === 'number' && navConn.downlink > 0 ? navConn.downlink : null;
+
+    // Prefer Microsoft Learn Internet CDN measurement when available, otherwise Navigator/Portal
+    const measuredMbps =
+      learnCdnMbps !== null && learnCdnMbps > 0
+        ? learnCdnMbps
+        : navigatorDownlinkMbps ?? portalDownloadMbps ?? 0;
+
+    // 3. Measure direct browser-to-Microsoft reachability, Cold/Warm RTT & Jitter sequentially in pairs
+    // so concurrent TLS handshakes & downloads never artificially inflate RTT on moderate links.
+    const probeEntries: (readonly [string, ClientAppProbe])[] = [];
+    for (let i = 0; i < services.length; i += 2) {
+      const pair = services.slice(i, i + 2);
+      const batch = await Promise.all(
+        pair.map(async (svc) => {
+          const probeOnce = async () => {
+            const ctrl = new AbortController();
+            const tid = setTimeout(() => ctrl.abort(), 5000);
+            const s = performance.now();
+            try {
+              await fetch(svc.browserProbeUrl, {
+                mode: 'no-cors',
+                cache: 'no-store',
+                signal: ctrl.signal,
+              });
+              return { ok: true, ms: Math.round(performance.now() - s) };
+            } catch {
+              return { ok: false, ms: Math.round(performance.now() - s) };
+            } finally {
+              clearTimeout(tid);
+            }
+          };
+
+          const pass1 = await probeOnce();
+          const pass2 = pass1.ok ? await probeOnce() : pass1;
+          const warmRttMs = pass2.ok ? Math.min(pass1.ms, pass2.ms) : pass1.ms;
+          const jitterMs = pass1.ok && pass2.ok ? Math.abs(pass1.ms - pass2.ms) : 0;
+
+          return [
+            svc.id,
+            {
+              reachable: pass1.ok || pass2.ok,
+              coldRttMs: pass1.ms,
+              warmRttMs,
+              jitterMs,
+            } satisfies ClientAppProbe,
+          ] as const;
+        })
+      );
+      probeEntries.push(...batch);
+    }
+
+    const probeMap = Object.fromEntries(probeEntries);
+    const validJitters = probeEntries.filter(([, v]) => v.reachable).map(([, v]) => v.jitterMs);
+    const avgJitterMs = validJitters.length
+      ? Math.round(validJitters.reduce((a, b) => a + b, 0) / validJitters.length)
+      : 0;
+
+    setClientProbes(probeMap);
+    setBandwidth({
+      measuredMbps,
+      learnCdnMbps,
+      portalDownloadMbps,
+      portalUploadMbps,
+      navigatorDownlinkMbps,
+      avgJitterMs,
+      sourceLabel: learnCdnMbps
+        ? 'Live Microsoft Learn CDN (Internet)'
+        : navigatorDownlinkMbps
+        ? 'Browser Network Information API'
+        : 'Portal Link Fallback',
+      measuredAt: new Date().toISOString(),
+    });
+  }
+
   async function runNetworkTest() {
     setNetLoading(true);
     try {
       const r = await fetch('/api/tools/networktest');
       const data = (await r.json()) as NetworkTestResult;
       setNetResult(data);
+      if (data.services?.length) {
+        await runBrowserBandwidthAndAccessProbes(data.services);
+      }
     } finally {
       setNetLoading(false);
     }
@@ -262,7 +449,7 @@ export function ITToolsHub({ strings }: { strings: UIStrings }) {
   const toolsTabs = [
     { id: 'tenantid', label: 'WhatIsMyTenantID', sub: 'Entra GUID Lookup', icon: Fingerprint },
     { id: 'myip', label: 'MyIP & Named CIDR', sub: 'Conditional Access IP', icon: Globe },
-    { id: 'network', label: 'M365 Network Test', sub: '8 Endpoint Latency', icon: Network },
+    { id: 'network', label: 'M365 Network & Apps', sub: 'Bandwidth, Access & Domains', icon: Network },
     { id: 'dns', label: 'Live MX / SPF / DKIM', sub: 'Mail Health Audit', icon: Server },
     { id: 'jwt', label: 'Entra JWT Decoder', sub: 'Local Claims Reader', icon: KeyRound },
     { id: 'vault', label: 'Scripts, KQL & Copilot', sub: '17 Ready Recipes', icon: Terminal },
@@ -558,100 +745,728 @@ export function ITToolsHub({ strings }: { strings: UIStrings }) {
         </section>
       )}
 
-      {/* TOOL 3: MICROSOFT CLOUD NETWORK & LATENCY TEST */}
-      {activeTool === 'network' && (
-        <section className="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <MsProductLogo product="azure" size={34} />
-              <div>
-                <h2 className="font-display text-xl font-extrabold text-[var(--text-primary)]">
-                  Microsoft 365 &amp; Azure Cloud Connectivity Test
-                </h2>
-                <p className="text-xs text-[var(--text-secondary)]">
-                  Probes DNS resolution, TLS/HTTP reachability, and latency across 8 core Microsoft cloud endpoints.
-                </p>
+      {/* TOOL 3: MICROSOFT APPLICATION-WISE NETWORK, LEARN BANDWIDTH & ALLOWED DOMAINS ADVISOR */}
+      {activeTool === 'network' && (() => {
+        const services = netResult?.services || [];
+        const customWan = Number(manualWanMbps);
+        const effectiveMbps =
+          manualWanMbps.trim() !== '' && !Number.isNaN(customWan) && customWan >= 0
+            ? customWan
+            : bandwidth?.measuredMbps ?? 0;
+
+        type EvaluatedApp = MicrosoftServiceProbe & {
+          client?: ClientAppProbe;
+          effectiveAccessible: boolean;
+          effectiveLatencyMs: number;
+          effectiveJitterMs: number;
+          reqMinMbps: number;
+          reqRecMbps: number;
+          latencyPass: boolean;
+          minBwPass: boolean;
+          recBwPass: boolean;
+          verdict: 'optimal' | 'attention' | 'blocked';
+          verdictLabel: string;
+          reasons: string[];
+        };
+
+        const evaluatedApps: EvaluatedApp[] = services.map((svc) => {
+          const client = clientProbes[svc.id];
+          const effectiveAccessible = client ? client.reachable : svc.reachable;
+          const effectiveLatencyMs = client?.warmRttMs ?? svc.latencyMs;
+          const effectiveJitterMs = client?.jitterMs ?? 0;
+          const reqMinMbps = Number((svc.learnSpec.minMbps * concurrentUsers).toFixed(2));
+          const reqRecMbps = Number((svc.learnSpec.recommendedMbps * concurrentUsers).toFixed(2));
+
+          const latencyPass = effectiveLatencyMs <= svc.learnSpec.maxLatencyMs;
+          const hasBw = effectiveMbps > 0;
+          const minBwPass = !hasBw || effectiveMbps >= reqMinMbps;
+          const recBwPass = !hasBw || effectiveMbps >= reqRecMbps;
+
+          const reasons: string[] = [];
+          if (!effectiveAccessible) {
+            reasons.push(`Browser/network probe blocked or timed out reaching ${svc.host}`);
+          }
+          if (effectiveAccessible && !latencyPass) {
+            reasons.push(
+              `Client RTT ${effectiveLatencyMs} ms exceeds Learn threshold (${svc.learnSpec.maxLatencyMs} ms)`
+            );
+          }
+          if (effectiveAccessible && hasBw && !minBwPass) {
+            reasons.push(
+              `Available ${effectiveMbps} Mbps is below Learn minimum ${reqMinMbps} Mbps for ${concurrentUsers} user${concurrentUsers > 1 ? 's' : ''}`
+            );
+          } else if (effectiveAccessible && hasBw && !recBwPass) {
+            reasons.push(
+              `Meets minimum (${reqMinMbps} Mbps), below optimal ${reqRecMbps} Mbps for peak concurrent load`
+            );
+          }
+          if (effectiveAccessible && effectiveJitterMs > svc.learnSpec.maxJitterMs) {
+            reasons.push(
+              `Jitter ${effectiveJitterMs} ms exceeds Learn ${svc.learnSpec.maxJitterMs} ms limit`
+            );
+          }
+
+          const verdict: EvaluatedApp['verdict'] = !effectiveAccessible
+            ? 'blocked'
+            : !latencyPass || !minBwPass || !recBwPass || effectiveJitterMs > svc.learnSpec.maxJitterMs
+            ? 'attention'
+            : 'optimal';
+
+          const verdictLabel =
+            verdict === 'optimal'
+              ? 'Optimal'
+              : verdict === 'blocked'
+              ? 'Blocked'
+              : !latencyPass || !minBwPass
+              ? 'Degraded'
+              : 'Watch Capacity';
+
+          return {
+            ...svc,
+            client,
+            effectiveAccessible,
+            effectiveLatencyMs,
+            effectiveJitterMs,
+            reqMinMbps,
+            reqRecMbps,
+            latencyPass,
+            minBwPass,
+            recBwPass,
+            verdict,
+            verdictLabel,
+            reasons,
+          };
+        });
+
+        const accessibleAppsCount = evaluatedApps.filter((a) => a.effectiveAccessible).length;
+        const optimalCount = evaluatedApps.filter((a) => a.verdict === 'optimal').length;
+        const attentionCount = evaluatedApps.filter((a) => a.verdict === 'attention').length;
+        const blockedCount = evaluatedApps.filter((a) => a.verdict === 'blocked').length;
+
+        const filteredApps = evaluatedApps.filter((a) => {
+          if (netFilter === 'all') return true;
+          return a.verdict === netFilter;
+        });
+
+        const domainsForScope =
+          selectedDomainAppId === 'all'
+            ? evaluatedApps
+            : evaluatedApps.filter((a) => a.id === selectedDomainAppId);
+
+        const allUniqueDomains = Array.from(
+          new Set(domainsForScope.flatMap((a) => a.allowedDomains))
+        );
+        const allUniqueIps = Array.from(new Set(domainsForScope.flatMap((a) => a.ipRanges)));
+        const pacBypassScript = `// ms365.help Direct Local Breakout PAC Snippet (${selectedDomainAppId})\nfunction FindProxyForURL(url, host) {\n  var m365Hosts = ${JSON.stringify(allUniqueDomains.slice(0, 35), null, 4)};\n  for (var i = 0; i < m365Hosts.length; i++) {\n    if (shExpMatch(host, m365Hosts[i])) return "DIRECT";\n  }\n  return "PROXY proxy.corp.local:8080";\n}`;
+
+        const improveList = evaluatedApps.filter((a) => a.verdict !== 'optimal');
+        const healthyList = evaluatedApps.filter((a) => a.verdict === 'optimal');
+
+        return (
+          <section className="glass-card rounded-3xl p-5 sm:p-7 space-y-5">
+            {/* Header + Run Action */}
+            <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+              <div className="flex items-start gap-3">
+                <MsProductLogo product="teams" size={38} />
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h2 className="font-display text-lg sm:text-xl font-extrabold text-[var(--text-primary)]">
+                      Microsoft App Access, Learn Bandwidth &amp; Allowed Domains Advisor
+                    </h2>
+                    {netResult?.endpointsVersion && (
+                      <span className="sky-accent-badge rounded-full px-2.5 py-0.5 font-mono text-[10px] font-bold">
+                        O365 Endpoints v{netResult.endpointsVersion}
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+                    Probes reachability &amp; throughput from <strong>your browser network</strong> directly to Microsoft across 10 apps, benchmarks against official Microsoft Learn articles, exports firewall allowlists, and highlights what to improve vs leave untouched.
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={runNetworkTest}
+                disabled={netLoading}
+                className="mint-pill-btn shrink-0 flex items-center justify-center gap-2 rounded-2xl px-5 py-2.5 text-xs font-bold cursor-pointer disabled:opacity-60"
+              >
+                <RefreshCw className={`h-3.5 w-3.5 ${netLoading ? 'animate-spin' : ''}`} />
+                {netLoading ? 'Testing Bandwidth & 10 Apps...' : 'Re-Run Network & Bandwidth Test'}
+              </button>
+            </div>
+
+            {/* Live Network + Bandwidth Scorecard */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+              <div className="skeuo-well rounded-2xl p-4 space-y-1">
+                <div className="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+                  <span>Your Network Access</span>
+                  <Wifi className="h-3.5 w-3.5" />
+                </div>
+                <div className="font-display text-2xl font-extrabold text-[var(--text-primary)]">
+                  {services.length ? `${accessibleAppsCount} / ${services.length}` : '—'}
+                </div>
+                <div className="text-[11px] text-[var(--text-secondary)]">
+                  {blockedCount > 0
+                    ? `${blockedCount} blocked from browser • ${optimalCount} optimal`
+                    : `${optimalCount} optimal • ${attentionCount} watch capacity`}
+                </div>
+              </div>
+
+              <div className="skeuo-well rounded-2xl p-4 space-y-1">
+                <div className="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-300">
+                  <span>Microsoft Learn Bandwidth</span>
+                  <Gauge className="h-3.5 w-3.5" />
+                </div>
+                <div className="font-display text-2xl font-extrabold text-[var(--text-primary)]">
+                  {effectiveMbps > 0 ? `${effectiveMbps} Mbps` : netLoading ? 'Measuring...' : '—'}
+                </div>
+                <div className="text-[11px] text-[var(--text-secondary)] truncate">
+                  {manualWanMbps.trim() !== ''
+                    ? 'Manual branch WAN simulation active'
+                    : bandwidth?.sourceLabel || 'Downstream Microsoft CDN speed'}
+                </div>
+              </div>
+
+              <div className="skeuo-well rounded-2xl p-4 space-y-1">
+                <div className="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-violet-700 dark:text-violet-300">
+                  <span>Client RTT &amp; Jitter</span>
+                  <Activity className="h-3.5 w-3.5" />
+                </div>
+                <div className="font-display text-2xl font-extrabold text-[var(--text-primary)]">
+                  {evaluatedApps.length
+                    ? `${Math.round(
+                        evaluatedApps.reduce((a, b) => a + b.effectiveLatencyMs, 0) /
+                          evaluatedApps.length
+                      )} ms`
+                    : '—'}
+                </div>
+                <div className="text-[11px] text-[var(--text-secondary)]">
+                  Avg Jitter: {bandwidth?.avgJitterMs ?? 0} ms (Teams target &lt; 30 ms)
+                </div>
+              </div>
+
+              <div className="skeuo-well rounded-2xl p-4 space-y-2">
+                <div className="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-300">
+                  <span>Concurrent Users / WAN Sim</span>
+                  <span>{concurrentUsers} {concurrentUsers === 1 ? 'User' : 'Users'}</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  {[1, 10, 25, 50].map((u) => (
+                    <button
+                      key={u}
+                      type="button"
+                      onClick={() => setConcurrentUsers(u)}
+                      className={`flex-1 rounded-lg py-1 text-[10px] font-bold cursor-pointer transition ${
+                        concurrentUsers === u
+                          ? 'gold-pill-btn'
+                          : 'bg-white/70 dark:bg-emerald-950/50 text-[var(--text-secondary)] border border-emerald-500/15'
+                      }`}
+                    >
+                      {u}
+                    </button>
+                  ))}
+                  <input
+                    type="number"
+                    min={0}
+                    step={1}
+                    value={manualWanMbps}
+                    onChange={(e) => setManualWanMbps(e.target.value)}
+                    placeholder="Sim Mbps"
+                    title="Optional: test your branch Mbps ceiling (leave blank for live measured)"
+                    className="w-20 rounded-lg border border-emerald-500/20 bg-white/80 dark:bg-emerald-950/50 px-2 py-1 font-mono text-[10px] text-[var(--text-primary)]"
+                  />
+                </div>
               </div>
             </div>
-            <button
-              type="button"
-              onClick={runNetworkTest}
-              disabled={netLoading}
-              className="mint-pill-btn flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold cursor-pointer"
-            >
-              <RefreshCw className={`h-3.5 w-3.5 ${netLoading ? 'animate-spin' : ''}`} />
-              {netLoading ? 'Probing Endpoints...' : 'Run Live Network Test'}
-            </button>
-          </div>
 
-          {netResult && (
-            <div className="space-y-4">
-              <div className="flex flex-wrap gap-3 text-xs font-bold">
-                <span className="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-3.5 py-1.5 text-emerald-700 dark:text-emerald-300">
-                  Reachable: {netResult.reachableCount} / {netResult.totalCount} Microsoft Endpoints
+            {/* Secondary Telemetry Note */}
+            {bandwidth && (bandwidth.portalUploadMbps || bandwidth.navigatorDownlinkMbps) && (
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-emerald-500/8 border border-emerald-500/18 px-4 py-2 text-[11px] text-[var(--text-secondary)]">
+                <span>
+                  <strong>Link Signals:</strong>{' '}
+                  {bandwidth.learnCdnMbps !== null && `Microsoft Learn CDN Down: ${bandwidth.learnCdnMbps} Mbps • `}
+                  {bandwidth.navigatorDownlinkMbps !== null && `Browser Downlink Est: ${bandwidth.navigatorDownlinkMbps} Mbps • `}
+                  {bandwidth.portalUploadMbps !== null && `Portal Upload Probe: ${bandwidth.portalUploadMbps} Mbps`}
                 </span>
-                <span className="rounded-full bg-sky-500/15 border border-sky-500/30 px-3.5 py-1.5 text-sky-700 dark:text-sky-300">
-                  Average Round-Trip: {netResult.avgLatencyMs} ms
+                <span className="font-mono text-[10px] text-[var(--text-muted)]">
+                  Benchmarks sourced from Learn (Teams / W365 / Copilot / OneDrive / Intune)
                 </span>
               </div>
+            )}
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
-                {netResult.endpoints.map((ep) => (
-                  <div
-                    key={ep.id}
-                    className="rounded-2xl border border-emerald-500/18 bg-white/70 dark:bg-emerald-950/35 p-4 space-y-2"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-bold uppercase text-[var(--text-muted)]">
-                        {ep.category}
-                      </span>
-                      <span
-                        className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-bold ${
-                          ep.reachable
-                            ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                            : 'bg-rose-500/15 text-rose-600 dark:text-rose-300'
-                        }`}
-                      >
-                        {ep.reachable ? `${ep.latencyMs}ms` : 'FAIL'}
-                      </span>
+            {/* Sub-Navigation inside Tool 3 */}
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="skeuo-well clay-rail rounded-2xl p-1.5 flex items-center gap-1.5 overflow-x-auto max-w-full">
+                <button
+                  type="button"
+                  onClick={() => setNetSubTab('apps')}
+                  className={`shrink-0 whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-bold cursor-pointer transition ${
+                    netSubTab === 'apps' ? 'mint-pill-btn' : 'text-[var(--text-secondary)]'
+                  }`}
+                >
+                  App Bandwidth &amp; Access ({evaluatedApps.length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setNetSubTab('advice')}
+                  className={`shrink-0 whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-bold cursor-pointer transition ${
+                    netSubTab === 'advice' ? 'gold-pill-btn' : 'text-[var(--text-secondary)]'
+                  }`}
+                >
+                  Improve vs Do NOT ({improveList.length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setNetSubTab('domains')}
+                  className={`shrink-0 whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-bold cursor-pointer transition ${
+                    netSubTab === 'domains' ? 'sky-pill-btn' : 'text-[var(--text-secondary)]'
+                  }`}
+                >
+                  Allowed Domains &amp; IPs
+                </button>
+              </div>
+
+              {netSubTab === 'apps' && (
+                <div className="skeuo-well rounded-2xl p-1 flex flex-wrap items-center gap-1 shrink-0">
+                  {(
+                    [
+                      ['all', `All (${evaluatedApps.length})`],
+                      ['optimal', `Optimal (${optimalCount})`],
+                      ['attention', `Improve (${attentionCount})`],
+                      ['blocked', `Blocked (${blockedCount})`],
+                    ] as const
+                  ).map(([fid, flabel]) => (
+                    <button
+                      key={fid}
+                      type="button"
+                      onClick={() => setNetFilter(fid)}
+                      className={`rounded-xl px-2.5 py-1 text-[11px] font-bold cursor-pointer transition ${
+                        netFilter === fid
+                          ? 'bg-emerald-500 text-white shadow-sm'
+                          : 'text-[var(--text-secondary)]'
+                      }`}
+                    >
+                      {flabel}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* SUB-TAB 1: APPLICATION-WISE ACCESS & LEARN BANDWIDTH MATRIX */}
+            {netSubTab === 'apps' && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {filteredApps.map((app) => {
+                  const badgeTone =
+                    app.verdict === 'optimal'
+                      ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30'
+                      : app.verdict === 'blocked'
+                      ? 'bg-rose-500/15 text-rose-600 dark:text-rose-300 border-rose-500/30'
+                      : 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30';
+
+                  const tierClass =
+                    app.learnSpec.optimizationTier === 'Optimize'
+                      ? 'gold-accent-badge'
+                      : app.learnSpec.optimizationTier === 'Allow'
+                      ? 'sky-accent-badge'
+                      : 'violet-accent-badge';
+
+                  const bwRatio =
+                    effectiveMbps > 0
+                      ? Math.min(100, Math.round((effectiveMbps / Math.max(0.1, app.reqRecMbps)) * 100))
+                      : 0;
+
+                  return (
+                    <article
+                      key={app.id}
+                      className="skeuo-well rounded-3xl p-4 sm:p-5 flex flex-col justify-between gap-3.5"
+                    >
+                      <div className="space-y-3">
+                        {/* App Header */}
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="flex items-start gap-3 min-w-0">
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-white/90 dark:bg-emerald-950/70 border border-emerald-500/20 shadow-sm">
+                              <MsProductLogo product={app.productKey} size={24} />
+                            </div>
+                            <div className="min-w-0">
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                                  {app.category}
+                                </span>
+                                <span className={`rounded-full px-2 py-0.5 text-[9px] font-extrabold ${tierClass}`}>
+                                  {app.learnSpec.optimizationTier}
+                                </span>
+                              </div>
+                              <h3 className="text-sm sm:text-base font-extrabold text-[var(--text-primary)] truncate">
+                                {app.name}
+                              </h3>
+                              <p className="text-[11px] text-[var(--text-secondary)] truncate">
+                                {app.suiteRole}
+                              </p>
+                            </div>
+                          </div>
+
+                          <span className={`shrink-0 rounded-full border px-2.5 py-1 text-[10px] font-extrabold ${badgeTone}`}>
+                            {app.verdictLabel}
+                          </span>
+                        </div>
+
+                        {/* Live Access & Latency Telemetry Strip */}
+                        <div className="grid grid-cols-3 gap-2 rounded-2xl bg-white/65 dark:bg-emerald-950/45 border border-emerald-500/15 p-2.5 text-[11px]">
+                          <div>
+                            <div className="text-[9px] font-bold uppercase text-[var(--text-muted)]">Browser Access</div>
+                            <div className={`font-bold ${app.effectiveAccessible ? 'text-emerald-600 dark:text-emerald-300' : 'text-rose-500'}`}>
+                              {app.effectiveAccessible ? 'Accessible' : 'Blocked'}
+                            </div>
+                            <div className="font-mono text-[10px] text-[var(--text-muted)]">{app.statusNote}</div>
+                          </div>
+                          <div>
+                            <div className="text-[9px] font-bold uppercase text-[var(--text-muted)]">Latency / Target</div>
+                            <div className={`font-mono font-bold ${app.latencyPass ? 'text-[var(--text-primary)]' : 'text-amber-600 dark:text-amber-300'}`}>
+                              {app.effectiveLatencyMs}ms / &lt;{app.learnSpec.maxLatencyMs}ms
+                            </div>
+                            <div className="font-mono text-[10px] text-[var(--text-muted)]">Jitter ±{app.effectiveJitterMs}ms</div>
+                          </div>
+                          <div>
+                            <div className="text-[9px] font-bold uppercase text-[var(--text-muted)]">IP &amp; TLS Rule</div>
+                            <div className="font-mono font-bold text-sky-700 dark:text-sky-300 truncate">
+                              {app.resolvedIp || 'Unresolved'}
+                            </div>
+                            <div className="text-[10px] font-semibold text-amber-700 dark:text-amber-300 truncate">
+                              {app.learnSpec.sslInspectionPolicy === 'MUST_BYPASS'
+                                ? 'Bypass SSL Inspect'
+                                : app.learnSpec.sslInspectionPolicy === 'AVOID_INSPECTION'
+                                ? 'Avoid SSL Decrypt'
+                                : 'TLS Inspect OK'}
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Learn Bandwidth Requirement Meter */}
+                        <div className="space-y-1.5">
+                          <div className="flex items-center justify-between text-[11px]">
+                            <span className="font-bold text-[var(--text-primary)]">
+                              Learn Bandwidth ({concurrentUsers} {concurrentUsers === 1 ? 'user' : 'users'}):{' '}
+                              <span className="font-mono text-emerald-700 dark:text-emerald-300">
+                                {app.reqMinMbps}–{app.reqRecMbps} Mbps
+                              </span>
+                            </span>
+                            {effectiveMbps > 0 && (
+                              <span className="font-mono text-[10px] font-bold text-[var(--text-muted)]">
+                                {effectiveMbps} Mbps ({bwRatio}%)
+                              </span>
+                            )}
+                          </div>
+                          <div className="h-2 w-full rounded-full bg-emerald-500/15 overflow-hidden">
+                            <div
+                              className={`h-full transition-all duration-300 ${
+                                app.verdict === 'blocked'
+                                  ? 'bg-rose-500'
+                                  : app.recBwPass
+                                  ? 'bg-gradient-to-r from-emerald-500 to-sky-500'
+                                  : app.minBwPass
+                                  ? 'bg-amber-400'
+                                  : 'bg-rose-500'
+                              }`}
+                              style={{ width: `${effectiveMbps > 0 ? Math.max(8, bwRatio) : 0}%` }}
+                            />
+                          </div>
+                          <p className="text-[10px] text-[var(--text-muted)] leading-snug">
+                            <strong>Learn Spec:</strong> {app.learnSpec.bandwidthBreakdown} • Ports TCP{' '}
+                            <code className="font-mono">{app.learnSpec.tcpPorts}</code>
+                            {app.learnSpec.udpPorts !== 'None' && (
+                              <>
+                                {' '}/ UDP <code className="font-mono">{app.learnSpec.udpPorts}</code>
+                              </>
+                            )}
+                          </p>
+                        </div>
+
+                        {/* Allowed Domains Preview Chips */}
+                        <div className="flex flex-wrap gap-1">
+                          {app.allowedDomains.slice(0, 4).map((d) => (
+                            <span
+                              key={d}
+                              className="rounded-lg bg-white/75 dark:bg-emerald-950/60 border border-emerald-500/15 px-2 py-0.5 font-mono text-[10px] text-sky-700 dark:text-sky-300"
+                            >
+                              {d}
+                            </span>
+                          ))}
+                          {app.allowedDomains.length > 4 && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setSelectedDomainAppId(app.id);
+                                setNetSubTab('domains');
+                              }}
+                              className="rounded-lg bg-emerald-500/12 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 cursor-pointer"
+                            >
+                              +{app.allowedDomains.length - 4} more &amp; IPs →
+                            </button>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Quick Action / Guidance Footer */}
+                      <div className="pt-2.5 border-t border-emerald-500/15 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedDomainAppId(app.id);
+                            setNetSubTab('domains');
+                          }}
+                          className="font-bold text-sky-700 dark:text-sky-300 hover:underline cursor-pointer"
+                        >
+                          Allowed Domains &amp; IPs →
+                        </button>
+                        <a
+                          href={app.learnSpec.learnDocUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1 font-bold text-emerald-600 dark:text-emerald-400 hover:underline"
+                        >
+                          Learn Article <ExternalLink className="h-3 w-3" />
+                        </a>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+
+            {/* SUB-TAB 2: PERSONALIZED WHAT TO IMPROVE VS WHAT NOT TO TOUCH */}
+            {netSubTab === 'advice' && (
+              <div className="space-y-5">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                  {/* Left: What Needs Improvement */}
+                  <div className="rounded-3xl border border-amber-500/30 bg-amber-500/8 p-5 space-y-3">
+                    <div className="flex items-center gap-2 text-sm font-extrabold text-amber-800 dark:text-amber-300">
+                      <AlertTriangle className="h-4 w-4 shrink-0" />
+                      <span>What to Improve on Your Network ({improveList.length} Services Flagged)</span>
                     </div>
-                    <div className="text-sm font-bold text-[var(--text-primary)]">{ep.name}</div>
-                    <div className="font-mono text-[11px] text-sky-700 dark:text-sky-300 truncate">
-                      {ep.host}
+
+                    {improveList.length === 0 ? (
+                      <div className="rounded-2xl bg-white/75 dark:bg-emerald-950/45 p-4 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+                        All 10 Microsoft services meet Learn latency, bandwidth, and access thresholds for{' '}
+                        {concurrentUsers} concurrent user{concurrentUsers > 1 ? 's' : ''}! No urgent changes needed.
+                      </div>
+                    ) : (
+                      <div className="space-y-2.5">
+                        {improveList.map((app) => (
+                          <div
+                            key={app.id}
+                            className="rounded-2xl bg-white/80 dark:bg-emerald-950/50 border border-amber-500/20 p-3.5 space-y-1.5"
+                          >
+                            <div className="flex items-center justify-between gap-2">
+                              <div className="flex items-center gap-2 text-xs font-extrabold text-[var(--text-primary)]">
+                                <MsProductLogo product={app.productKey} size={18} />
+                                {app.name}
+                              </div>
+                              <span className="font-mono text-[10px] font-bold text-amber-700 dark:text-amber-300">
+                                {app.effectiveLatencyMs}ms • min {app.reqMinMbps} Mbps
+                              </span>
+                            </div>
+                            {app.reasons.map((rsn) => (
+                              <div key={rsn} className="text-[11px] font-semibold text-rose-600 dark:text-rose-300">
+                                • {rsn}
+                              </div>
+                            ))}
+                            <p className="text-[11px] text-[var(--text-secondary)]">
+                              <strong className="text-emerald-700 dark:text-emerald-300">Recommended Fix:</strong>{' '}
+                              {app.improveAdvice}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Right: What NOT to Change / Healthy Paths & Critical Don'ts */}
+                  <div className="rounded-3xl border border-emerald-500/25 bg-emerald-500/8 p-5 space-y-3">
+                    <div className="flex items-center gap-2 text-sm font-extrabold text-emerald-800 dark:text-emerald-300">
+                      <ThumbsUp className="h-4 w-4 shrink-0" />
+                      <span>What NOT to Improve / Leave Untouched ({healthyList.length} Healthy)</span>
                     </div>
-                    <div className="flex items-center justify-between text-[10px] font-mono text-[var(--text-muted)]">
-                      <span>IP: {ep.resolvedIp || 'N/A'}</span>
-                      <span>HTTP {ep.httpStatus || 'ERR'}</span>
+
+                    {healthyList.length > 0 && (
+                      <div className="rounded-2xl bg-white/80 dark:bg-emerald-950/50 border border-emerald-500/20 p-3.5 space-y-1.5">
+                        <div className="text-xs font-bold text-emerald-700 dark:text-emerald-300">
+                          Already Passing Learn Baselines (Do Not Re-Route):
+                        </div>
+                        <div className="flex flex-wrap gap-1.5">
+                          {healthyList.map((h) => (
+                            <span
+                              key={h.id}
+                              className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300"
+                            >
+                              <CheckCircle2 className="h-3 w-3" /> {h.name} ({h.effectiveLatencyMs}ms)
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="space-y-2">
+                      {evaluatedApps.slice(0, 6).map((app) => (
+                        <div
+                          key={app.id}
+                          className="rounded-2xl bg-white/80 dark:bg-emerald-950/45 border border-rose-500/20 p-3 text-[11px] flex items-start gap-2.5"
+                        >
+                          <Ban className="h-4 w-4 text-rose-500 shrink-0 mt-0.5" />
+                          <div>
+                            <strong className="text-[var(--text-primary)]">{app.name} — Do NOT:</strong>{' '}
+                            <span className="text-[var(--text-secondary)]">{app.doNotAdvice}</span>
+                          </div>
+                        </div>
+                      ))}
                     </div>
                   </div>
-                ))}
+                </div>
               </div>
-            </div>
-          )}
+            )}
 
-          {/* M365 & Teams Firewall Reference */}
-          <div className="rounded-2xl border border-emerald-500/18 bg-emerald-500/8 p-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-            <div>
-              <div className="font-bold text-emerald-700 dark:text-emerald-300">Teams Real-Time Media (UDP)</div>
-              <p className="mt-1 text-[var(--text-secondary)]">
-                Allow outbound <strong>UDP 3478–3481</strong> to <code className="font-mono">13.107.64.0/18</code>, <code className="font-mono">52.112.0.0/14</code>, <code className="font-mono">52.122.0.0/15</code> bypassing VPN proxy for crisp calls.
-              </p>
-            </div>
-            <div>
-              <div className="font-bold text-emerald-700 dark:text-emerald-300">M365 Optimize / Allow Core (TCP)</div>
-              <p className="mt-1 text-[var(--text-secondary)]">
-                Allow outbound <strong>TCP 443 &amp; 80</strong> to <code className="font-mono">*.office.com</code>, <code className="font-mono">*.office365.com</code>, <code className="font-mono">login.microsoftonline.com</code>, and <code className="font-mono">*.microsoftonline.com</code>.
-              </p>
-            </div>
-            <div>
-              <div className="font-bold text-emerald-700 dark:text-emerald-300">Intune &amp; Autopilot Endpoints</div>
-              <p className="mt-1 text-[var(--text-secondary)]">
-                Whitelist <code className="font-mono">*.manage.microsoft.com</code>, <code className="font-mono">ztd.dds.microsoft.com</code>, and <code className="font-mono">cs.dds.microsoft.com</code> without SSL inspection.
-              </p>
-            </div>
-          </div>
-        </section>
-      )}
+            {/* SUB-TAB 3: ALLOWED DOMAINS, PORTS, IP RANGES & EXPORT */}
+            {netSubTab === 'domains' && (
+              <div className="space-y-4">
+                <div className="skeuo-well clay-rail rounded-2xl p-2 flex items-center gap-1.5 overflow-x-auto">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedDomainAppId('all')}
+                    className={`shrink-0 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-bold cursor-pointer ${
+                      selectedDomainAppId === 'all' ? 'mint-pill-btn' : 'text-[var(--text-secondary)]'
+                    }`}
+                  >
+                    All 10 Microsoft Services
+                  </button>
+                  {evaluatedApps.map((a) => (
+                    <button
+                      key={a.id}
+                      type="button"
+                      onClick={() => setSelectedDomainAppId(a.id)}
+                      className={`shrink-0 whitespace-nowrap flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold cursor-pointer ${
+                        selectedDomainAppId === a.id
+                          ? 'sky-pill-btn'
+                          : 'bg-white/70 dark:bg-emerald-950/45 text-[var(--text-secondary)]'
+                      }`}
+                    >
+                      <MsProductLogo product={a.productKey} size={14} />
+                      <span>{a.name.split('&')[0].trim()}</span>
+                    </button>
+                  ))}
+                </div>
+
+                {/* Export Controls */}
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-sky-500/8 border border-sky-500/20 px-4 py-3 text-xs">
+                  <div className="font-bold text-[var(--text-primary)]">
+                    Showing <span className="font-mono text-sky-700 dark:text-sky-300">{allUniqueDomains.length}</span> unique FQDNs &amp;{' '}
+                    <span className="font-mono text-emerald-700 dark:text-emerald-300">{allUniqueIps.length}</span> CIDR blocks
+                    {netResult?.endpointsVersion ? ` (synced with endpoints.office.com v${netResult.endpointsVersion})` : ''}
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => copyVal('alldomains', allUniqueDomains.join('\n'))}
+                      className="mint-pill-btn flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[11px] font-bold cursor-pointer"
+                    >
+                      {copiedKey === 'alldomains' ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                      Copy Domains List
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => copyVal('pacbypass', pacBypassScript)}
+                      className="sky-pill-btn flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[11px] font-bold cursor-pointer"
+                    >
+                      {copiedKey === 'pacbypass' ? <Check className="h-3.5 w-3.5" /> : <Lock className="h-3.5 w-3.5" />}
+                      Copy PAC Bypass Script
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const exportObj = domainsForScope.map((a) => ({
+                          id: a.id,
+                          application: a.name,
+                          category: a.learnSpec.optimizationTier,
+                          tcpPorts: a.learnSpec.tcpPorts,
+                          udpPorts: a.learnSpec.udpPorts,
+                          sslInspectionPolicy: a.learnSpec.sslInspectionPolicy,
+                          learnMinMbpsPerUser: a.learnSpec.minMbps,
+                          learnRecommendedMbpsPerUser: a.learnSpec.recommendedMbps,
+                          allowedDomains: a.allowedDomains,
+                          ipRanges: a.ipRanges,
+                        }));
+                        const blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: 'application/json' });
+                        const u = URL.createObjectURL(blob);
+                        const link = document.createElement('a');
+                        link.href = u;
+                        link.download = `ms365-help-allowed-domains-${selectedDomainAppId}.json`;
+                        link.click();
+                        URL.revokeObjectURL(u);
+                      }}
+                      className="gold-pill-btn flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[11px] font-bold cursor-pointer"
+                    >
+                      <Download className="h-3.5 w-3.5" /> Export JSON
+                    </button>
+                  </div>
+                </div>
+
+                {/* Per-App Detailed Domains, IPs & Ports Cards */}
+                <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
+                  {domainsForScope.map((a) => (
+                    <div key={a.id} className="skeuo-well rounded-3xl p-4 sm:p-5 space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-2.5">
+                          <MsProductLogo product={a.productKey} size={22} />
+                          <div>
+                            <h3 className="text-sm font-extrabold text-[var(--text-primary)]">{a.name}</h3>
+                            <div className="text-[10px] font-mono text-[var(--text-muted)]">
+                              TCP: {a.learnSpec.tcpPorts} • UDP: {a.learnSpec.udpPorts} • {a.learnSpec.sslInspectionPolicy}
+                            </div>
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => copyVal(`dom-${a.id}`, a.allowedDomains.join('\n'))}
+                          className="rounded-xl bg-emerald-500/15 px-2.5 py-1 text-[10px] font-bold text-emerald-700 dark:text-emerald-300 cursor-pointer"
+                        >
+                          {copiedKey === `dom-${a.id}` ? 'Copied!' : `Copy ${a.allowedDomains.length} Domains`}
+                        </button>
+                      </div>
+
+                      <div className="code-glass rounded-2xl p-3 space-y-2 text-[11px]">
+                        <div>
+                          <div className="text-[10px] font-bold uppercase text-sky-700 dark:text-sky-300 mb-1">
+                            Allowed Domains / FQDNs ({a.liveAreaDomainCount} total in area):
+                          </div>
+                          <div className="flex flex-wrap gap-1.5">
+                            {a.allowedDomains.map((d) => (
+                              <span
+                                key={d}
+                                className="rounded-md bg-white/80 dark:bg-emerald-950/60 border border-sky-500/20 px-2 py-0.5 font-mono text-[10px] text-[var(--text-primary)]"
+                              >
+                                {d}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div>
+                          <div className="text-[10px] font-bold uppercase text-emerald-700 dark:text-emerald-300 mb-1">
+                            Key IPv4 / IPv6 Subnets ({a.liveAreaIpCount} total in area):
+                          </div>
+                          <div className="font-mono text-[10px] text-[var(--text-secondary)] break-words">
+                            {a.ipRanges.join(', ')}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </section>
+        );
+      })()}
 
       {/* TOOL 4: LIVE DOMAIN MX / SPF / DKIM / DMARC INSPECTOR */}
       {activeTool === 'dns' && (

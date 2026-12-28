@@ -193,74 +193,641 @@ export async function inspectDomainDns(rawDomain) {
   };
 }
 
-const MS_ENDPOINTS = [
-  { id: 'entra', name: 'Microsoft Entra ID Auth', host: 'login.microsoftonline.com', url: 'https://login.microsoftonline.com/common/v2.0/.well-known/openid-configuration', category: 'Identity' },
-  { id: 'graph', name: 'Microsoft Graph API', host: 'graph.microsoft.com', url: 'https://graph.microsoft.com/v1.0/$metadata', category: 'APIs & Automation' },
-  { id: 'exchange', name: 'Exchange Online Edge', host: 'outlook.office365.com', url: 'https://outlook.office365.com/autodiscover/autodiscover.json', category: 'Mail Flow' },
-  { id: 'teams', name: 'Microsoft Teams Web', host: 'teams.microsoft.com', url: 'https://teams.microsoft.com', category: 'Collaboration' },
-  { id: 'azure', name: 'Azure Portal & ARM', host: 'portal.azure.com', url: 'https://portal.azure.com', category: 'Azure Cloud' },
-  { id: 'intune', name: 'Microsoft Intune MDM', host: 'manage.microsoft.com', url: 'https://manage.microsoft.com', category: 'Endpoint' },
-  { id: 'learn', name: 'Microsoft Learn Catalog', host: 'learn.microsoft.com', url: 'https://learn.microsoft.com/api/catalog/?locale=en-us&type=certifications', category: 'Academy' },
-  { id: 'm365status', name: 'Azure Status Feed', host: 'azurestatuscdn.azureedge.net', url: 'https://azurestatuscdn.azureedge.net/en-us/status/feed/', category: 'Service Health' },
+const ENDPOINTS_VERSION_URL =
+  'https://endpoints.office.com/version/worldwide?clientrequestid=b10c5ed1-bad1-445f-b386-b919946339a7';
+const ENDPOINTS_WORLDWIDE_URL =
+  'https://endpoints.office.com/endpoints/worldwide?clientrequestid=b10c5ed1-bad1-445f-b386-b919946339a7';
+
+let endpointsCache = {
+  fetchedAt: 0,
+  version: null,
+  byArea: null,
+};
+
+async function fetchLiveMicrosoftEndpoints() {
+  const fresh = Date.now() - endpointsCache.fetchedAt < 60 * 60 * 1000;
+  if (fresh && endpointsCache.byArea) return endpointsCache;
+
+  try {
+    const [verRes, listRes] = await Promise.all([
+      safeFetchJson(ENDPOINTS_VERSION_URL, 6000),
+      safeFetchJson(ENDPOINTS_WORLDWIDE_URL, 8000),
+    ]);
+
+    const rawList = Array.isArray(listRes.json) ? listRes.json : [];
+    const byArea = {};
+
+    for (const entry of rawList) {
+      const area = entry.serviceArea || 'Common';
+      if (!byArea[area]) {
+        byArea[area] = {
+          area,
+          displayName: entry.serviceAreaDisplayName || area,
+          urls: new Set(),
+          ips: new Set(),
+          tcpPorts: new Set(),
+          udpPorts: new Set(),
+          optimizeUrls: new Set(),
+          allowUrls: new Set(),
+          defaultUrls: new Set(),
+          expressRouteCount: 0,
+        };
+      }
+      const bucket = byArea[area];
+      (entry.urls || []).forEach((u) => {
+        bucket.urls.add(u);
+        if (entry.category === 'Optimize') bucket.optimizeUrls.add(u);
+        else if (entry.category === 'Allow') bucket.allowUrls.add(u);
+        else bucket.defaultUrls.add(u);
+      });
+      (entry.ips || []).forEach((ip) => bucket.ips.add(ip));
+      if (entry.tcpPorts) {
+        String(entry.tcpPorts)
+          .split(',')
+          .map((s) => s.trim())
+          .filter(Boolean)
+          .forEach((p) => bucket.tcpPorts.add(p));
+      }
+      if (entry.udpPorts) {
+        String(entry.udpPorts)
+          .split(',')
+          .map((s) => s.trim())
+          .filter(Boolean)
+          .forEach((p) => bucket.udpPorts.add(p));
+      }
+      if (entry.expressRoute) bucket.expressRouteCount += 1;
+    }
+
+    const serialized = {};
+    for (const [area, b] of Object.entries(byArea)) {
+      serialized[area] = {
+        area,
+        displayName: b.displayName,
+        urls: Array.from(b.urls),
+        ips: Array.from(b.ips),
+        tcpPorts: Array.from(b.tcpPorts).join(', '),
+        udpPorts: Array.from(b.udpPorts).join(', '),
+        optimizeUrls: Array.from(b.optimizeUrls),
+        allowUrls: Array.from(b.allowUrls),
+        defaultUrls: Array.from(b.defaultUrls),
+        expressRouteCount: b.expressRouteCount,
+      };
+    }
+
+    endpointsCache = {
+      fetchedAt: Date.now(),
+      version: verRes.json?.latest || null,
+      byArea: serialized,
+    };
+  } catch {
+    // Keep prior cache or null cleanly
+  }
+
+  return endpointsCache;
+}
+
+const MS_APP_SERVICE_SPECS = [
+  {
+    id: 'teams',
+    name: 'Microsoft Teams',
+    suiteRole: 'Real-Time Voice, HD Video, Screen Share & Channels',
+    productKey: 'teams',
+    category: 'Collaboration',
+    serviceAreaKey: 'Skype',
+    host: 'teams.microsoft.com',
+    probeUrl: 'https://teams.microsoft.com/robots.txt',
+    browserProbeUrl: 'https://teams.microsoft.com/robots.txt',
+    learnSpec: {
+      minMbps: 1.2,
+      recommendedMbps: 4.0,
+      bandwidthBreakdown: 'Peer Audio: 30-40 kbps | 720p HD Video: 1.2 Mbps | Group HD Video: 1.5-2.0 Mbps',
+      maxLatencyMs: 100,
+      maxJitterMs: 30,
+      maxLossPct: 1.0,
+      optimizationTier: 'Optimize',
+      tcpPorts: '80, 443',
+      udpPorts: '3478-3481 (STUN/Media)',
+      sslInspectionPolicy: 'MUST_BYPASS',
+      learnDocTitle: 'Prepare your organization network for Microsoft Teams',
+      learnDocUrl: 'https://learn.microsoft.com/microsoftteams/prepare-network',
+    },
+    staticDomains: [
+      'teams.microsoft.com',
+      '*.teams.microsoft.com',
+      'teams.cloud.microsoft',
+      '*.lync.com',
+      '*.skype.com',
+      '*.sfbassets.com',
+      '*.urlp.sfbassets.com',
+    ],
+    staticIps: ['13.107.64.0/18', '52.112.0.0/14', '52.122.0.0/15', '2603:1063::/38'],
+    improveAdvice:
+      'Allow UDP 3478-3481 outbound, bypass VPN tunneling & SSL decryption for Optimize media ranges, and apply QoS DSCP EF (46) audio / AF41 (34) video.',
+    doNotAdvice:
+      'Do NOT force Teams media through corporate HTTP proxies or inspect TLS on 13.107.64.0/18 — fallback to TCP 443 causes robotic voice and frozen video.',
+  },
+  {
+    id: 'copilot',
+    name: 'Microsoft 365 Copilot & AI',
+    suiteRole: 'AI Chat, Word/Excel/Teams Grounding & WebSockets',
+    productKey: 'copilot',
+    category: 'AI & Copilot',
+    serviceAreaKey: 'Common',
+    host: 'copilot.microsoft.com',
+    probeUrl: 'https://copilot.microsoft.com/robots.txt',
+    browserProbeUrl: 'https://copilot.microsoft.com/robots.txt',
+    learnSpec: {
+      minMbps: 1.5,
+      recommendedMbps: 5.0,
+      bandwidthBreakdown: 'Streaming AI Tokens (wss://): ~0.5 Mbps | Doc + Web Grounding: 1.5-5.0 Mbps per user',
+      maxLatencyMs: 150,
+      maxJitterMs: 40,
+      maxLossPct: 1.0,
+      optimizationTier: 'Allow',
+      tcpPorts: '443 (HTTPS + WebSocket wss://)',
+      udpPorts: 'None required (443 QUIC optional)',
+      sslInspectionPolicy: 'AVOID_INSPECTION',
+      learnDocTitle: 'Microsoft 365 Copilot network requirements',
+      learnDocUrl: 'https://learn.microsoft.com/copilot/microsoft-365/microsoft-365-copilot-requirements',
+    },
+    staticDomains: [
+      'copilot.microsoft.com',
+      '*.copilot.microsoft.com',
+      '*.cloud.microsoft',
+      'm365.cloud.microsoft',
+      '*.bing.com',
+      '*.bingapis.com',
+      'graph.microsoft.com',
+      'substrate.office.com',
+    ],
+    staticIps: ['13.107.6.152/31', '13.107.18.10/31', '52.108.0.0/14', '204.79.197.0/24'],
+    improveAdvice:
+      'Permit persistent WebSocket (wss://) connections to *.cloud.microsoft and copilot.microsoft.com without aggressive proxy idle timeouts, and allow *.bing.com for web grounding.',
+    doNotAdvice:
+      'Do NOT strip Upgrade/Connection WebSocket headers on proxies or apply strict SSL buffer inspection that delays AI token streaming.',
+  },
+  {
+    id: 'exchange',
+    name: 'Exchange Online & Outlook',
+    suiteRole: 'Mail Flow, OWA, MAPI/HTTP & Autodiscover',
+    productKey: 'exchange',
+    category: 'Mail Flow',
+    serviceAreaKey: 'Exchange',
+    host: 'outlook.office365.com',
+    probeUrl: 'https://outlook.office.com/robots.txt',
+    browserProbeUrl: 'https://outlook.office.com/robots.txt',
+    learnSpec: {
+      minMbps: 0.5,
+      recommendedMbps: 2.0,
+      bandwidthBreakdown: 'Cached Mode Mail: 0.5 Mbps | Online Mode & Large Attachments / Migrations: 2.0+ Mbps',
+      maxLatencyMs: 150,
+      maxJitterMs: 50,
+      maxLossPct: 1.5,
+      optimizationTier: 'Optimize',
+      tcpPorts: '80, 443',
+      udpPorts: '443',
+      sslInspectionPolicy: 'MUST_BYPASS',
+      learnDocTitle: 'Microsoft 365 network connectivity principles',
+      learnDocUrl: 'https://learn.microsoft.com/microsoft-365/enterprise/microsoft-365-network-connectivity-principles',
+    },
+    staticDomains: [
+      'outlook.cloud.microsoft',
+      'outlook.office.com',
+      'outlook.office365.com',
+      'autodiscover.*.com',
+      'smtp.office365.com',
+      '*.protection.outlook.com',
+    ],
+    staticIps: ['13.107.6.152/31', '40.96.0.0/13', '40.104.0.0/15', '52.96.0.0/14', '2603:1006::/36'],
+    improveAdvice:
+      'Enable local branch internet egress to the nearest Microsoft Service Front Door and exempt Optimize Exchange URLs from proxy authentication and SSL decryption.',
+    doNotAdvice:
+      'Do NOT hairpin MAPI/HTTP Outlook traffic through distant central HQ VPN data centers; long-lived Outlook connections choke central proxy session tables.',
+  },
+  {
+    id: 'sharepoint',
+    name: 'SharePoint Online & OneDrive',
+    suiteRole: 'Document Co-Authoring, KFM Sync & Libraries',
+    productKey: 'onedrive',
+    category: 'Files & Storage',
+    serviceAreaKey: 'SharePoint',
+    host: 'sharepoint.com',
+    probeUrl: 'https://www.onedrive.com/robots.txt',
+    browserProbeUrl: 'https://www.onedrive.com/robots.txt',
+    learnSpec: {
+      minMbps: 2.0,
+      recommendedMbps: 10.0,
+      bandwidthBreakdown: 'Co-authoring & Web Views: 2.0 Mbps | Bulk OneDrive KFM Sync & CDN Transfers: 10+ Mbps',
+      maxLatencyMs: 150,
+      maxJitterMs: 50,
+      maxLossPct: 1.0,
+      optimizationTier: 'Optimize',
+      tcpPorts: '80, 443',
+      udpPorts: 'None',
+      sslInspectionPolicy: 'MUST_BYPASS',
+      learnDocTitle: 'Plan OneDrive sync bandwidth and SharePoint optimization',
+      learnDocUrl: 'https://learn.microsoft.com/sharepoint/use-sync-client-bandwidth',
+    },
+    staticDomains: [
+      '*.sharepoint.com',
+      '*-my.sharepoint.com',
+      '*-files.sharepoint.com',
+      '*.onedrive.com',
+      '*.svc.ms',
+      '*.sharepointonline.com',
+      'spoprod-a.akamaihd.net',
+    ],
+    staticIps: ['13.107.136.0/22', '40.108.128.0/17', '52.104.0.0/14', '2603:1061:1300::/40'],
+    improveAdvice:
+      'Route *.sharepoint.com directly over local SD-WAN egress and cap initial OneDrive KFM upload rates via Intune policy (UploadBandwidthLimit) only during busy hours if WAN saturates.',
+    doNotAdvice:
+      'Do NOT run SharePoint/OneDrive bulk sync through SSL decryptors or single-threaded proxies — proxy CPU saturates quickly on large media chunks.',
+  },
+  {
+    id: 'entra',
+    name: 'Microsoft Entra ID & SSO',
+    suiteRole: 'OpenID Auth, Conditional Access, MFA & Hybrid Join',
+    productKey: 'entra',
+    category: 'Identity & SSO',
+    serviceAreaKey: 'Common',
+    host: 'login.microsoftonline.com',
+    probeUrl: 'https://login.microsoftonline.com/common/v2.0/.well-known/openid-configuration',
+    browserProbeUrl: 'https://login.microsoftonline.com/common/v2.0/.well-known/openid-configuration',
+    learnSpec: {
+      minMbps: 0.25,
+      recommendedMbps: 1.0,
+      bandwidthBreakdown: 'SAML/OIDC Auth & MFA Push: ~150 KB bursts | Low Latency availability is critical',
+      maxLatencyMs: 150,
+      maxJitterMs: 50,
+      maxLossPct: 1.0,
+      optimizationTier: 'Allow',
+      tcpPorts: '80 (CRL), 443 (HTTPS)',
+      udpPorts: 'None',
+      sslInspectionPolicy: 'AVOID_INSPECTION',
+      learnDocTitle: 'Microsoft 365 URLs and IP ranges (ID 56 & 59 Identity)',
+      learnDocUrl: 'https://learn.microsoft.com/microsoft-365/enterprise/urls-and-ip-address-ranges',
+    },
+    staticDomains: [
+      'login.microsoftonline.com',
+      'login.microsoft.com',
+      'login.windows.net',
+      'aadcdn.msftauth.net',
+      'aadcdn.msauth.net',
+      'enterpriseregistration.windows.net',
+      'device.login.microsoftonline.com',
+    ],
+    staticIps: ['20.190.128.0/18', '40.126.0.0/18', '2603:1006:2000::/48', '2603:1016:1400::/48'],
+    improveAdvice:
+      'Allow both TCP 443 and TCP 80 (for CRL/OCSP certificate validation) to ID 56/59 identity domains and add your trusted egress CIDR in Entra Named Locations.',
+    doNotAdvice:
+      'Do NOT inspect Hybrid Join endpoints (enterpriseregistration.windows.net) with MITM proxy certificates — client PRT & certificate auth will fail.',
+  },
+  {
+    id: 'graph',
+    name: 'Microsoft Graph & Power Platform',
+    suiteRole: 'Unified REST APIs, Power Automate & Logic Apps',
+    productKey: 'graph',
+    category: 'APIs & Automation',
+    serviceAreaKey: 'Common',
+    host: 'graph.microsoft.com',
+    probeUrl: 'https://graph.microsoft.com/v1.0/$metadata',
+    browserProbeUrl: 'https://graph.microsoft.com/v1.0/$metadata',
+    learnSpec: {
+      minMbps: 1.0,
+      recommendedMbps: 2.5,
+      bandwidthBreakdown: 'JSON/OData Automation & Power Apps Payloads: 1.0-2.5 Mbps',
+      maxLatencyMs: 200,
+      maxJitterMs: 60,
+      maxLossPct: 1.5,
+      optimizationTier: 'Allow',
+      tcpPorts: '443',
+      udpPorts: 'None',
+      sslInspectionPolicy: 'AVOID_INSPECTION',
+      learnDocTitle: 'Microsoft Graph & Power Platform connectivity requirements',
+      learnDocUrl: 'https://learn.microsoft.com/graph/overview',
+    },
+    staticDomains: [
+      'graph.microsoft.com',
+      'graph.windows.net',
+      '*.powerapps.com',
+      '*.flow.microsoft.com',
+      '*.powerautomate.com',
+      '*.service.signalr.net',
+    ],
+    staticIps: ['20.190.128.0/18', '13.107.213.0/24', '2603:1036:3000::/40'],
+    improveAdvice:
+      'Allow sustained TLS 1.2/1.3 connections and HTTP/2 multiplexing to graph.microsoft.com for PowerShell Graph SDK & Power Platform connectors.',
+    doNotAdvice:
+      'Do NOT block HTTP 401/403 API challenge responses or strip Authorization Bearer headers on reverse proxies.',
+  },
+  {
+    id: 'intune',
+    name: 'Microsoft Intune & Autopilot',
+    suiteRole: 'Cloud MDM, Win32 App Delivery & Zero-Touch Provisioning',
+    productKey: 'intune',
+    category: 'Endpoint MDM',
+    serviceAreaKey: null,
+    host: 'manage.microsoft.com',
+    probeUrl: 'https://portal.manage.microsoft.com',
+    browserProbeUrl: 'https://portal.manage.microsoft.com',
+    learnSpec: {
+      minMbps: 5.0,
+      recommendedMbps: 15.0,
+      bandwidthBreakdown: 'Policy Check-in: 1 Mbps | Win32 App & Autopilot ESP Provisioning: 5-15+ Mbps',
+      maxLatencyMs: 250,
+      maxJitterMs: 60,
+      maxLossPct: 2.0,
+      optimizationTier: 'Allow',
+      tcpPorts: '80, 443',
+      udpPorts: '7680 (Delivery Optimization LAN)',
+      sslInspectionPolicy: 'MUST_BYPASS',
+      learnDocTitle: 'Network endpoints for Microsoft Intune',
+      learnDocUrl: 'https://learn.microsoft.com/mem/intune/fundamentals/endpoints',
+    },
+    staticDomains: [
+      '*.manage.microsoft.com',
+      '*.dm.microsoft.com',
+      'ztd.dds.microsoft.com',
+      'cs.dds.microsoft.com',
+      'intune.microsoft.com',
+      '*.do.dsp.mp.microsoft.com',
+      '*.delivery.mp.microsoft.com',
+    ],
+    staticIps: ['13.107.228.0/24', '52.175.0.0/16', '20.42.0.0/16'],
+    improveAdvice:
+      'Enable Microsoft Delivery Optimization (LAN peering TCP/UDP 7680) so Win32 apps & updates cache across branch PCs instead of downloading 10x over WAN.',
+    doNotAdvice:
+      'NEVER perform SSL/TLS inspection on *.manage.microsoft.com or Autopilot ztd.dds.microsoft.com — Intune explicitly rejects proxied/re-signed TLS certs.',
+  },
+  {
+    id: 'w365',
+    name: 'Windows 365 & Azure Virtual Desktop',
+    suiteRole: 'Direct Stream Cloud PC, RemoteFX & RDP Shortpath',
+    productKey: 'windows',
+    category: 'Cloud PC & VDI',
+    serviceAreaKey: null,
+    host: 'windows365.microsoft.com',
+    probeUrl: 'https://windows365.microsoft.com/robots.txt',
+    browserProbeUrl: 'https://windows365.microsoft.com/robots.txt',
+    learnSpec: {
+      minMbps: 3.0,
+      recommendedMbps: 15.0,
+      bandwidthBreakdown: 'Light: 1.5 Mbps | Medium: 3.0 Mbps | Heavy: 5.0 Mbps | Power/4K Multi-Monitor: 15+ Mbps',
+      maxLatencyMs: 150,
+      maxJitterMs: 30,
+      maxLossPct: 0.1,
+      optimizationTier: 'Optimize',
+      tcpPorts: '443',
+      udpPorts: '3478 (STUN / RDP Shortpath)',
+      sslInspectionPolicy: 'MUST_BYPASS',
+      learnDocTitle: 'Windows 365 & AVD network bandwidth requirements',
+      learnDocUrl: 'https://learn.microsoft.com/windows-365/enterprise/requirements-network',
+    },
+    staticDomains: [
+      'windows365.microsoft.com',
+      '*.wvd.microsoft.com',
+      'rdweb.wvd.microsoft.com',
+      'client.wvd.microsoft.com',
+      'mrsglobalsteus2prod.blob.core.windows.net',
+    ],
+    staticIps: ['51.5.0.0/16', '20.202.0.0/16', '40.64.64.0/18'],
+    improveAdvice:
+      'Target < 150 ms RTT and < 0.1% packet loss; enable UDP RDP Shortpath (STUN 3478) and connect Cloud PCs directly from local internet breakout.',
+    doNotAdvice:
+      'Do NOT backhaul RDP / Direct Stream Cloud PC graphics over double VPN tunnels — latency > 200 ms makes typing and scrolling visibly lag.',
+  },
+  {
+    id: 'defender',
+    name: 'Microsoft Defender XDR & Sentinel',
+    suiteRole: 'Endpoint EDR Telemetry, Cloud Protection & Security Portal',
+    productKey: 'defender',
+    category: 'Security & XDR',
+    serviceAreaKey: null,
+    host: 'security.microsoft.com',
+    probeUrl: 'https://security.microsoft.com',
+    browserProbeUrl: 'https://security.microsoft.com',
+    learnSpec: {
+      minMbps: 1.5,
+      recommendedMbps: 3.0,
+      bandwidthBreakdown: 'EDR Events & Live Response: 0.5-1.5 Mbps | Threat Intelligence & Def Updates: 3.0 Mbps',
+      maxLatencyMs: 250,
+      maxJitterMs: 60,
+      maxLossPct: 2.0,
+      optimizationTier: 'Allow',
+      tcpPorts: '80 (CRL), 443',
+      udpPorts: 'None',
+      sslInspectionPolicy: 'MUST_BYPASS',
+      learnDocTitle: 'Microsoft Defender for Endpoint streamlined connectivity URLs',
+      learnDocUrl: 'https://learn.microsoft.com/defender-endpoint/streamlined-connectivity-urls',
+    },
+    staticDomains: [
+      'security.microsoft.com',
+      '*.security.microsoft.com',
+      '*.endpoint.security.microsoft.com',
+      '*.ods.opinsights.azure.com',
+      '*.oms.opinsights.azure.com',
+      'crl.microsoft.com',
+      'ctldl.windowsupdate.com',
+    ],
+    staticIps: ['20.198.118.0/24', '20.42.65.0/24', '52.168.112.0/20'],
+    improveAdvice:
+      'Use Microsoft Defender streamlined connectivity URLs (endpoint.security.microsoft.com) and allow TCP 80 for crl.microsoft.com certificate checks.',
+    doNotAdvice:
+      'Do NOT decrypt Defender EDR sensor telemetry (*.endpoint.security.microsoft.com) — sensor pinned certs will drop telemetry to Security Center.',
+  },
+  {
+    id: 'azure',
+    name: 'Azure Portal, ARM & Microsoft Learn',
+    suiteRole: 'Control Plane Management, Storage CDN & Docs Catalog',
+    productKey: 'azure',
+    category: 'Azure Cloud',
+    serviceAreaKey: null,
+    host: 'portal.azure.com',
+    probeUrl: 'https://azure.microsoft.com/robots.txt',
+    browserProbeUrl: 'https://azure.microsoft.com/robots.txt',
+    learnSpec: {
+      minMbps: 3.0,
+      recommendedMbps: 10.0,
+      bandwidthBreakdown: 'ARM REST & Portal SPA: 3.0 Mbps | Learn Video, Labs & SDK Downloads: 10+ Mbps',
+      maxLatencyMs: 200,
+      maxJitterMs: 50,
+      maxLossPct: 1.5,
+      optimizationTier: 'Default',
+      tcpPorts: '443',
+      udpPorts: 'None',
+      sslInspectionPolicy: 'STANDARD_INSPECTION_OK',
+      learnDocTitle: 'Azure Portal URLs & firewall allowlist requirements',
+      learnDocUrl: 'https://learn.microsoft.com/azure/azure-portal/azure-portal-safelist-urls',
+    },
+    staticDomains: [
+      'portal.azure.com',
+      'management.azure.com',
+      '*.portal.azure.net',
+      '*.hosting.portal.azure.net',
+      'learn.microsoft.com',
+      '*.blob.core.windows.net',
+      'azurestatuscdn.azureedge.net',
+    ],
+    staticIps: ['150.171.84.0/24', '20.49.0.0/16', '13.107.246.0/24'],
+    improveAdvice:
+      'Permit *.hosting.portal.azure.net and management.azure.com over HTTP/2 so Azure blades and Cloud Shell load concurrently without browser connection stalling.',
+    doNotAdvice:
+      'Standard TLS inspection on portal UI blades is safe if enterprise root CAs are installed, unlike pinned Intune/Teams media traffic.',
+  },
 ];
 
 export async function runMicrosoftNetworkTest() {
-  const results = await Promise.all(
-    MS_ENDPOINTS.map(async (ep) => {
-      const started = Date.now();
-      let resolvedIp = null;
-      try {
-        const looked = await dns.lookup(ep.host);
-        resolvedIp = looked.address;
-      } catch {
-        resolvedIp = null;
-      }
+  const [liveEpData, probeResults] = await Promise.all([
+    fetchLiveMicrosoftEndpoints(),
+    Promise.all(
+      MS_APP_SERVICE_SPECS.map(async (appSpec) => {
+        let resolvedIp = null;
+        const dnsStart = Date.now();
+        try {
+          const looked = await dns.lookup(appSpec.host);
+          resolvedIp = looked.address;
+        } catch {
+          resolvedIp = null;
+        }
+        const dnsMs = Date.now() - dnsStart;
 
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 6000);
-      try {
-        const res = await fetch(ep.url, {
-          method: 'HEAD',
-          headers: { 'User-Agent': 'MS365-Help-NetTest/2.0' },
-          signal: controller.signal,
-        });
-        const latencyMs = Date.now() - started;
-        return {
-          ...ep,
-          resolvedIp,
-          httpStatus: res.status,
-          latencyMs,
-          reachable: res.status < 500,
-          quality: latencyMs < 250 ? 'Optimal' : latencyMs < 650 ? 'Good' : 'Elevated',
-        };
-      } catch (err) {
-        return {
-          ...ep,
-          resolvedIp,
-          httpStatus: 0,
-          latencyMs: Date.now() - started,
-          reachable: false,
-          quality: 'Unreachable',
-          error: err.message,
-        };
-      } finally {
-        clearTimeout(timer);
-      }
-    })
-  );
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 5500);
+        const httpStart = Date.now();
+        try {
+          const res = await fetch(appSpec.probeUrl, {
+            method: 'GET',
+            redirect: 'manual',
+            headers: {
+              'User-Agent': 'ms365-help-NetworkAdvisor/3.0',
+              Accept: 'application/json,text/html,*/*',
+            },
+            signal: controller.signal,
+          });
+          // Drain/cancel body immediately so we measure TTFB cleanly rather than full HTML size
+          try {
+            await res.body?.cancel();
+          } catch {
+            // ignore
+          }
+          const latencyMs = Date.now() - httpStart;
+          const reachable = res.status > 0 && res.status < 500;
+          const statusNote =
+            res.status >= 200 && res.status < 300
+              ? 'Healthy HTTPS 200'
+              : res.status >= 300 && res.status < 400
+              ? `Redirect Edge (${res.status})`
+              : res.status === 401 || res.status === 403
+              ? `Auth Gate (${res.status} OK)`
+              : `HTTP ${res.status}`;
 
-  const reachableCount = results.filter((r) => r.reachable).length;
+          return {
+            appSpec,
+            resolvedIp,
+            dnsMs,
+            httpStatus: res.status,
+            statusNote,
+            latencyMs,
+            reachable,
+          };
+        } catch (err) {
+          return {
+            appSpec,
+            resolvedIp,
+            dnsMs,
+            httpStatus: 0,
+            statusNote: 'Timeout / Blocked',
+            latencyMs: Date.now() - httpStart,
+            reachable: false,
+            error: err.message,
+          };
+        } finally {
+          clearTimeout(timer);
+        }
+      })
+    ),
+  ]);
+
+  const byArea = liveEpData.byArea || {};
+  const services = probeResults.map((p) => {
+    const { appSpec, ...probe } = p;
+    const areaLive = appSpec.serviceAreaKey ? byArea[appSpec.serviceAreaKey] : null;
+    const mergedDomains = Array.from(
+      new Set([
+        ...appSpec.staticDomains,
+        ...(areaLive?.urls || []).slice(0, 18),
+      ])
+    );
+    const mergedIps = Array.from(
+      new Set([
+        ...appSpec.staticIps,
+        ...(areaLive?.ips || []).slice(0, 12),
+      ])
+    );
+
+    const quality = !probe.reachable
+      ? 'Blocked'
+      : probe.latencyMs <= appSpec.learnSpec.maxLatencyMs
+      ? 'Optimal'
+      : probe.latencyMs <= appSpec.learnSpec.maxLatencyMs * 2.2
+      ? 'Elevated'
+      : 'Degraded';
+
+    return {
+      id: appSpec.id,
+      name: appSpec.name,
+      suiteRole: appSpec.suiteRole,
+      productKey: appSpec.productKey,
+      category: appSpec.category,
+      host: appSpec.host,
+      browserProbeUrl: appSpec.browserProbeUrl,
+      resolvedIp: probe.resolvedIp,
+      dnsMs: probe.dnsMs,
+      httpStatus: probe.httpStatus,
+      statusNote: probe.statusNote,
+      latencyMs: probe.latencyMs,
+      reachable: probe.reachable,
+      quality,
+      error: probe.error,
+      learnSpec: appSpec.learnSpec,
+      allowedDomains: mergedDomains,
+      liveAreaDomainCount: areaLive?.urls?.length || appSpec.staticDomains.length,
+      ipRanges: mergedIps,
+      liveAreaIpCount: areaLive?.ips?.length || appSpec.staticIps.length,
+      improveAdvice: appSpec.improveAdvice,
+      doNotAdvice: appSpec.doNotAdvice,
+    };
+  });
+
+  const reachableCount = services.filter((r) => r.reachable).length;
   const avgLatencyMs = Math.round(
-    results.filter((r) => r.reachable).reduce((acc, r) => acc + r.latencyMs, 0) /
+    services.filter((r) => r.reachable).reduce((acc, r) => acc + r.latencyMs, 0) /
       Math.max(1, reachableCount)
   );
 
   return {
     ok: true,
     reachableCount,
-    totalCount: results.length,
+    totalCount: services.length,
     avgLatencyMs,
-    endpoints: results,
+    endpointsVersion: liveEpData.version || 'Worldwide Live',
+    services,
+    endpoints: services,
     testedAt: new Date().toISOString(),
   };
+}
+
+export function generateBandwidthPayloadBuffer(kbRaw = 512) {
+  const kb = Math.max(64, Math.min(2048, Number(kbRaw) || 512));
+  const bytes = kb * 1024;
+  const buf = Buffer.allocUnsafe(bytes);
+  // Deterministic non-repeating pattern so intermediaries cannot compress easily
+  let x = 0x9e3779b9;
+  for (let i = 0; i < bytes; i += 4) {
+    x ^= x << 13;
+    x ^= x >>> 17;
+    x ^= x << 5;
+    if (i + 4 <= bytes) buf.writeUInt32LE(x >>> 0, i);
+  }
+  return buf;
 }

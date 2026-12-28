@@ -1,5 +1,6 @@
 import { getSnapshotOrSeed, runAutopilotSync } from '../server/crawler.js';
 import {
+  generateBandwidthPayloadBuffer,
   inspectClientAndPublicIp,
   inspectDomainDns,
   lookupTenantByDomain,
@@ -93,6 +94,18 @@ export default async function handler(req, res) {
 
     if (pathname.includes('/tools/networktest')) {
       return res.status(200).json(await runMicrosoftNetworkTest());
+    }
+
+    if (pathname.includes('/tools/bandwidth-sample')) {
+      if (req.method === 'POST') {
+        return res.status(200).json({ ok: true, ts: Date.now() });
+      }
+      const kb = parsed.searchParams.get('kb') || '512';
+      const buf = generateBandwidthPayloadBuffer(kb);
+      res.setHeader('Content-Type', 'application/octet-stream');
+      res.setHeader('Content-Length', String(buf.byteLength));
+      res.setHeader('Cache-Control', 'no-store, no-transform');
+      return res.status(200).send(buf);
     }
 
     if (req.method === 'POST' && url.includes('/autopilot/sync')) {
