@@ -104,7 +104,7 @@ const SECTION_META: Record<SectionId, { path: string; title: string }> = {
   },
   store: {
     path: '/store',
-    title: 'Surface Copilot+ PC Hardware, Microsoft 365 Licensing & Seat Estimator | ms365.help',
+    title: 'Microsoft 365, Copilot, Intune & Cloud License Store | ms365.help',
   },
   jobs: {
     path: '/jobs',
@@ -258,7 +258,6 @@ export function App() {
                 theme={theme}
                 strings={strings}
                 onNavigate={setSection}
-                onOpenChat={() => setChatOpen(true)}
               />
             )}
 

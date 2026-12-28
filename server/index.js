@@ -58,8 +58,8 @@ const ROUTE_SEO = {
     desc: 'Live Microsoft Entra Tenant ID lookup, public IP & Named Location CIDR helper, M365 endpoint latency tester, MX/SPF/DKIM inspector, JWT decoder & RBAC advisor.',
   },
   '/store': {
-    title: 'Surface Copilot+ PC Hardware, Microsoft 365 Licensing & Seat Estimator | ms365.help',
-    desc: 'Explore Surface Laptop 7, Surface Pro 11, Surface Studio 2, M365 Business Premium & E5 feature matrix, and calculate tenant license budgets.',
+    title: 'Microsoft 365, Copilot & Azure Licensing Hub & Seat Estimator | ms365.help',
+    desc: 'Compare Microsoft 365 Business Premium, E3, E5, Copilot, Intune Suite, Windows 11 CSP & Azure FinOps feature matrix, and calculate tenant license budgets.',
   },
   '/jobs': {
     title: 'Microsoft 24-Hour Live Job Portal & Cloud Careers | ms365.help',

@@ -47,7 +47,7 @@ export function Footer({
             IT Tools Hub
           </button>
           <button type="button" onClick={() => onNavigate('store')} className="hover:text-emerald-500 cursor-pointer">
-            Surface &amp; M365 Store
+            M365 License Store
           </button>
           <button type="button" onClick={() => onNavigate('jobs')} className="hover:text-emerald-500 cursor-pointer">
             24h Jobs

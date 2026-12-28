@@ -3,7 +3,6 @@ import {
   Calculator,
   CheckCircle2,
   ExternalLink,
-  Laptop,
   PackageCheck,
   Plus,
   ShieldCheck,
@@ -24,13 +23,17 @@ interface StoreHubProps {
 }
 
 export function StoreHub({ strings, cart, onAddToCart, onOpenCart }: StoreHubProps) {
-  const [tab, setTab] = useState<'all' | 'laptop' | 'software'>('all');
+  const [tab, setTab] = useState<'all' | 'm365' | 'security'>('all');
   const [seatCount, setSeatCount] = useState<number>(50);
   const [planTier, setPlanTier] = useState<'bp' | 'e5'>('bp');
   const [includeCopilot, setIncludeCopilot] = useState<boolean>(true);
   const [addedId, setAddedId] = useState<string | null>(null);
 
-  const filtered = STORE_CATALOG.filter((item) => (tab === 'all' ? true : item.kind === tab));
+  const filtered = STORE_CATALOG.filter((item) => {
+    if (tab === 'all') return true;
+    const isSecurityOrInfra = ['defender', 'intune', 'windows', 'azure'].includes(item.productKey || '');
+    return tab === 'security' ? isSecurityOrInfra : !isSecurityOrInfra;
+  });
 
   const perUserBase = planTier === 'bp' ? 22 : 57;
   const perUserTotal = perUserBase + (includeCopilot ? 30 : 0);
@@ -70,31 +73,31 @@ export function StoreHub({ strings, cart, onAddToCart, onOpenCart }: StoreHubPro
                 : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-white/60 dark:hover:bg-emerald-950/50'
             }`}
           >
-            All ({STORE_CATALOG.length})
+            All Licenses ({STORE_CATALOG.length})
           </button>
           <button
             type="button"
-            onClick={() => setTab('laptop')}
+            onClick={() => setTab('m365')}
             className={`shrink-0 whitespace-nowrap flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold cursor-pointer transition ${
-              tab === 'laptop'
-                ? 'sky-pill-btn'
-                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-white/60 dark:hover:bg-emerald-950/50'
-            }`}
-          >
-            <Laptop className="h-3.5 w-3.5" />
-            {strings.tabLaptops}
-          </button>
-          <button
-            type="button"
-            onClick={() => setTab('software')}
-            className={`shrink-0 whitespace-nowrap flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold cursor-pointer transition ${
-              tab === 'software'
+              tab === 'm365'
                 ? 'violet-pill-btn'
                 : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-white/60 dark:hover:bg-emerald-950/50'
             }`}
           >
             <PackageCheck className="h-3.5 w-3.5" />
-            {strings.tabSoftware}
+            M365, Teams &amp; Copilot
+          </button>
+          <button
+            type="button"
+            onClick={() => setTab('security')}
+            className={`shrink-0 whitespace-nowrap flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold cursor-pointer transition ${
+              tab === 'security'
+                ? 'sky-pill-btn'
+                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-white/60 dark:hover:bg-emerald-950/50'
+            }`}
+          >
+            <ShieldCheck className="h-3.5 w-3.5" />
+            Intune, Security &amp; Azure
           </button>
           <button
             type="button"
@@ -115,9 +118,9 @@ export function StoreHub({ strings, cart, onAddToCart, onOpenCart }: StoreHubPro
           <div className="flex items-center gap-2.5 text-xs font-bold text-[var(--text-primary)]">
             <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />
             <span>
-              {strings.quoteCart}: {totalQuoteItems} item{totalQuoteItems > 1 ? 's' : ''} selected
-              {oneTimeTotal > 0 ? ` • $${oneTimeTotal.toLocaleString()} hardware` : ''}
-              {monthlyCartTotal > 0 ? ` • $${monthlyCartTotal.toLocaleString()}/mo software` : ''}
+              {strings.quoteCart}: {totalQuoteItems} license{totalQuoteItems > 1 ? 's' : ''} selected
+              {oneTimeTotal > 0 ? ` • $${oneTimeTotal.toLocaleString()} perpetual` : ''}
+              {monthlyCartTotal > 0 ? ` • $${monthlyCartTotal.toLocaleString()}/mo subscription` : ''}
             </span>
           </div>
           <button
@@ -227,7 +230,7 @@ export function StoreHub({ strings, cart, onAddToCart, onOpenCart }: StoreHubPro
                       className="h-full w-full object-cover"
                     />
                     <span className="absolute top-2.5 left-2.5 flex h-8 w-8 items-center justify-center rounded-xl bg-white/90 dark:bg-emerald-950/90 border border-emerald-500/25 shadow-sm">
-                      <MsProductLogo product={item.productKey || (item.kind === 'laptop' ? 'surface' : 'm365')} size={20} />
+                      <MsProductLogo product={item.productKey || 'm365'} size={20} />
                     </span>
                     <span className="absolute top-2.5 right-2.5 rounded-full bg-white/90 dark:bg-emerald-950/90 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
                       {item.badge}
@@ -239,10 +242,10 @@ export function StoreHub({ strings, cart, onAddToCart, onOpenCart }: StoreHubPro
                 <div className="rounded-2xl bg-gradient-to-br from-emerald-400/18 via-white/75 to-sky-400/18 dark:from-emerald-900/45 dark:via-emerald-950/60 dark:to-sky-900/35 border border-emerald-500/20 p-3.5 flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5">
                     <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/85 dark:bg-emerald-950/80 border border-emerald-500/20">
-                      <MsProductLogo product={item.productKey || (item.kind === 'laptop' ? 'surface' : 'm365')} size={22} />
+                      <MsProductLogo product={item.productKey || 'm365'} size={22} />
                     </div>
                     <span className="text-xs font-bold text-[var(--text-primary)]">
-                      {item.kind === 'laptop' ? 'Microsoft Hardware' : 'Cloud & OS License'}
+                      Cloud &amp; OS License
                     </span>
                   </div>
                   <div className="text-right shrink-0">

@@ -1,12 +1,12 @@
 {
   "meta": {
     "domain": "ms365.help",
-    "reason": "sha1-unique-id-sync",
-    "lastSyncedAt": "2026-12-28T05:27:56.281Z",
-    "startedAt": "2026-12-28T05:27:47.980Z",
-    "nextScheduledAt": "2026-12-28T06:27:56.281Z",
+    "reason": "manual-refresh",
+    "lastSyncedAt": "2026-12-28T08:36:42.435Z",
+    "startedAt": "2026-12-28T08:36:33.589Z",
+    "nextScheduledAt": "2026-12-28T09:36:42.435Z",
     "intervalMinutes": 60,
-    "liveFeedsCount": 16,
+    "liveFeedsCount": 15,
     "totalFeedsCount": 16
   },
   "telemetry": [
@@ -17,30 +17,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 10,
-      "latencyMs": 347,
-      "fetchedAt": "2026-12-28T05:27:48.395Z",
-      "note": "10 recent dispatches synced"
-    },
-    {
-      "id": "azure-status-rss",
-      "name": "Azure Service Status RSS",
-      "url": "https://azurestatuscdn.azureedge.net/en-us/status/feed/",
-      "status": "live",
-      "httpStatus": 200,
-      "count": 0,
-      "latencyMs": 411,
-      "fetchedAt": "2026-12-28T05:27:48.401Z",
-      "note": "200 OK — 0 active Azure outages reported globally"
-    },
-    {
-      "id": "windows-blog",
-      "name": "Windows & Surface Product Blog RSS",
-      "url": "https://blogs.windows.com/feed/",
-      "status": "live",
-      "httpStatus": 200,
-      "count": 10,
-      "latencyMs": 366,
-      "fetchedAt": "2026-12-28T05:27:48.407Z",
+      "latencyMs": 332,
+      "fetchedAt": "2026-12-28T08:36:33.938Z",
       "note": "10 recent dispatches synced"
     },
     {
@@ -50,8 +28,30 @@
       "status": "live",
       "httpStatus": 200,
       "count": 10,
-      "latencyMs": 372,
-      "fetchedAt": "2026-12-28T05:27:48.411Z",
+      "latencyMs": 348,
+      "fetchedAt": "2026-12-28T08:36:33.953Z",
+      "note": "10 recent dispatches synced"
+    },
+    {
+      "id": "azure-status-rss",
+      "name": "Azure Service Status RSS",
+      "url": "https://azurestatuscdn.azureedge.net/en-us/status/feed/",
+      "status": "live",
+      "httpStatus": 200,
+      "count": 0,
+      "latencyMs": 393,
+      "fetchedAt": "2026-12-28T08:36:33.993Z",
+      "note": "200 OK — 0 active Azure outages reported globally"
+    },
+    {
+      "id": "windows-blog",
+      "name": "Windows & Surface Product Blog RSS",
+      "url": "https://blogs.windows.com/feed/",
+      "status": "live",
+      "httpStatus": 200,
+      "count": 10,
+      "latencyMs": 443,
+      "fetchedAt": "2026-12-28T08:36:34.050Z",
       "note": "10 recent dispatches synced"
     },
     {
@@ -61,8 +61,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 10,
-      "latencyMs": 885,
-      "fetchedAt": "2026-12-28T05:27:48.929Z",
+      "latencyMs": 893,
+      "fetchedAt": "2026-12-28T08:36:34.502Z",
       "note": "10 recent dispatches synced"
     },
     {
@@ -72,8 +72,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 10,
-      "latencyMs": 1001,
-      "fetchedAt": "2026-12-28T05:27:49.048Z",
+      "latencyMs": 1012,
+      "fetchedAt": "2026-12-28T08:36:34.622Z",
       "note": "10 recent dispatches synced"
     },
     {
@@ -83,8 +83,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 12,
-      "latencyMs": 1125,
-      "fetchedAt": "2026-12-28T05:27:49.205Z",
+      "latencyMs": 1127,
+      "fetchedAt": "2026-12-28T08:36:34.769Z",
       "note": "12 recent dispatches synced"
     },
     {
@@ -94,8 +94,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 12,
-      "latencyMs": 1411,
-      "fetchedAt": "2026-12-28T05:27:49.471Z",
+      "latencyMs": 1296,
+      "fetchedAt": "2026-12-28T08:36:34.915Z",
       "note": "12 recent dispatches synced"
     },
     {
@@ -105,8 +105,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 10,
-      "latencyMs": 1462,
-      "fetchedAt": "2026-12-28T05:27:49.504Z",
+      "latencyMs": 1414,
+      "fetchedAt": "2026-12-28T08:36:35.022Z",
       "note": "10 recent dispatches synced"
     },
     {
@@ -116,9 +116,20 @@
       "status": "live",
       "httpStatus": 200,
       "count": 12,
-      "latencyMs": 1488,
-      "fetchedAt": "2026-12-28T05:27:49.545Z",
+      "latencyMs": 1427,
+      "fetchedAt": "2026-12-28T08:36:35.044Z",
       "note": "12 recent dispatches synced"
+    },
+    {
+      "id": "ms-careers-24h",
+      "name": "Microsoft Careers 24h Portal API",
+      "url": "https://apply.careers.microsoft.com/api/pcsx/search?domain=microsoft.com&query=&sort_by=timestamp&start=0",
+      "status": "fallback",
+      "httpStatus": 429,
+      "count": 60,
+      "latencyMs": 1544,
+      "fetchedAt": "2026-12-28T08:36:35.153Z",
+      "note": "Cached snapshot preserved (HTTP 429)"
     },
     {
       "id": "m365-blog",
@@ -127,20 +138,9 @@
       "status": "live",
       "httpStatus": 200,
       "count": 10,
-      "latencyMs": 1879,
-      "fetchedAt": "2026-12-28T05:27:49.920Z",
+      "latencyMs": 1833,
+      "fetchedAt": "2026-12-28T08:36:35.440Z",
       "note": "10 recent dispatches synced"
-    },
-    {
-      "id": "ms-learn-catalog",
-      "name": "Microsoft Learn Catalog API (200+ Tenant Articles)",
-      "url": "https://learn.microsoft.com/api/catalog/?locale=en-us&type=certifications,learningPaths,modules",
-      "status": "live",
-      "httpStatus": 200,
-      "count": 500,
-      "latencyMs": 2560,
-      "fetchedAt": "2026-12-28T05:27:50.765Z",
-      "note": "500 curated tenant/admin articles crawled from 3551 modules & 848 paths"
     },
     {
       "id": "graph-changelog",
@@ -149,20 +149,20 @@
       "status": "live",
       "httpStatus": 200,
       "count": 12,
-      "latencyMs": 4211,
-      "fetchedAt": "2026-12-28T05:27:52.560Z",
+      "latencyMs": 2497,
+      "fetchedAt": "2026-12-28T08:36:36.408Z",
       "note": "12 recent dispatches synced"
     },
     {
-      "id": "ms-careers-24h",
-      "name": "Microsoft Careers 24h Portal API",
-      "url": "https://apply.careers.microsoft.com/api/pcsx/search?domain=microsoft.com&query=&sort_by=timestamp&start=0",
+      "id": "ms-learn-catalog",
+      "name": "Microsoft Learn Catalog API (200+ Tenant Articles)",
+      "url": "https://learn.microsoft.com/api/catalog/?locale=en-us&type=certifications,learningPaths,modules",
       "status": "live",
       "httpStatus": 200,
-      "count": 60,
-      "latencyMs": 2204,
-      "fetchedAt": "2026-12-28T05:27:53.136Z",
-      "note": "30 live openings fetched now • 5 within 24h (1886 active global roles)"
+      "count": 500,
+      "latencyMs": 2824,
+      "fetchedAt": "2026-12-28T08:36:36.583Z",
+      "note": "500 curated tenant/admin articles crawled from 3551 modules & 848 paths"
     },
     {
       "id": "m365-roadmap-api",
@@ -171,9 +171,9 @@
       "status": "live",
       "httpStatus": 200,
       "count": 350,
-      "latencyMs": 6678,
-      "fetchedAt": "2026-12-28T05:27:54.741Z",
-      "note": "2419 total official M365 items indexed; top 350 newest active"
+      "latencyMs": 6487,
+      "fetchedAt": "2026-12-28T08:36:40.120Z",
+      "note": "2410 total official M365 items indexed; top 350 newest active"
     },
     {
       "id": "azure-updates-api",
@@ -182,8 +182,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 100,
-      "latencyMs": 1533,
-      "fetchedAt": "2026-12-28T05:27:56.281Z",
+      "latencyMs": 2307,
+      "fetchedAt": "2026-12-28T08:36:42.434Z",
       "note": "100 newest Azure roadmap & GA updates synced"
     }
   ],

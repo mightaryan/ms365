@@ -2,13 +2,11 @@ import {
   Activity,
   ArrowRight,
   BookOpen,
-  Bot,
   Box,
   Briefcase,
   Cpu,
   ExternalLink,
   GraduationCap,
-  MapPin,
   Newspaper,
   Server,
   ShieldAlert,
@@ -27,7 +25,6 @@ interface OverviewDashboardProps {
   theme: 'light' | 'dark';
   strings: UIStrings;
   onNavigate: (section: SectionId) => void;
-  onOpenChat: () => void;
 }
 
 export function OverviewDashboard({
@@ -35,10 +32,8 @@ export function OverviewDashboard({
   theme,
   strings,
   onNavigate,
-  onOpenChat,
 }: OverviewDashboardProps) {
   const activeIncidents = snapshot.health.filter((h) => h.kind !== 'healthy');
-  const freshJobs = snapshot.jobs.items.filter((j) => j.within24h).slice(0, 5);
   const seenNewsKeys = new Set<string>();
   const topNews = snapshot.news
     .filter((n) => {
@@ -148,13 +143,13 @@ export function OverviewDashboard({
       ctaClass: 'text-violet-600 dark:text-violet-300',
     },
     {
-      title: 'Surface Copilot+ PC & M365 Store',
-      desc: 'Compare Surface hardware, calculate Microsoft 365 E3/E5/Copilot seats & build an IT procurement quote.',
-      img: '/images/surface-laptop.jpg',
-      cta: 'Visit Store Hub',
+      title: 'Microsoft 365 & Copilot License Store',
+      desc: 'Compare Microsoft 365 Business Premium, E3/E5, Copilot, Intune & Azure CSP seat pricing & build a quote.',
+      img: '/images/ms-universe-3d.jpg',
+      cta: 'Visit License Store',
       section: 'store' as SectionId,
-      logo: 'surface' as const,
-      badge: 'Hardware + SKUs',
+      logo: 'm365' as const,
+      badge: 'Licenses & SKUs',
       badgeClass: 'gold-accent-badge',
       ctaClass: 'text-amber-600 dark:text-amber-300',
     },
@@ -221,7 +216,7 @@ export function OverviewDashboard({
                   ['graph', 'Graph API', 'tools'],
                   ['visualstudio', 'VS Code', 'academy'],
                   ['github', 'GitHub OIDC', 'roadmap'],
-                  ['surface', 'Surface', 'store'],
+                  ['m365', 'M365 SKUs', 'store'],
                   ['linkedin', 'LinkedIn', 'news'],
                 ] as const
               ).map(([key, label, target]) => (
@@ -237,42 +232,33 @@ export function OverviewDashboard({
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 pt-2">
               <button
                 type="button"
                 onClick={() => onNavigate('tenant')}
-                className="mint-pill-btn flex items-center gap-2 rounded-2xl px-5 py-3 text-sm font-bold cursor-pointer"
+                className="mint-pill-btn inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2.5 text-xs sm:text-[13px] font-bold whitespace-nowrap cursor-pointer"
               >
-                <Server className="h-4 w-4" />
+                <Server className="h-4 w-4 shrink-0" />
                 <span>{strings.heroCtaTenant}</span>
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-3.5 w-3.5 shrink-0" />
               </button>
 
               <button
                 type="button"
                 onClick={() => onNavigate('academy')}
-                className="sky-pill-btn flex items-center gap-2 rounded-2xl px-4 py-3 text-sm font-bold cursor-pointer"
+                className="sky-pill-btn inline-flex items-center justify-center gap-2 rounded-2xl px-3.5 py-2.5 text-xs sm:text-[13px] font-bold whitespace-nowrap cursor-pointer"
               >
-                <Box className="h-4 w-4" />
+                <Box className="h-4 w-4 shrink-0" />
                 <span>{strings.heroCtaAcademy}</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => onNavigate('tools')}
-                className="gold-pill-btn flex items-center gap-2 rounded-2xl px-4 py-3 text-sm font-bold cursor-pointer"
+                className="gold-pill-btn inline-flex items-center justify-center gap-2 rounded-2xl px-3.5 py-2.5 text-xs sm:text-[13px] font-bold whitespace-nowrap cursor-pointer"
               >
-                <Wrench className="h-4 w-4" />
+                <Wrench className="h-4 w-4 shrink-0" />
                 <span>{strings.navTools}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={onOpenChat}
-                className="violet-pill-btn flex items-center gap-2 rounded-2xl px-4 py-3 text-xs sm:text-sm font-bold cursor-pointer"
-              >
-                <Bot className="h-4 w-4" />
-                <span>Ask ms365 AI Advisor</span>
               </button>
             </div>
           </div>
@@ -353,8 +339,8 @@ export function OverviewDashboard({
       {/* Live Multi-Pillar Digest Grid */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Active Service Health Digest */}
-        <div className="lg:col-span-7 glass-card rounded-3xl p-6 space-y-4">
-          <div className="flex items-center justify-between gap-2">
+        <div className="lg:col-span-12 glass-card rounded-3xl p-6 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="font-display text-lg font-extrabold text-[var(--text-primary)]">
                 Active Service Advisories &amp; Degradations
@@ -372,7 +358,7 @@ export function OverviewDashboard({
             </button>
           </div>
 
-          <div className="space-y-3">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {snapshot.health.slice(0, 3).map((item) => {
               const badgeClass =
                 item.kind === 'incident'
@@ -387,86 +373,37 @@ export function OverviewDashboard({
                 <div
                   key={item.id}
                   onClick={() => onNavigate('health')}
-                  className="rounded-2xl border border-emerald-500/15 bg-white/60 dark:bg-emerald-950/35 p-4 hover:border-emerald-500/40 transition cursor-pointer"
+                  className="rounded-2xl border border-emerald-500/15 bg-white/60 dark:bg-emerald-950/35 p-4 hover:border-emerald-500/40 transition cursor-pointer flex flex-col justify-between"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <MsProductLogo product={item.workloadKey} size={20} />
-                      <span className="font-mono text-[11px] font-bold text-[var(--text-muted)]">
-                        {item.id}
-                      </span>
-                      <span className="text-xs font-bold text-[var(--text-primary)]">
-                        {item.service}
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <MsProductLogo product={item.workloadKey} size={20} />
+                        <span className="font-mono text-[11px] font-bold text-[var(--text-muted)]">
+                          {item.id}
+                        </span>
+                        <span className="text-xs font-bold text-[var(--text-primary)]">
+                          {item.service}
+                        </span>
+                      </div>
+                      <span className={`rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${badgeClass}`}>
+                        {item.status}
                       </span>
                     </div>
-                    <span className={`rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${badgeClass}`}>
-                      {item.status}
-                    </span>
+                    <p className="mt-2 text-sm font-semibold text-[var(--text-primary)] line-clamp-2">
+                      {item.title}
+                    </p>
+                    <p className="mt-1.5 text-xs text-[var(--text-secondary)] line-clamp-3">
+                      {item.simpleExplanation}
+                    </p>
                   </div>
-                  <p className="mt-1.5 text-sm font-semibold text-[var(--text-primary)]">
-                    {item.title}
-                  </p>
-                  <p className="mt-1 text-xs text-[var(--text-secondary)]">
-                    {item.simpleExplanation}
-                  </p>
-                  <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
+                  <div className="mt-3 pt-2 border-t border-emerald-500/10 flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
                     <span>ETA: {item.etaNextUpdate}</span>
                     <span className="text-[var(--text-muted)]">{item.source}</span>
                   </div>
                 </div>
               );
             })}
-          </div>
-        </div>
-
-        {/* 24h Microsoft Jobs */}
-        <div className="lg:col-span-5 glass-card rounded-3xl p-6 space-y-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h2 className="font-display text-lg font-extrabold text-[var(--text-primary)]">
-                Microsoft Careers (Last 24h)
-              </h2>
-              <p className="text-xs text-[var(--text-muted)]">
-                Fresh openings crawled directly from Microsoft
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('jobs')}
-              className="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer"
-            >
-              All {snapshot.jobs.last24hCount} Jobs →
-            </button>
-          </div>
-
-          <div className="space-y-2.5">
-            {freshJobs.map((job) => (
-              <a
-                key={job.id}
-                href={job.url}
-                target="_blank"
-                rel="noreferrer"
-                className="block rounded-2xl border border-emerald-500/15 bg-white/60 dark:bg-emerald-950/35 p-3.5 hover:border-emerald-500/45 transition"
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <h3 className="text-xs font-bold text-[var(--text-primary)] line-clamp-1">
-                    {job.title}
-                  </h3>
-                  <span className="shrink-0 rounded-full bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
-                    {job.hoursAgo < 1 ? `${job.minutesAgo}m ago` : `${job.hoursAgo}h ago`}
-                  </span>
-                </div>
-                <div className="mt-1.5 flex items-center justify-between text-[11px] text-[var(--text-muted)]">
-                  <span className="flex items-center gap-1 truncate">
-                    <MapPin className="h-3 w-3 text-emerald-500 shrink-0" />
-                    {job.location}
-                  </span>
-                  <span className="flex items-center gap-1 font-semibold text-emerald-600 dark:text-emerald-400 shrink-0">
-                    Apply <ExternalLink className="h-3 w-3" />
-                  </span>
-                </div>
-              </a>
-            ))}
           </div>
         </div>
       </section>

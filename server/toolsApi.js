@@ -832,6 +832,78 @@ export function generateBandwidthPayloadBuffer(kbRaw = 512) {
   return buf;
 }
 
+const CHAT_STOP_WORDS = new Set([
+  'a', 'an', 'the', 'and', 'or', 'for', 'to', 'of', 'in', 'on', 'at', 'by', 'is', 'are', 'was', 'were', 'be', 'been',
+  'do', 'does', 'did', 'can', 'could', 'would', 'should', 'will', 'with', 'from', 'that', 'this', 'these', 'those',
+  'what', 'which', 'who', 'whom', 'when', 'where', 'why', 'how', 'my', 'your', 'our', 'their', 'me', 'you', 'we', 'it',
+  'i', 'all', 'any', 'some', 'use', 'using', 'get', 'set', 'fix', 'help', 'show', 'list', 'find', 'check', 'need',
+  'want', 'make', 'tell', 'give', 'about', 'best', 'way', 'please', 'microsoft', 'ms365', 'm365', '365', 'azure',
+  'cloud', 'learn', 'article', 'articles', 'service', 'services', 'app', 'apps',
+]);
+
+function escapeRegex(str = '') {
+  return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function scoreFieldMatch(text = '', keywords = [], exactBoostTerms = []) {
+  if (!text || !keywords.length) return 0;
+  const lower = String(text).toLowerCase();
+  let score = 0;
+  for (const tok of keywords) {
+    if (tok.length <= 3) {
+      const rx = new RegExp(`(?:^|[^a-z0-9])${escapeRegex(tok)}(?:$|[^a-z0-9])`, 'i');
+      if (rx.test(lower)) score += 3;
+    } else {
+      const wordRx = new RegExp(`(?:^|[^a-z0-9])${escapeRegex(tok)}(?:$|[^a-z0-9])`, 'i');
+      if (wordRx.test(lower)) score += 4;
+      else if (lower.includes(tok)) score += 1.5;
+    }
+  }
+  for (const term of exactBoostTerms) {
+    if (term && lower.includes(term.toLowerCase())) score += 5;
+  }
+  return score;
+}
+
+const CHAT_QUICK_ERRORS = [
+  {
+    code: 'AADSTS50076',
+    title: 'MFA required by Conditional Access',
+    fix: 'Conditional Access requires an interactive MFA claim. Re-authenticate interactively (Connect-MgGraph / MSAL) or switch daemon scripts from ROPC passwords to Certificate / Managed Identity.',
+    cmd: 'Get-MgAuditLogSignIn -Filter "status/errorCode eq 50076" -Top 5 | Select-Object CreatedDateTime,UserPrincipalName,AppDisplayName',
+  },
+  {
+    code: 'AADSTS700016',
+    title: 'Application ID not found in tenant directory',
+    fix: 'The App ClientId has no Service Principal in the target tenant. Verify Tenant ID + Client ID in Entra App Registrations and grant Admin Consent for multi-tenant apps.',
+    cmd: 'Get-MgServicePrincipal -Filter "appId eq \'<CLIENT_ID>\'"',
+  },
+  {
+    code: 'AADSTS50126',
+    title: 'Invalid username/password or stale token',
+    fix: 'Check Hybrid AD Connect Password Hash Sync status, clear Windows Credential Manager stale tokens, and verify user lockouts.',
+    cmd: 'Get-MgUser -UserId "user@domain.com" -Property DisplayName,AccountEnabled,LastPasswordChangeDateTime',
+  },
+  {
+    code: 'AADSTS53003',
+    title: 'Blocked by Conditional Access policy',
+    fix: 'Inspect the Conditional Access tab on the failing Entra Sign-in log entry to identify whether Compliant Device, Approved App, Named Location, or Risk policy triggered the block.',
+    cmd: 'Get-MgAuditLogSignIn -Filter "status/errorCode eq 53003" -Top 5 | Select-Object CreatedDateTime,UserPrincipalName,ConditionalAccessStatus',
+  },
+  {
+    code: '0x80180014',
+    title: 'Intune Windows MDM enrollment disabled or device limit hit',
+    fix: 'Verify MDM User Scope in Entra Mobility (Microsoft Intune) is set to All/Group, confirm user has an active Intune license, and check Device Limit Restrictions.',
+    cmd: 'Get-MgDeviceManagementManagedDevice -Filter "userPrincipalName eq \'user@domain.com\'" | Select-Object DeviceName,OperatingSystem,ComplianceState',
+  },
+  {
+    code: '550 5.7.1',
+    title: 'Exchange Online relay / SPF-DKIM-DMARC rejection',
+    fix: 'Verify MX, SPF (`include:spf.protection.outlook.com`), 2048-bit DKIM CNAMEs (`selector1`/`selector2`), and check Defender Restricted Entities for compromise blocks.',
+    cmd: 'Get-DkimSigningConfig | Select-Object Domain,Enabled,Status',
+  },
+];
+
 export function answerMicrosoftChatQuery(rawQuery = '', snapshot = {}) {
   const q = String(rawQuery || '').trim();
   const ql = q.toLowerCase();
@@ -840,123 +912,283 @@ export function answerMicrosoftChatQuery(rawQuery = '', snapshot = {}) {
       ok: true,
       intent: 'greeting',
       summary:
-        'Ask me any Microsoft 365, Azure, Entra ID, Intune, Teams, Copilot, error code (`AADSTS*`, `0x8018*`, `550*`), certification roadmap, network bandwidth, or LinkedIn news question.',
+        'Ask me about Microsoft error codes (AADSTS50076, 0x80180014), Teams/M365 network ports & Learn bandwidth, tenant DNS (SPF/DKIM/DMARC), M365 license plans (Business Premium/E3/E5/Copilot), certifications (AZ-305/MS-102), or live service health.',
       recommendedSection: 'overview',
       matches: [],
       commands: [],
+      checkedAt: new Date().toISOString(),
     };
   }
 
-  const tokens = ql.split(/[^a-z0-9.\-_]+/).filter((t) => t.length >= 2);
-  const scoreText = (txt = '') => {
-    const lower = txt.toLowerCase();
-    return tokens.reduce((acc, tok) => acc + (lower.includes(tok) ? 1 : 0), 0);
-  };
+  const rawTokens = ql.split(/[^a-z0-9.\-_+]+/).filter(Boolean);
+  const meaningfulTokens = rawTokens.filter((t) => t.length >= 2 && !CHAT_STOP_WORDS.has(t));
+  const keywords = meaningfulTokens.length > 0 ? meaningfulTokens : rawTokens.filter((t) => t.length >= 3);
 
-  // Match live snapshot records
-  const healthHits = (snapshot.health || [])
-    .map((h) => ({ item: h, s: scoreText(`${h.service} ${h.title} ${h.simpleExplanation} ${h.id}`) }))
-    .filter((x) => x.s > 0 || /outage|incident|health|down|eta|status|degrad/i.test(ql))
+  const isErrorCode = /\b(aadsts\d+|caa\d+|0x8[0-9a-f]{4,}|550[\s._-]*5\.|451[\s._-]*4\.|554[\s._-]*5\.|error[\s_-]*code)\b/i.test(ql)
+    || /\b(mfa fail|login fail|sign-?in error|bounce|cannot enroll)\b/i.test(ql);
+  const isNetworkBandwidth = /\b(bandwidth|mbps|kbps|udp|tcp|port|ports|firewall|proxy|ssl|tls|breakout|optimize|domain|domains|latency|jitter|packet|network[\s_-]*test|vpn|shortpath|allowlist|whitelist)\b/i.test(ql);
+  const isOutageHealth = /\b(outage|outages|incident|incidents|degradation|advisory|advisories|down|disruption|service[\s_-]*health)\b/i.test(ql)
+    || (/\b(health|eta|status)\b/i.test(ql) && !isNetworkBandwidth && !isErrorCode);
+  const isDeprecation = /\b(deprecat|retir|eos|end[\s_-]*of[\s_-]*support|msol|azuread|basic[\s_-]*auth|webhook|legacy[\s_-]*cmdlet|migrat.*cmdlet)\b/i.test(ql);
+  const isTenantDns = /\b(tenant[\s_-]*id|whatismytenantid|myip|named[\s_-]*location|spf|dkim|dmarc|mx[\s_-]*record|custom[\s_-]*domain|hardening|setup.*tenant|onboard|break[\s_-]*glass)\b/i.test(ql);
+  const isLicenseStore = /\b(licen[cs]e|licen[cs]ing|sku|skus|business[\s_-]*(basic|standard|premium)|e3|e5|intune[\s_-]*suite|teams[\s_-]*phone|pricing|price|cost|seat|seats|plan|plans|copilot.*(price|add|cost|need|base))\b/i.test(ql);
+  const isCertAcademy = /\b(cert|certification|certifications|az-\d+|ms-\d+|sc-\d+|ai-\d+|dp-\d+|pl-\d+|md-\d+|3d[\s_-]*academy|study|exam|prerequisite|roadmap)\b/i.test(ql);
+  const isJobs = /\b(job|jobs|career|careers|hiring|opening|openings|24h)\b/i.test(ql);
+  const isNews = /\b(news|linkedin|blog|announcement|ignite)\b/i.test(ql);
+
+  const codeMatches = [];
+  const exactErrCode = ql.match(/\b(aadsts\d+|0x8[0-9a-f]{4,}|550\s*5\.7\.1)\b/i)?.[1]?.replace(/\s+/g, ' ');
+  for (const err of CHAT_QUICK_ERRORS) {
+    if (
+      (exactErrCode && err.code.toLowerCase() === exactErrCode.toLowerCase()) ||
+      scoreFieldMatch(`${err.code} ${err.title} ${err.fix}`, keywords) >= 6
+    ) {
+      codeMatches.push(err);
+    }
+  }
+
+  const serviceHits = MS_APP_SERVICE_SPECS.map((app) => {
+    const aliasBoost = [];
+    if (/\bteams\b/i.test(ql) && app.id === 'teams') aliasBoost.push('teams');
+    if (/\b(exchange|exo|outlook|smtp|mail)\b/i.test(ql) && /exchange/i.test(app.name)) aliasBoost.push('exchange');
+    if (/\b(sharepoint|onedrive)\b/i.test(ql) && /sharepoint/i.test(app.name)) aliasBoost.push('sharepoint');
+    if (/\b(intune|autopilot|mdm)\b/i.test(ql) && /intune/i.test(app.name)) aliasBoost.push('intune');
+    if (/\b(entra|signin|sso|auth|oidc)\b/i.test(ql) && /entra/i.test(app.name)) aliasBoost.push('entra');
+    if (/\bcopilot\b/i.test(ql) && /copilot/i.test(app.name)) aliasBoost.push('copilot');
+    return {
+      item: app,
+      s: scoreFieldMatch(
+        `${app.name} ${app.suiteRole} ${(app.staticDomains || []).join(' ')} ${app.improveAdvice}`,
+        keywords,
+        aliasBoost
+      ),
+    };
+  })
+    .filter((x) => x.s > 0 || (isNetworkBandwidth && /all|every|minimum|m365|core/i.test(ql)))
     .sort((a, b) => b.s - a.s)
+    .slice(0, isNetworkBandwidth ? 4 : 2);
+
+  const healthHits = (snapshot.health || [])
+    .map((h) => ({ item: h, s: scoreFieldMatch(`${h.service} ${h.title} ${h.simpleExplanation} ${h.id}`, keywords) }))
+    .filter((x) => (isOutageHealth ? (x.s > 0 || x.item.kind !== 'healthy') : x.s >= 8))
+    .sort((a, b) => {
+      if (b.s !== a.s) return b.s - a.s;
+      return (a.item.kind === 'healthy' ? 1 : 0) - (b.item.kind === 'healthy' ? 1 : 0);
+    })
     .slice(0, 3);
 
   const deprecationHits = (snapshot.deprecations || [])
-    .map((d) => ({ item: d, s: scoreText(`${d.title} ${d.deprecatedCommand} ${d.replacementCommand} ${d.category}`) }))
-    .filter((x) => x.s > 0 || /deprecat|retir|msol|azuread|basic auth|webhook/i.test(ql))
+    .map((d) => ({ item: d, s: scoreFieldMatch(`${d.title} ${d.deprecatedCommand} ${d.replacementCommand} ${d.category}`, keywords) }))
+    .filter((x) => (isDeprecation ? x.s >= 3 : x.s >= 8))
     .sort((a, b) => b.s - a.s)
-    .slice(0, 2);
-
-  const newsHits = (snapshot.news || [])
-    .map((n) => ({ item: n, s: scoreText(`${n.title} ${n.summary} ${n.category} ${n.source}`) }))
-    .filter((x) => x.s > 0 || /news|linkedin|copilot|blog/i.test(ql))
-    .sort((a, b) => b.s - a.s)
-    .slice(0, 4);
+    .slice(0, 3);
 
   const articleHits = (snapshot.tenantArticles || snapshot.learn?.articles || [])
-    .map((a) => ({ item: a, s: scoreText(`${a.title} ${a.summary} ${a.category || ''} ${(a.products || []).join(' ')}`) }))
-    .filter((x) => x.s > 0)
+    .map((a) => ({ item: a, s: scoreFieldMatch(`${a.title} ${a.summary} ${a.category || ''} ${(a.products || []).join(' ')}`, keywords) }))
+    .filter((x) => x.s >= 4)
     .sort((a, b) => b.s - a.s)
-    .slice(0, 4);
+    .slice(0, 3);
+
+  const newsHits = (snapshot.news || [])
+    .map((n) => ({ item: n, s: scoreFieldMatch(`${n.title} ${n.summary} ${n.category} ${n.source}`, keywords) }))
+    .filter((x) => (isNews ? (x.s > 0 || /linkedin|ai|copilot/i.test(`${x.item.source} ${x.item.category}`)) : x.s >= 7))
+    .sort((a, b) => b.s - a.s)
+    .slice(0, 3);
 
   const jobHits = (snapshot.jobs?.items || [])
-    .map((j) => ({ item: j, s: scoreText(`${j.title} ${j.department} ${j.location} ${(j.certMatch || []).join(' ')}`) }))
-    .filter((x) => x.s > 0 || /job|career|hiring|openings/i.test(ql))
+    .map((j) => ({ item: j, s: scoreFieldMatch(`${j.title} ${j.department} ${j.location} ${(j.certMatch || []).join(' ')}`, keywords) }))
+    .filter((x) => (isJobs ? x.s >= 0 : x.s >= 8))
     .sort((a, b) => b.s - a.s)
     .slice(0, 3);
 
-  const serviceHits = MS_APP_SERVICE_SPECS.map((app) => ({
-    item: app,
-    s: scoreText(`${app.name} ${app.suiteRole} ${(app.staticDomains || []).join(' ')} ${app.improveAdvice}`),
-  }))
-    .filter((x) => x.s > 0 || /bandwidth|network|port|domain|firewall|proxy|ssl|mbps|udp/i.test(ql))
-    .sort((a, b) => b.s - a.s)
-    .slice(0, 3);
-
+  let intent = 'general';
   let recommendedSection = 'overview';
-  if (/aadsts|0x8|550 |451 |554 |caa2|outage|incident|degrad|health|eta/i.test(ql)) recommendedSection = 'health';
-  else if (/bandwidth|network|port|domain|firewall|ssl|tenant id|myip|jwt|safelink|rbac|cidr/i.test(ql)) recommendedSection = 'tools';
-  else if (/cert|az-|ms-|sc-|ai-|dp-|pl-|academy|3d|study|exam|sla|practice/i.test(ql)) recommendedSection = 'academy';
-  else if (/tenant|dns|spf|dkim|dmarc|setup|wizard|hardening|onboard/i.test(ql)) recommendedSection = 'tenant';
-  else if (/deprecat|retir|msol|azuread|roadmap|guideline/i.test(ql)) recommendedSection = 'roadmap';
-  else if (/linkedin|news|blog|update/i.test(ql)) recommendedSection = 'news';
-  else if (/laptop|surface|license|e3|e5|price|store|seat/i.test(ql)) recommendedSection = 'store';
-  else if (/job|career|hiring|opening/i.test(ql)) recommendedSection = 'jobs';
+  let summary = '';
+  const matches = [];
+  const commands = [];
 
-  const matches = [
-    ...healthHits.map(({ item }) => ({
-      type: 'Service Health',
-      title: `${item.id}: ${item.service} — ${item.title}`,
-      detail: `${item.simpleExplanation} (ETA: ${item.etaNextUpdate})`,
-      section: 'health',
-      url: item.url,
-    })),
-    ...serviceHits.map(({ item }) => ({
-      type: 'Network & Learn Bandwidth',
-      title: `${item.name} (${item.learnSpec.minMbps}–${item.learnSpec.recommendedMbps} Mbps/user, <${item.learnSpec.maxLatencyMs}ms)`,
-      detail: `${item.learnSpec.bandwidthBreakdown} • Domains: ${item.staticDomains.slice(0, 4).join(', ')} • ${item.improveAdvice}`,
-      section: 'tools',
-      url: item.learnSpec.learnDocUrl,
-    })),
-    ...deprecationHits.map(({ item }) => ({
-      type: 'Deprecated CLI Migration',
-      title: item.title,
-      detail: `${item.simpleExplanation} Replace with: ${item.replacementCommand}`,
-      section: 'roadmap',
-      url: item.learnUrl,
-    })),
-    ...articleHits.map(({ item }) => ({
-      type: 'Microsoft Learn Guide',
-      title: item.title,
-      detail: item.summary,
-      section: 'tenant',
-      url: item.url,
-    })),
-    ...newsHits.map(({ item }) => ({
-      type: item.category || 'Microsoft News',
-      title: item.title,
-      detail: `${item.source}: ${item.summary}`,
-      section: 'news',
-      url: item.url,
-    })),
-    ...jobHits.map(({ item }) => ({
-      type: '24h Microsoft Job',
-      title: `${item.title} (${item.location})`,
-      detail: `${item.department} • ${item.workMode} • ${item.hoursAgo < 1 ? `${item.minutesAgo}m ago` : `${item.hoursAgo}h ago`}`,
-      section: 'jobs',
-      url: item.url,
-    })),
-  ].slice(0, 6);
-
-  const commands = [
-    ...healthHits.map((h) => h.item.diagnosticCmd).filter(Boolean),
-    ...deprecationHits.map((d) => d.item.replacementCommand).filter(Boolean),
-  ].slice(0, 2);
+  if (codeMatches.length > 0 || isErrorCode) {
+    intent = 'errorCode';
+    recommendedSection = 'health';
+    const top = codeMatches[0];
+    summary = top
+      ? `${top.code} (${top.title}): ${top.fix}`
+      : 'Check exact Microsoft error codes (AADSTS*, 0x8018*, 550 5.7.1) in the Service Health & Error Decoder tab to see root causes and step-by-step PowerShell fixes.';
+    for (const c of codeMatches.slice(0, 3)) {
+      matches.push({
+        type: 'Error Code Fix',
+        title: `${c.code} — ${c.title}`,
+        detail: c.fix,
+        section: 'health',
+      });
+      if (c.cmd) commands.push(c.cmd);
+    }
+  } else if (isNetworkBandwidth && serviceHits.length > 0) {
+    intent = 'networkBandwidth';
+    recommendedSection = 'tools';
+    const primary = serviceHits[0].item;
+    const fmtPorts = (p) => (Array.isArray(p) ? p.join(', ') : String(p || '').trim());
+    const udpText = fmtPorts(primary.learnSpec.udpPorts);
+    const tcpText = fmtPorts(primary.learnSpec.tcpPorts);
+    const portsList = [
+      udpText ? `UDP ${udpText}` : '',
+      tcpText ? `TCP ${tcpText}` : '',
+    ].filter(Boolean).join(' & ');
+    summary = `${primary.name}: Microsoft Learn recommends ${primary.learnSpec.minMbps}–${primary.learnSpec.recommendedMbps} Mbps per user (${primary.learnSpec.bandwidthBreakdown}), latency <${primary.learnSpec.maxLatencyMs}ms, jitter <${primary.learnSpec.maxJitterMs}ms. Allow ${portsList || 'TCP 443'} to ${primary.staticDomains.slice(0, 3).join(', ')} — ${primary.improveAdvice}`;
+    for (const { item } of serviceHits) {
+      matches.push({
+        type: 'Learn Network & Bandwidth Spec',
+        title: `${item.name} (${item.learnSpec.minMbps}–${item.learnSpec.recommendedMbps} Mbps/user, <${item.learnSpec.maxLatencyMs}ms)`,
+        detail: `${item.learnSpec.bandwidthBreakdown} • UDP: ${fmtPorts(item.learnSpec.udpPorts) || 'None'} • TCP: ${fmtPorts(item.learnSpec.tcpPorts) || '443'} • Bypass SSL inspection: ${item.learnSpec.sslInspectionPolicy}. ${item.improveAdvice}`,
+        section: 'tools',
+        url: item.learnSpec.learnDocUrl,
+      });
+    }
+    if (primary.host) {
+      commands.push(`Test-NetConnection -ComputerName "${primary.host}" -Port 443`);
+    }
+  } else if (isOutageHealth) {
+    intent = 'outageHealth';
+    recommendedSection = 'health';
+    const activeCount = (snapshot.health || []).filter((h) => h.kind !== 'healthy').length;
+    const top = healthHits[0]?.item;
+    summary = top
+      ? `Currently tracking ${activeCount} active advisory/degradation items. Top match (${top.id} — ${top.service}): ${top.simpleExplanation} Next ETA: ${top.etaNextUpdate}.`
+      : 'All tracked Microsoft 365 & Azure endpoints in the live snapshot are operating normally.';
+    for (const { item } of healthHits) {
+      matches.push({
+        type: 'Service Health',
+        title: `${item.id}: ${item.service} — ${item.title}`,
+        detail: `${item.simpleExplanation} (ETA: ${item.etaNextUpdate})`,
+        section: 'health',
+        url: item.url,
+      });
+      if (item.diagnosticCmd) commands.push(item.diagnosticCmd);
+    }
+  } else if (isDeprecation) {
+    intent = 'deprecation';
+    recommendedSection = 'roadmap';
+    const top = deprecationHits[0]?.item;
+    summary = top
+      ? `${top.title} (${top.status} — ${top.deadline}): ${top.simpleExplanation} Replace \`${top.deprecatedCommand}\` with \`${top.replacementCommand}\`.`
+      : 'Microsoft retired MSOnline (`MSOL`), AzureAD PowerShell, and Exchange Basic Auth in favor of Microsoft Graph PowerShell (`Connect-MgGraph`) and EXO v3 REST (`Connect-ExchangeOnline`).';
+    for (const { item } of deprecationHits) {
+      matches.push({
+        type: 'Deprecated CLI Migration',
+        title: `${item.title} (${item.deadline})`,
+        detail: `Replace: ${item.deprecatedCommand}  -->  Use: ${item.replacementCommand}`,
+        section: 'roadmap',
+        url: item.learnUrl,
+      });
+      if (item.replacementCommand) commands.push(item.replacementCommand);
+    }
+  } else if (isTenantDns) {
+    intent = 'tenantDns';
+    recommendedSection = /\b(tenant[\s_-]*id|whatismy|myip|jwt)\b/i.test(ql) ? 'tools' : 'tenant';
+    summary =
+      'For clean Microsoft 365 tenant DNS & security: publish TXT verification, configure SPF (`v=spf1 include:spf.protection.outlook.com -all`), enable 2048-bit DKIM CNAMEs (`selector1`/`selector2`), enforce DMARC (`p=quarantine`/`reject`), create 2 cloud-only Break-Glass accounts, and block Legacy Auth in Conditional Access.';
+    commands.push('Connect-ExchangeOnline; Get-DkimSigningConfig | Select-Object Domain,Enabled,Status');
+    for (const { item } of articleHits.slice(0, 2)) {
+      matches.push({
+        type: 'Tenant Setup Guide',
+        title: item.title,
+        detail: item.summary,
+        section: 'tenant',
+        url: item.url,
+      });
+    }
+  } else if (isLicenseStore) {
+    intent = 'licensing';
+    recommendedSection = 'store';
+    summary =
+      'Microsoft 365 Business Premium ($22/user/mo, max 300 seats) bundles Desktop Office + Entra ID P1 + Intune MDM + Defender for Business. Over 300 seats or enterprise compliance/VDI rights requires E3 ($36/mo) or E5 ($57/mo). Microsoft 365 Copilot ($30/user/mo) requires an eligible Business Standard, Business Premium, E3, or E5 base license.';
+    matches.push({
+      type: 'License Comparison',
+      title: 'Business Premium vs Enterprise E3 / E5 & Copilot Eligibility',
+      detail: 'Compare features side-by-side and estimate seat costs inside our Software & Cloud License Store.',
+      section: 'store',
+    });
+  } else if (isCertAcademy) {
+    intent = 'certifications';
+    recommendedSection = 'academy';
+    summary =
+      'Recommended certification order: start with AZ-900 / MS-900 / SC-900 Fundamentals, then Associate (AZ-104 Azure Admin, MD-102 Endpoint, SC-300 Identity, AZ-500 Security), then Expert: AZ-305 requires active AZ-104; MS-102 requires MD-102, MS-700, MS-203, SC-300, or SC-401; SC-100 requires AZ-500, SC-200, SC-300, or MS-500.';
+    matches.push({
+      type: '3D Solutions Academy',
+      title: 'Interactive 3D Labs, Role Roadmaps & Exam Simulator',
+      detail: 'Study every Azure, Entra, Intune, Copilot & Security concept visually in 3D inside the 3D Academy.',
+      section: 'academy',
+    });
+  } else if (isJobs) {
+    intent = 'jobs';
+    recommendedSection = 'jobs';
+    summary = `Tracking ${snapshot.jobs?.last24hCount || jobHits.length} fresh Microsoft openings from the last 24 hours across Cloud Architecture, AI, Security, and M365 Engineering.`;
+    for (const { item } of jobHits) {
+      matches.push({
+        type: '24h Microsoft Job',
+        title: `${item.title} (${item.location})`,
+        detail: `${item.department} • ${item.workMode}`,
+        section: 'jobs',
+        url: item.url,
+      });
+    }
+  } else if (isNews) {
+    intent = 'news';
+    recommendedSection = 'news';
+    summary = newsHits[0]?.item
+      ? `Latest Microsoft & LinkedIn AI briefing: ${newsHits[0].item.title} — ${newsHits[0].item.summary}`
+      : 'Browse deduplicated official Microsoft blogs and LinkedIn AI updates inside the Newsroom.';
+    for (const { item } of newsHits) {
+      matches.push({
+        type: item.category || 'Microsoft News',
+        title: item.title,
+        detail: `${item.source}: ${item.summary}`,
+        section: 'news',
+        url: item.url,
+      });
+    }
+  } else {
+    // Keyword search across Tenant Articles, Learn Services, News
+    for (const { item } of serviceHits) {
+      matches.push({
+        type: 'Learn Network Spec',
+        title: `${item.name} (${item.learnSpec.minMbps}–${item.learnSpec.recommendedMbps} Mbps)`,
+        detail: item.improveAdvice,
+        section: 'tools',
+        url: item.learnSpec.learnDocUrl,
+      });
+    }
+    for (const { item } of articleHits) {
+      matches.push({
+        type: 'Microsoft Learn Guide',
+        title: item.title,
+        detail: item.summary,
+        section: 'tenant',
+        url: item.url,
+      });
+    }
+    for (const { item } of newsHits.slice(0, 2)) {
+      matches.push({
+        type: item.category || 'Microsoft News',
+        title: item.title,
+        detail: `${item.source}: ${item.summary}`,
+        section: 'news',
+        url: item.url,
+      });
+    }
+    recommendedSection = matches[0]?.section || 'overview';
+    summary = matches.length
+      ? `${matches[0].title}: ${matches[0].detail}`
+      : 'I could not find an exact match for that phrasing. Try asking about an error code (e.g. AADSTS50076), Teams/M365 bandwidth & UDP ports, Business Premium vs E3/E5 licensing, AZ-305/MS-102 prerequisites, deprecated MSOnline cmdlets, or tenant DNS setup.';
+  }
 
   return {
     ok: true,
+    intent,
+    summary,
     recommendedSection,
-    matches,
-    commands,
+    matches: matches.slice(0, 5),
+    commands: [...new Set(commands)].slice(0, 2),
     checkedAt: new Date().toISOString(),
   };
 }
