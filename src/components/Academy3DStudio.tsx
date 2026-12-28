@@ -37,6 +37,7 @@ import {
 } from '../data/academy3d';
 import type { UIStrings } from '../i18n/translations';
 import type { LanguageCode, LearnArticle, LearnCertification } from '../types';
+import { buildRealisticMicrosoftNodeGroup } from '../utils/ms3dNodes';
 import { MsProductLogo, inferProductLogo } from './MicrosoftLogos';
 
 interface Academy3DStudioProps {
@@ -48,21 +49,6 @@ interface Academy3DStudioProps {
 }
 
 type CameraPreset = 'iso' | 'top' | 'front';
-
-function buildGeometry(shape: LessonNode3D['shape']) {
-  switch (shape) {
-    case 'octahedron':
-      return new THREE.OctahedronGeometry(0.72, 0);
-    case 'cylinder':
-      return new THREE.CylinderGeometry(0.48, 0.48, 0.96, 24);
-    case 'torus':
-      return new THREE.TorusGeometry(0.48, 0.16, 16, 36);
-    case 'sphere':
-      return new THREE.SphereGeometry(0.56, 28, 28);
-    default:
-      return new THREE.BoxGeometry(0.98, 0.72, 0.98);
-  }
-}
 
 export function Academy3DStudio({
   articles,
@@ -277,60 +263,35 @@ export function Academy3DStudio({
 
     const nodeMap = new Map<
       string,
-      { mesh: THREE.Mesh; ring: THREE.Mesh; wire: THREE.Mesh; data: LessonNode3D }
+      { mesh: THREE.Group; ring: THREE.Mesh; data: LessonNode3D }
     >();
-    const clickableMeshes: THREE.Mesh[] = [];
+    const clickableMeshes: THREE.Object3D[] = [];
 
     lesson.nodes.forEach((n, idx) => {
       const isHighlighted = activeStep.highlightNodes.includes(n.id);
       const isFailedNode = simulateFailover && idx === Math.min(2, lesson.nodes.length - 1);
-      const col = new THREE.Color(isFailedNode ? '#f43f5e' : n.color);
 
-      const geom = buildGeometry(n.shape);
-      const mat = new THREE.MeshPhysicalMaterial({
-        color: col,
-        roughness: xrayMode ? 0.12 : 0.36,
-        metalness: 0.05,
-        clearcoat: xrayMode ? 0.8 : 0.45,
-        clearcoatRoughness: 0.22,
-        transparent: xrayMode,
-        opacity: xrayMode ? 0.38 : 1,
-        emissive: col,
-        emissiveIntensity: isHighlighted ? 0.3 : 0.1,
+      const group = buildRealisticMicrosoftNodeGroup(n, {
+        isHighlighted,
+        isFailed: isFailedNode,
+        xray: xrayMode,
       });
-
-      const mesh = new THREE.Mesh(geom, mat);
-      mesh.position.set(...n.position);
-      mesh.userData = { node: n };
-      worldGroup.add(mesh);
-      clickableMeshes.push(mesh);
-
-      const wire = new THREE.Mesh(
-        geom,
-        new THREE.MeshBasicMaterial({
-          color: isHighlighted ? 0x34d399 : col,
-          wireframe: true,
-          transparent: true,
-          opacity: xrayMode ? 0.72 : isHighlighted ? 0.24 : 0.08,
-        })
-      );
-      wire.position.copy(mesh.position);
-      wire.scale.setScalar(1.04);
-      worldGroup.add(wire);
+      worldGroup.add(group);
+      clickableMeshes.push(group);
 
       const ring = new THREE.Mesh(
         new THREE.TorusGeometry(0.86, 0.032, 12, 48),
         new THREE.MeshBasicMaterial({
           color: isHighlighted ? 0x10b981 : 0x94a3b8,
           transparent: true,
-          opacity: isHighlighted ? 0.9 : 0.2,
+          opacity: isHighlighted ? 0.9 : 0.22,
         })
       );
       ring.rotation.x = Math.PI / 2;
       ring.position.set(n.position[0], n.position[1] - 0.62, n.position[2]);
       worldGroup.add(ring);
 
-      nodeMap.set(n.id, { mesh, ring, wire, data: n });
+      nodeMap.set(n.id, { mesh: group, ring, data: n });
     });
 
     // Build curved 3D connectors & animated data packets
@@ -419,7 +380,7 @@ export function Academy3DStudio({
         mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
         mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
         raycaster.setFromCamera(mouse, camera);
-        const hits = raycaster.intersectObjects(clickableMeshes, false);
+        const hits = raycaster.intersectObjects(clickableMeshes, true);
         if (hits.length > 0) {
           const hitNode = hits[0].object.userData?.node as LessonNode3D | undefined;
           if (hitNode) setSelectedNode(hitNode);
@@ -477,7 +438,7 @@ export function Academy3DStudio({
       const h = container.clientHeight || 460;
       const layerOffset = explodedRef.current ? 0.65 : 0;
 
-      nodeMap.forEach(({ mesh, ring, wire, data }, id) => {
+      nodeMap.forEach(({ mesh, ring, data }, id) => {
         const highlighted = activeStep.highlightNodes.includes(id);
         const targetY =
           data.position[1] +
@@ -486,22 +447,19 @@ export function Academy3DStudio({
           Math.sin(t * 1.5 + data.position[0]) * 0.07;
 
         mesh.position.y += (targetY - mesh.position.y) * 0.1;
-        wire.position.copy(mesh.position);
         ring.position.y = mesh.position.y - 0.62;
 
-        mesh.rotation.y = t * (highlighted ? 0.85 : 0.28);
-        wire.rotation.copy(mesh.rotation);
+        mesh.rotation.y = Math.sin(t * (highlighted ? 0.85 : 0.35)) * 0.22;
 
-        const scale = highlighted ? 1.15 + Math.sin(t * 3.2) * 0.045 : 1;
+        const scale = highlighted ? 1.12 + Math.sin(t * 3.2) * 0.04 : 1;
         mesh.scale.setScalar(scale);
-        wire.scale.setScalar(scale * 1.04);
-        ring.scale.setScalar(highlighted ? 1.18 + Math.sin(t * 3) * 0.06 : 1);
+        ring.scale.setScalar(highlighted ? 1.16 + Math.sin(t * 3) * 0.05 : 1);
 
         // Project 3D node position onto 2D screen coordinates for floating labels
         const lbl = labelRefs.current[id];
         if (lbl) {
           mesh.getWorldPosition(projVec);
-          projVec.y += 0.88;
+          projVec.y += 1.25;
           projVec.project(camera);
           const x2d = (projVec.x * 0.5 + 0.5) * w;
           const y2d = (-projVec.y * 0.5 + 0.5) * h;

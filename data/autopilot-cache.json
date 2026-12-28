@@ -1,10 +1,10 @@
 {
   "meta": {
     "domain": "ms365.help",
-    "reason": "linkedin-and-advisor-sync",
-    "lastSyncedAt": "2026-12-28T05:10:02.122Z",
-    "startedAt": "2026-12-28T05:09:52.957Z",
-    "nextScheduledAt": "2026-12-28T06:10:02.122Z",
+    "reason": "sha1-unique-id-sync",
+    "lastSyncedAt": "2026-12-28T05:27:56.281Z",
+    "startedAt": "2026-12-28T05:27:47.980Z",
+    "nextScheduledAt": "2026-12-28T06:27:56.281Z",
     "intervalMinutes": 60,
     "liveFeedsCount": 16,
     "totalFeedsCount": 16
@@ -17,8 +17,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 10,
-      "latencyMs": 361,
-      "fetchedAt": "2026-12-28T05:09:53.386Z",
+      "latencyMs": 347,
+      "fetchedAt": "2026-12-28T05:27:48.395Z",
       "note": "10 recent dispatches synced"
     },
     {
@@ -28,20 +28,9 @@
       "status": "live",
       "httpStatus": 200,
       "count": 0,
-      "latencyMs": 421,
-      "fetchedAt": "2026-12-28T05:09:53.389Z",
+      "latencyMs": 411,
+      "fetchedAt": "2026-12-28T05:27:48.401Z",
       "note": "200 OK — 0 active Azure outages reported globally"
-    },
-    {
-      "id": "ms-official-blog",
-      "name": "Microsoft Official & AI Blog RSS",
-      "url": "https://blogs.microsoft.com/feed/",
-      "status": "live",
-      "httpStatus": 200,
-      "count": 10,
-      "latencyMs": 377,
-      "fetchedAt": "2026-12-28T05:09:53.395Z",
-      "note": "10 recent dispatches synced"
     },
     {
       "id": "windows-blog",
@@ -50,8 +39,19 @@
       "status": "live",
       "httpStatus": 200,
       "count": 10,
-      "latencyMs": 470,
-      "fetchedAt": "2026-12-28T05:09:53.491Z",
+      "latencyMs": 366,
+      "fetchedAt": "2026-12-28T05:27:48.407Z",
+      "note": "10 recent dispatches synced"
+    },
+    {
+      "id": "ms-official-blog",
+      "name": "Microsoft Official & AI Blog RSS",
+      "url": "https://blogs.microsoft.com/feed/",
+      "status": "live",
+      "httpStatus": 200,
+      "count": 10,
+      "latencyMs": 372,
+      "fetchedAt": "2026-12-28T05:27:48.411Z",
       "note": "10 recent dispatches synced"
     },
     {
@@ -61,8 +61,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 10,
-      "latencyMs": 922,
-      "fetchedAt": "2026-12-28T05:09:53.946Z",
+      "latencyMs": 885,
+      "fetchedAt": "2026-12-28T05:27:48.929Z",
       "note": "10 recent dispatches synced"
     },
     {
@@ -72,8 +72,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 10,
-      "latencyMs": 1033,
-      "fetchedAt": "2026-12-28T05:09:54.062Z",
+      "latencyMs": 1001,
+      "fetchedAt": "2026-12-28T05:27:49.048Z",
       "note": "10 recent dispatches synced"
     },
     {
@@ -83,8 +83,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 12,
-      "latencyMs": 1215,
-      "fetchedAt": "2026-12-28T05:09:54.272Z",
+      "latencyMs": 1125,
+      "fetchedAt": "2026-12-28T05:27:49.205Z",
       "note": "12 recent dispatches synced"
     },
     {
@@ -94,8 +94,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 12,
-      "latencyMs": 1420,
-      "fetchedAt": "2026-12-28T05:09:54.458Z",
+      "latencyMs": 1411,
+      "fetchedAt": "2026-12-28T05:27:49.471Z",
       "note": "12 recent dispatches synced"
     },
     {
@@ -105,8 +105,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 10,
-      "latencyMs": 1472,
-      "fetchedAt": "2026-12-28T05:09:54.494Z",
+      "latencyMs": 1462,
+      "fetchedAt": "2026-12-28T05:27:49.504Z",
       "note": "10 recent dispatches synced"
     },
     {
@@ -116,8 +116,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 12,
-      "latencyMs": 1557,
-      "fetchedAt": "2026-12-28T05:09:54.591Z",
+      "latencyMs": 1488,
+      "fetchedAt": "2026-12-28T05:27:49.545Z",
       "note": "12 recent dispatches synced"
     },
     {
@@ -127,8 +127,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 10,
-      "latencyMs": 1597,
-      "fetchedAt": "2026-12-28T05:09:54.618Z",
+      "latencyMs": 1879,
+      "fetchedAt": "2026-12-28T05:27:49.920Z",
       "note": "10 recent dispatches synced"
     },
     {
@@ -138,8 +138,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 500,
-      "latencyMs": 2531,
-      "fetchedAt": "2026-12-28T05:09:55.672Z",
+      "latencyMs": 2560,
+      "fetchedAt": "2026-12-28T05:27:50.765Z",
       "note": "500 curated tenant/admin articles crawled from 3551 modules & 848 paths"
     },
     {
@@ -149,8 +149,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 12,
-      "latencyMs": 3971,
-      "fetchedAt": "2026-12-28T05:09:57.253Z",
+      "latencyMs": 4211,
+      "fetchedAt": "2026-12-28T05:27:52.560Z",
       "note": "12 recent dispatches synced"
     },
     {
@@ -160,9 +160,9 @@
       "status": "live",
       "httpStatus": 200,
       "count": 60,
-      "latencyMs": 2831,
-      "fetchedAt": "2026-12-28T05:09:58.670Z",
-      "note": "20 live openings fetched now • 4 within 24h (1885 active global roles)"
+      "latencyMs": 2204,
+      "fetchedAt": "2026-12-28T05:27:53.136Z",
+      "note": "30 live openings fetched now • 5 within 24h (1886 active global roles)"
     },
     {
       "id": "m365-roadmap-api",
@@ -171,8 +171,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 350,
-      "latencyMs": 6855,
-      "fetchedAt": "2026-12-28T05:09:59.899Z",
+      "latencyMs": 6678,
+      "fetchedAt": "2026-12-28T05:27:54.741Z",
       "note": "2419 total official M365 items indexed; top 350 newest active"
     },
     {
@@ -182,8 +182,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 100,
-      "latencyMs": 2216,
-      "fetchedAt": "2026-12-28T05:10:02.122Z",
+      "latencyMs": 1533,
+      "fetchedAt": "2026-12-28T05:27:56.281Z",
       "note": "100 newest Azure roadmap & GA updates synced"
     }
   ],
@@ -19082,7 +19082,7 @@
   ],
   "deprecations": [
     {
-      "id": "live-dep-UG93ZXJT",
+      "id": "live-dep-1ed27c3895",
       "category": "PowerShell & CLI",
       "severity": "Medium",
       "status": "Live Changelog Notice",
@@ -19098,7 +19098,7 @@
       "learnUrl": "https://devblogs.microsoft.com/powershell/powershell-msi-deprecation/"
     },
     {
-      "id": "live-dep-VGFnIE9u",
+      "id": "live-dep-178b70c91d",
       "category": "IT Pro & Tenant Ops",
       "severity": "Medium",
       "status": "Live Changelog Notice",
@@ -19311,7 +19311,7 @@
   ],
   "news": [
     {
-      "id": "linkedin-ms-pulse-TWljcm9zb2Z0",
+      "id": "linkedin-ms-pulse-5454b48f6e0414",
       "source": "LinkedIn Microsoft Briefings & Articles",
       "category": "LinkedIn • Microsoft",
       "productKey": "linkedin",
@@ -19321,7 +19321,7 @@
       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQUGg4TW1BeXNMNTg0OE1COUtqbTRsdDVlWjZXVElvY3ltd3NVenNTazJWcFF0YkI2dlRQclQ0My15R1FJWnlPT2hlcTlCLWNfSktZVU5tLVh3RHBqM012eVFaR2FwTlVGWFNKbTRkREktTzZSN3lZQldGMGFYQ1FIOVlOMmYwQllKQjNUN1BsRzdWTVNQOERqS25ONTR0dFF3M01RNjZzdw?oc=5"
     },
     {
-      "id": "linkedin-ms-posts-8J+agCBNaWNy",
+      "id": "linkedin-ms-posts-518dd82499de9d",
       "source": "LinkedIn Microsoft AI & Azure Posts",
       "category": "LinkedIn • Microsoft",
       "productKey": "linkedin",
@@ -19331,7 +19331,7 @@
       "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQUGJ4QnZId213MlM2cDhHZk5Yclo0M2p0ZUNlLU1GeUdCUnFTX3lPbFlELXQ0aDZFb09PdHgyQ2x4bmtWSm9nVThESWcwc09oQU8yNFdtVGhYemFMOWVXYXFJcDhDczFqMGp5MXNWZHVoLS12RFY5OEotUXZFNHlUcjZ0Tkdqc1labHNtbENGbFdPYXc2bktfSWdHaTcwN1pvaUJaOXFIYm9YOU90T2xNekZGU2ZNVFdjZHpIQg?oc=5"
     },
     {
-      "id": "techcommunity-blog-QXp1cmUgU1FM",
+      "id": "techcommunity-blog-68616ea8b408dd",
       "source": "Microsoft TechCommunity IT Pro RSS",
       "category": "IT Pro & Tenant Ops",
       "productKey": "azure",
@@ -19341,7 +19341,7 @@
       "url": "https://techcommunity.microsoft.com/t5/azure-database-support-blog/azure-sql-building-an-evidence-based-outage-timeline/ba-p/4585388"
     },
     {
-      "id": "techcommunity-blog-QXp1cmUgU1FM",
+      "id": "techcommunity-blog-3121f41bd41aa8",
       "source": "Microsoft TechCommunity IT Pro RSS",
       "category": "IT Pro & Tenant Ops",
       "productKey": "azure",
@@ -19351,7 +19351,7 @@
       "url": "https://techcommunity.microsoft.com/t5/azure-database-support-blog/azure-sql-connectivity-diagnosing-proxy-redirect-and-private/ba-p/4585380"
     },
     {
-      "id": "linkedin-ms-pulse-TTM2NSBDb24g",
+      "id": "linkedin-ms-pulse-f24431d88a06ae",
       "source": "LinkedIn Microsoft Briefings & Articles",
       "category": "LinkedIn • Microsoft",
       "productKey": "linkedin",
@@ -19361,7 +19361,7 @@
       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNV3RWZjZSQVBBY1JZUWw0cTJheFpGSDhIQU4tUWR1Y0xlMlVoaDF1RGdZTFNiSHRxY1hWTHhxeXlabnhwU053cjBORERsMWZ2S2JkOXkxbEgzazMtR0RBZXpxd0w4eHdhaXZKUzhSSFZoNnlVSjJIRENZeWYzWGh3Y21NejBESF9hQXFvanZ0T0xPV3IwUVM4ZjRVVnJDNWZWSzUyQ3VOTQ?oc=5"
     },
     {
-      "id": "techcommunity-blog-QXp1cmUgU1JF",
+      "id": "techcommunity-blog-105f27209d2a6d",
       "source": "Microsoft TechCommunity IT Pro RSS",
       "category": "IT Pro & Tenant Ops",
       "productKey": "openai",
@@ -19371,7 +19371,7 @@
       "url": "https://techcommunity.microsoft.com/t5/apps-on-azure-blog/azure-sre-agent-expands-inference-options-with-anthropic-eu-data/ba-p/4584936"
     },
     {
-      "id": "techcommunity-blog-V2hlbiBUZXJy",
+      "id": "techcommunity-blog-c1e0a2e65a62bb",
       "source": "Microsoft TechCommunity IT Pro RSS",
       "category": "IT Pro & Tenant Ops",
       "productKey": "azure",
@@ -19381,7 +19381,7 @@
       "url": "https://techcommunity.microsoft.com/t5/reliability-and-resiliency-in/when-terraform-cloud-goes-dark-building-resilient-infrastructure/ba-p/4581888"
     },
     {
-      "id": "techcommunity-blog-VGhpbmsgbGlr",
+      "id": "techcommunity-blog-77bb139a09b68f",
       "source": "Microsoft TechCommunity IT Pro RSS",
       "category": "IT Pro & Tenant Ops",
       "productKey": "entra",
@@ -19391,7 +19391,7 @@
       "url": "https://techcommunity.microsoft.com/t5/microsoft-perception-blog/think-like-an-attacker-defend-proactively-with-red-team-agents/ba-p/4584621"
     },
     {
-      "id": "techcommunity-blog-RXAgNDcgfCBI",
+      "id": "techcommunity-blog-bf3830d3c6efd2",
       "source": "Microsoft TechCommunity IT Pro RSS",
       "category": "IT Pro & Tenant Ops",
       "productKey": "powerplatform",
@@ -19401,7 +19401,7 @@
       "url": "https://techcommunity.microsoft.com/t5/partner-news/ep-47-how-microsoft-partners-can-differentiate-beyond-technology/ba-p/4584240"
     },
     {
-      "id": "linkedin-ms-posts-QXZhaWxhYmxl",
+      "id": "linkedin-ms-posts-03b5fc0e843a2b",
       "source": "LinkedIn Microsoft AI & Azure Posts",
       "category": "LinkedIn • Microsoft",
       "productKey": "linkedin",
@@ -19411,7 +19411,7 @@
       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPUE50SkpaTEhRQTRZenhHcHl0Q09BSHVYa3M4VmM3WUZiSlRuWDVHbUoxNlFYRXN5YkljY09tTWtla0g5NUhySUtPYnkyVmRBX280dUd4TUNJUFhWdmNhVURmUHFwUG9PZkRsYjJPZ1ZzMjVGQURNWVB6U205emtYS3AxdW1ib1pqaTVVZXNGQTBXWU9COTFGSk5UaHRGSTNwd3RRU1doUWpMdUNXdWlKZm9jd3ZKSlE?oc=5"
     },
     {
-      "id": "techcommunity-blog-T25ib2FyZGlu",
+      "id": "techcommunity-blog-bfd06f435c0561",
       "source": "Microsoft TechCommunity IT Pro RSS",
       "category": "IT Pro & Tenant Ops",
       "productKey": "entra",
@@ -19421,7 +19421,7 @@
       "url": "https://techcommunity.microsoft.com/t5/azure-infrastructure-blog/onboarding-applications-to-azure-at-scale/ba-p/4584160"
     },
     {
-      "id": "techcommunity-blog-WW91ciBBSSBm",
+      "id": "techcommunity-blog-176f551a2e6a17",
       "source": "Microsoft TechCommunity IT Pro RSS",
       "category": "IT Pro & Tenant Ops",
       "productKey": "openai",
@@ -19431,7 +19431,7 @@
       "url": "https://techcommunity.microsoft.com/t5/startups-at-microsoft/your-ai-feature-will-hit-azure-openai-429s-in-week-one/ba-p/4584637"
     },
     {
-      "id": "techcommunity-blog-VGFnIE9uY2Us",
+      "id": "techcommunity-blog-178b70c91d76ef",
       "source": "Microsoft TechCommunity IT Pro RSS",
       "category": "IT Pro & Tenant Ops",
       "productKey": "sharepoint",
@@ -19441,17 +19441,7 @@
       "url": "https://techcommunity.microsoft.com/t5/microsoft-mission-critical-blog/tag-once-govern-forever-adaptive-scopes-and-property-bags-made/ba-p/4584601"
     },
     {
-      "id": "techcommunity-blog-QXZhaWxhYmxl",
-      "source": "Microsoft TechCommunity IT Pro RSS",
-      "category": "IT Pro & Tenant Ops",
-      "productKey": "copilot",
-      "title": "Available today: Anthropic's Claude Opus 5.6 and Claude Sonnet 5.6 in Microsoft Copilot",
-      "summary": "Different work calls for different models. That's why we bring models from multiple providers into Microsoft Copilot, so you can match the model to the task. Today, we're adding Anthropic's Claude Opus 5.6 and Claude So…",
-      "publishedAt": "2026-12-22T21:37:08.000Z",
-      "url": "https://techcommunity.microsoft.com/t5/microsoft-copilot-blog/available-today-anthropic-s-claude-opus-5-6-and-claude-sonnet-5/ba-p/4584239"
-    },
-    {
-      "id": "techcommunity-blog-U2VsZi1TZXJ2",
+      "id": "techcommunity-blog-25294bec061763",
       "source": "Microsoft TechCommunity IT Pro RSS",
       "category": "IT Pro & Tenant Ops",
       "productKey": "m365",
@@ -19461,7 +19451,7 @@
       "url": "https://techcommunity.microsoft.com/t5/microsoft-mission-critical-blog/self-service-disaster-recovery-for-dynamics-365-ce-what-to-have/ba-p/4582779"
     },
     {
-      "id": "techcommunity-blog-QnVpbGQgcmVh",
+      "id": "techcommunity-blog-c9496c7ae5b882",
       "source": "Microsoft TechCommunity IT Pro RSS",
       "category": "IT Pro & Tenant Ops",
       "productKey": "teams",
@@ -19471,7 +19461,7 @@
       "url": "https://techcommunity.microsoft.com/t5/microsoft-security-community/build-real-world-security-skills-with-new-security-skilling/ba-p/4583015"
     },
     {
-      "id": "linkedin-ms-posts-SWYgeW91IHJ1",
+      "id": "linkedin-ms-posts-a77928b76b5ce8",
       "source": "LinkedIn Microsoft AI & Azure Posts",
       "category": "LinkedIn • Microsoft",
       "productKey": "linkedin",
@@ -19481,7 +19471,7 @@
       "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNQUpDQmZ6OG8wdFdwNnZaYjFqcFlnUHdJd09UWEFfbXFnT1F1TUtJdnRuekNRaEctei1oOTU1Ry15ZVFtN1U1T0V5UGFnU0hWUkZMaUk0SUF4OW1MR0x3cExpTk0xOHBTTlk3WmFZcTEwME5RVWVqQnhKTUJ6UnhBS2FQeTJ6OWNfX3JDYVRqUFBLdzdPTzBmak0xSEFldUs1d3FOb0hsV1VhZ1pLUmVXOTdjZi1MVHVPaGpoQkswUTA?oc=5"
     },
     {
-      "id": "linkedin-ms-posts-8J+agCBGaXZl",
+      "id": "linkedin-ms-posts-37d7f6015c7327",
       "source": "LinkedIn Microsoft AI & Azure Posts",
       "category": "LinkedIn • Microsoft",
       "productKey": "linkedin",
@@ -19491,7 +19481,7 @@
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOVE1ldnI0TzVoN01xQWw2U3NoY3FVOUtaXy1rRDdWSUg0cDlwNnVFQ0tLSDFqRmlWMlhRM01pRzFCT1UwRXIySFJNS21kUUhHWTFQUWhNSmdyTE1RUU5LNFgxb0s1cGQ0SUF2OC1OMlVjSVQzYldVNG1Fa0dhZlpHV0puT0NIYXdxbTVCM2ZmNHpVM2xhR2J2N2dWSVpvTHpjZ0d0VDdvT0pBMTNJ?oc=5"
     },
     {
-      "id": "windows-blog-Q2xvc2luZyBv",
+      "id": "windows-blog-cf8f47a88aa698",
       "source": "Windows & Surface Product Blog RSS",
       "category": "Product Launches",
       "productKey": "windows",
@@ -19501,7 +19491,7 @@
       "url": "https://blogs.windows.com/windows-insider/2026/12/21/closing-out-2026-with-gratitude-to-the-windows-insider-community/"
     },
     {
-      "id": "windows-blog-QW5ub3VuY2lu",
+      "id": "windows-blog-30c9e30db8075d",
       "source": "Windows & Surface Product Blog RSS",
       "category": "Product Launches",
       "productKey": "windows",
@@ -19511,7 +19501,7 @@
       "url": "https://blogs.windows.com/windows-insider/2026/12/21/announcing-experimental-26h1-build-for-21-december-2026/"
     },
     {
-      "id": "m365-dev-blog-U2VjdXJlIGJ5",
+      "id": "m365-dev-blog-7a5305131a48f6",
       "source": "Microsoft 365 Dev & Copilot Extensions RSS",
       "category": "Developer & Extensions",
       "productKey": "sharepoint",
@@ -19521,7 +19511,7 @@
       "url": "https://devblogs.microsoft.com/microsoft365dev/secure-by-design-share-smart-govern-with-confidence-with-sharepoint-embedded-part-3/"
     },
     {
-      "id": "ms-news-center-TWVldCBHUFQt",
+      "id": "ms-news-center-4fc454d9c908b0",
       "source": "Microsoft News Center RSS",
       "category": "Microsoft AI & Innovation",
       "productKey": "m365",
@@ -19531,7 +19521,7 @@
       "url": "https://azure.microsoft.com/en-us/blog/gpt-ada-joins-6-3-astra-in-microsoft-foundry-frontier-intelligence-for-the-worlds-hardest-problems-from-the-cloud-customers-trust/"
     },
     {
-      "id": "linkedin-ms-pulse-TWljcm9zb2Z0",
+      "id": "linkedin-ms-pulse-025b50de7a1eca",
       "source": "LinkedIn Microsoft Briefings & Articles",
       "category": "LinkedIn • Microsoft",
       "productKey": "linkedin",
@@ -19541,7 +19531,7 @@
       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNTEgzdTQtTVhPaGpCMFh6Nnl1M2diNHQ2bXhNWXk2NExmVzVxaTZVNkpOaUlMUlpHRS1LVmFPNWF5Z3U5VWJXOEVPVHZDRHlQb1F1a2g3ajYtZHZJVWh5clo1Rk9xQmY5Uk9tenBaSlV2ZFE0UFNVUDRFTVBlRUR0cWJXTVVwR3FZSjI0S0tldExNaXFhVk5MYld3QUNMTVlIZUZyY0ln?oc=5"
     },
     {
-      "id": "windows-blog-TW92aW5nIHRv",
+      "id": "windows-blog-ae498369aebe49",
       "source": "Windows & Surface Product Blog RSS",
       "category": "Product Launches",
       "productKey": "windows",
@@ -19551,7 +19541,7 @@
       "url": "https://blogs.windows.com/windowsexperience/2026/12/18/moving-to-post-quantum-cryptography-with-windows/"
     },
     {
-      "id": "ms-news-center-U3RyZW5ndGhl",
+      "id": "ms-news-center-bbc917668e1aa4",
       "source": "Microsoft News Center RSS",
       "category": "Microsoft AI & Innovation",
       "productKey": "defender",
@@ -19561,7 +19551,7 @@
       "url": "https://azure.microsoft.com/en-us/blog/strengthening-security-through-modernization/"
     },
     {
-      "id": "ms-news-center-My41IG91bmNl",
+      "id": "ms-news-center-01bd4e33b07a0d",
       "source": "Microsoft News Center RSS",
       "category": "Microsoft AI & Innovation",
       "productKey": "m365",
@@ -19571,7 +19561,7 @@
       "url": "https://news.xbox.com/en-us/2026/12/18/xbox-nano-controller-making-of/"
     },
     {
-      "id": "linkedin-ms-posts-QXZhaWxhYmxl",
+      "id": "linkedin-ms-posts-cd5fb71eacc7a3",
       "source": "LinkedIn Microsoft AI & Azure Posts",
       "category": "LinkedIn • Microsoft",
       "productKey": "linkedin",
@@ -19581,7 +19571,17 @@
       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOX1pGbHJPb2tPTll2em5kUFliaEs0MV95S0xvV3ZJdXFYX3dLMzVpWTJrWTNicWFzc2t5Y3RCSmEyV0g1djk5YUNmVXZTNFNkYlpFQjdsN1JfM0pQMjZFRzQwbEFtN0MyWkptenR0MktFbWw2aHZCTmhjc2RnX1pzYkJ5WE1lQVh1M0ZxM3NuUjNMTngyTTltcGFIeU5LZWl2YzJhNERfTGlveDViWTRacWM2QldRb0U?oc=5"
     },
     {
-      "id": "ms-news-center-V2hlbiBwcm9w",
+      "id": "linkedin-ms-posts-3874a217247589",
+      "source": "LinkedIn Microsoft AI & Azure Posts",
+      "category": "LinkedIn • Microsoft",
+      "productKey": "linkedin",
+      "title": "AI is moving faster than storage budgets, and Microsoft Ignite 2026 highlighted a clear direction. Azure Storage is evolving to keep up with AI training, inference, and agent workloads. 🚀 🌏 In SEA, we often see data grow in bursts, when teams launch new mode - LinkedIn",
+      "summary": "AI is moving faster than storage budgets, and Microsoft Ignite 2026 highlighted a clear direction. Azure Storage is evolving to keep up with AI training, inference, and agent workloads. 🚀 🌏 In SEA, we often see data g…",
+      "publishedAt": "2026-12-18T01:11:13.000Z",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQb014a0hHem91VWR5eExicUEzVHdZTW5XSWNYaTRnX3JwblhzVjZmNWZ6NTVwMjhtbFI2dEVMTVpNZTZBLWpnZExHWkxHdUhyTmdpOFFJTVJXeDR5RTZ6Z255Q0x1TnVIU3dfTkc2MThVS2t6d0tlRUhWWkpIZEtXNTE0ZEppbjk2X25nNW5GcXlWZXlUSndhVVJEMmFjc05VTHhla0Fxc1NfUQ?oc=5"
+    },
+    {
+      "id": "ms-news-center-0061cce9054e0d",
       "source": "Microsoft News Center RSS",
       "category": "Microsoft AI & Innovation",
       "productKey": "m365",
@@ -19591,7 +19591,7 @@
       "url": "https://blogs.microsoft.com/on-the-issues/2026/12/17/when-propaganda-becomes-entertainment-how-ai-is-changing-foreign-influence-operations/"
     },
     {
-      "id": "m365-dev-blog-VXBjb21pbmcg",
+      "id": "m365-dev-blog-cba79e9277608f",
       "source": "Microsoft 365 Dev & Copilot Extensions RSS",
       "category": "Developer & Extensions",
       "productKey": "defender",
@@ -19601,7 +19601,7 @@
       "url": "https://devblogs.microsoft.com/microsoft365dev/upcoming-security-change-to-microsoft-graph-powershell-interactive-sign-in/"
     },
     {
-      "id": "linkedin-ms-posts-Rm9yIE1pY3Jv",
+      "id": "linkedin-ms-posts-e7d1881ae3bf0e",
       "source": "LinkedIn Microsoft AI & Azure Posts",
       "category": "LinkedIn • Microsoft",
       "productKey": "linkedin",
@@ -19611,7 +19611,7 @@
       "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQcXRkNFgwcmFJUWY2c1RYYjhsM1RGZkR0T19YSFpueXh1azl0ajNQdVQ4cS1OYTdxRERObEdKNVFiQUlCSjdGWkZXMnhzVkZsZjRscHVQYmVtTUlfRUxUYjZCd2xOZUthWHpwaEc2cnk5TXNlaWxxT2tYSllnazFRMlpoeEtwcDJlLU9FWHVWVnZoTWVwVGZ0ZS1UTXN6TEs1OUlfV1dQLWRwcFlLQ2ItUTZvODFKNnFXQ0pJc3NDaVg1Z2s?oc=5"
     },
     {
-      "id": "ms-news-center-Rml2ZSBjb25j",
+      "id": "ms-news-center-ebd9fc0a8c861d",
       "source": "Microsoft News Center RSS",
       "category": "Microsoft AI & Innovation",
       "productKey": "m365",
@@ -19621,7 +19621,7 @@
       "url": "https://microsoft.github.io/nfw-reader/posts/five-concerns-ai-work"
     },
     {
-      "id": "windows-blog-QW5ub3VuY2lu",
+      "id": "windows-blog-ddae1c7b6754de",
       "source": "Windows & Surface Product Blog RSS",
       "category": "Product Launches",
       "productKey": "windows",
@@ -19631,7 +19631,7 @@
       "url": "https://blogs.windows.com/windows-insider/2026/12/16/announcing-experimental-build-for-16-december-2026/"
     },
     {
-      "id": "ms-news-center-SG93IHRvIGN1",
+      "id": "ms-news-center-f3856852e8eb6b",
       "source": "Microsoft News Center RSS",
       "category": "Microsoft AI & Innovation",
       "productKey": "m365",
@@ -19641,7 +19641,7 @@
       "url": "https://news.xbox.com/en-us/2026/12/16/xbox-design-lab-how-to-build-controller-2026/"
     },
     {
-      "id": "m365-dev-blog-SWduaXRlIDIw",
+      "id": "m365-dev-blog-dace1fd7e8c454",
       "source": "Microsoft 365 Dev & Copilot Extensions RSS",
       "category": "Developer & Extensions",
       "productKey": "teams",
@@ -19651,7 +19651,7 @@
       "url": "https://devblogs.microsoft.com/microsoft365dev/ignite-2026-recap-building-ai-agents-that-work-with-your-team/"
     },
     {
-      "id": "windows-blog-RWRnZSBtYWtl",
+      "id": "windows-blog-1d29e195004d23",
       "source": "Windows & Surface Product Blog RSS",
       "category": "Product Launches",
       "productKey": "m365",
@@ -19661,7 +19661,7 @@
       "url": "https://blogs.windows.com/msedgedev/2026/12/16/edge-makes-the-most-of-your-memory-with-improved-sleeping-tabs/"
     },
     {
-      "id": "windows-blog-QW5ub3VuY2lu",
+      "id": "windows-blog-8b078cb3481ee2",
       "source": "Windows & Surface Product Blog RSS",
       "category": "Product Launches",
       "productKey": "windows",
@@ -19671,17 +19671,7 @@
       "url": "https://blogs.windows.com/windowsdeveloper/2026/12/16/announcing-the-microsoft-store-awards-2026-winners/"
     },
     {
-      "id": "linkedin-ms-posts-U2NpZW5zdXMg",
-      "source": "LinkedIn Microsoft AI & Azure Posts",
-      "category": "LinkedIn • Microsoft",
-      "productKey": "linkedin",
-      "title": "Sciensus increased prescription transcription throughput by 13.5% with Azure AI, combining AI and human expertise to support 300,000 patients annually. Find out how: http://msft.it/6046xwZzk - LinkedIn",
-      "summary": "Sciensus increased prescription transcription throughput by 13.5% with Azure AI, combining AI and human expertise to support 300,000 patients annually. Find out how: http://msft.it/6046xwZzk LinkedIn",
-      "publishedAt": "2026-12-16T11:00:39.000Z",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNa0V5b0FqX2Izdi1kR0tXenRwM1gzU0pWOWZPajNnQ09oM255S25tZ3BKVDc2UU9PMTRiRXdCSk9PeUk3bGZCWmhHUHJzOFJMWkpIckh2UVVJZ3JTZXd6Rkc0dGxUaXR3SEdXN04xaVRDSnNZQmh5U2Q4bFZRbFZJbzF2a1NJazFKNlhHdWJYU1NNdjk0R0JzdF9ZaEtQSjI3SEdNbGlsVjREUTlLUkpjamdSWW1fTUNlMFp3Rw?oc=5"
-    },
-    {
-      "id": "ms-news-center-R2l2aW5nIGFu",
+      "id": "ms-news-center-58ea12f27dae23",
       "source": "Microsoft News Center RSS",
       "category": "Microsoft AI & Innovation",
       "productKey": "m365",
@@ -19691,7 +19681,7 @@
       "url": "https://news.xbox.com/en-us/2026/12/15/xbox-family-settings-holiday-2026/"
     },
     {
-      "id": "ms-news-center-TWljcm9zb2Z0",
+      "id": "ms-news-center-b9803a24840133",
       "source": "Microsoft News Center RSS",
       "category": "Microsoft AI & Innovation",
       "productKey": "m365",
@@ -19701,7 +19691,7 @@
       "url": "https://quantum.microsoft.com/en-us/insights/blogs/new-mexico-chooses-microsoft-as-quantum-software-provider"
     },
     {
-      "id": "m365-dev-blog-U2VjdXJlIGJ5",
+      "id": "m365-dev-blog-f03122e2f2c3ff",
       "source": "Microsoft 365 Dev & Copilot Extensions RSS",
       "category": "Developer & Extensions",
       "productKey": "sharepoint",
@@ -19711,7 +19701,7 @@
       "url": "https://devblogs.microsoft.com/microsoft365dev/secure-by-design-stay-in-control-of-isv-app-access-part-2/"
     },
     {
-      "id": "windows-blog-QW5ub3VuY2lu",
+      "id": "windows-blog-bb0ad498071bbe",
       "source": "Windows & Surface Product Blog RSS",
       "category": "Product Launches",
       "productKey": "github",
@@ -19721,7 +19711,7 @@
       "url": "https://blogs.windows.com/windows-insider/2026/12/14/announcing-new-builds-for-11-december-2026/"
     },
     {
-      "id": "ms-news-center-U21hbGwgQUkg",
+      "id": "ms-news-center-43ddf04428e30a",
       "source": "Microsoft News Center RSS",
       "category": "Microsoft AI & Innovation",
       "productKey": "windows",
@@ -19731,7 +19721,7 @@
       "url": "https://commandline.microsoft.com/small-models-real-time-frames-bringing-streaming-super-resolution-to-windows-11-pcs/"
     },
     {
-      "id": "ms-news-center-QSBmcmVzaCB0",
+      "id": "ms-news-center-c075bdc08d7cdc",
       "source": "Microsoft News Center RSS",
       "category": "Microsoft AI & Innovation",
       "productKey": "windows",
@@ -19741,7 +19731,7 @@
       "url": "https://blogs.windows.com/windowsexperience/2026/12/11/a-new-collection-of-windows-wallpapers-designed-for-you/"
     },
     {
-      "id": "windows-blog-TW9yZSBjb250",
+      "id": "windows-blog-7fa23b0d2ae287",
       "source": "Windows & Surface Product Blog RSS",
       "category": "Product Launches",
       "productKey": "m365",
@@ -19751,7 +19741,7 @@
       "url": "https://blogs.windows.com/msedgedev/2026/12/14/more-control-for-developers-over-focus-media-and-performance-in-complex-web-apps/"
     },
     {
-      "id": "m365-dev-blog-R2l0SHViIENv",
+      "id": "m365-dev-blog-3799f569982bdf",
       "source": "Microsoft 365 Dev & Copilot Extensions RSS",
       "category": "Developer & Extensions",
       "productKey": "copilot",
@@ -19761,7 +19751,7 @@
       "url": "https://devblogs.microsoft.com/microsoft365dev/github-copilot-meets-microsoft-iq/"
     },
     {
-      "id": "ms-security-blog-QmV5b25kIHBh",
+      "id": "ms-security-blog-f8ccd03cc94094",
       "source": "Microsoft Security & Defender RSS",
       "category": "Security & Zero Trust",
       "productKey": "defender",
@@ -19771,7 +19761,7 @@
       "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/"
     },
     {
-      "id": "ms-security-blog-Q3JpdGljYWwg",
+      "id": "ms-security-blog-b8a9b9dc598bec",
       "source": "Microsoft Security & Defender RSS",
       "category": "Security & Zero Trust",
       "productKey": "defender",
@@ -19781,7 +19771,7 @@
       "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/"
     },
     {
-      "id": "m365-blog-RXZlcnkgYnVz",
+      "id": "m365-blog-7c2348f705601e",
       "source": "Microsoft 365 Official Blog RSS",
       "category": "Microsoft 365 & Copilot",
       "productKey": "copilot",
@@ -19791,17 +19781,7 @@
       "url": "https://www.linkedin.com/pulse/every-business-needs-ai-finops-heres-what-look-jared-spataro-i5unc/"
     },
     {
-      "id": "windows-blog-QSBuZXcgY29s",
-      "source": "Windows & Surface Product Blog RSS",
-      "category": "Product Launches",
-      "productKey": "windows",
-      "title": "A new collection of Windows wallpapers, designed for you",
-      "summary": "Before you open an app or type a word, your PC has already said something. The wallpaper sets the tone. It can make a device feel calm, expansive, and unmistakably yours. The post A new collection of Windows wallpapers,…",
-      "publishedAt": "2026-12-11T17:00:58.000Z",
-      "url": "https://blogs.windows.com/windowsexperience/2026/12/11/a-new-collection-of-windows-wallpapers-designed-for-you/"
-    },
-    {
-      "id": "ms-security-blog-U2hhZG93V3Jh",
+      "id": "ms-security-blog-55dfbb6433cd50",
       "source": "Microsoft Security & Defender RSS",
       "category": "Security & Zero Trust",
       "productKey": "defender",
@@ -19811,7 +19791,7 @@
       "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/"
     },
     {
-      "id": "linkedin-ms-posts-TWljcm9zb2Z0",
+      "id": "linkedin-ms-posts-912ab01de4f695",
       "source": "LinkedIn Microsoft AI & Azure Posts",
       "category": "LinkedIn • Microsoft",
       "productKey": "linkedin",
@@ -19821,7 +19801,7 @@
       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOeUVPcDU5NjBySDU3QmhNVHltRnpIVkJpcTJCYzRvWW85dy1NQnFVUFBDWmpIc01RUURHdXU0U1ZQb1pIZVFXTFRMUDNNbEdHZEs5X05IejZwSl9wZi1CM1NqVU5LRWVSYTBsWlFLbTgzd2dCcGVRTTkxX3QtZjdKci0tWjIwdW0tQ01IX1BMczlleWJQUGU3UVMtUl9xSnBMY0lpM2pnVkFfNkFRVGYzYTJ0dVpndlk?oc=5"
     },
     {
-      "id": "ms-security-blog-RnJvbSBmaXJz",
+      "id": "ms-security-blog-ebacd221211217",
       "source": "Microsoft Security & Defender RSS",
       "category": "Security & Zero Trust",
       "productKey": "defender",
@@ -19831,7 +19811,7 @@
       "url": "https://techcommunity.microsoft.com/blog/perception-blog/from-first-alert-to-verified-outcome-how-to-operationalize-microsoft-perception/4580424"
     },
     {
-      "id": "m365-dev-blog-UmVkdWNpbmcg",
+      "id": "m365-dev-blog-1ca1ff0cb52f0c",
       "source": "Microsoft 365 Dev & Copilot Extensions RSS",
       "category": "Developer & Extensions",
       "productKey": "m365",
@@ -19841,7 +19821,7 @@
       "url": "https://devblogs.microsoft.com/microsoft365dev/reducing-friction-when-deploying-office-add-ins-to-enterprises-office-js-now-available-on-microsoft/"
     },
     {
-      "id": "windows-blog-TWFraW5nIHRo",
+      "id": "windows-blog-e145ec28352832",
       "source": "Windows & Surface Product Blog RSS",
       "category": "Product Launches",
       "productKey": "m365",
@@ -19851,7 +19831,7 @@
       "url": "https://blogs.windows.com/msedgedev/2026/12/10/making-the-web-a-better-place-to-discover-and-install-apps/"
     },
     {
-      "id": "linkedin-ms-pulse-TWljcm9zb2Z0",
+      "id": "linkedin-ms-pulse-2499018680eb05",
       "source": "LinkedIn Microsoft Briefings & Articles",
       "category": "LinkedIn • Microsoft",
       "productKey": "linkedin",
@@ -19861,7 +19841,7 @@
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNeDJLSnBySzRwdTZLa2ZnS3ItMm5KczlFRFhuXzBxbXhOdHJSMlI2MG5pQ1BaUHpZejV3TjdLV1BUNmdlSHZaUDFrSVEwejV4NDhDbDNqZTZZZXdRWHlzaF9Xc01Lb0FjV3JkTVNSVEVXUEJBSXRnUWM2cWk5eVpub2lNZ00tNmlYbGIwcDZPQ0ZFVkRINnQ3TTVQV1dNSGc2MkUzQ05Iak4?oc=5"
     },
     {
-      "id": "ms-security-blog-Q2xpY2tGaXgg",
+      "id": "ms-security-blog-b051d9b7be0b41",
       "source": "Microsoft Security & Defender RSS",
       "category": "Security & Zero Trust",
       "productKey": "defender",
@@ -19871,7 +19851,7 @@
       "url": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/"
     },
     {
-      "id": "m365-dev-blog-U2VjdXJlIGJ5",
+      "id": "m365-dev-blog-e073a4b60f8297",
       "source": "Microsoft 365 Dev & Copilot Extensions RSS",
       "category": "Developer & Extensions",
       "productKey": "sharepoint",
@@ -19881,7 +19861,7 @@
       "url": "https://devblogs.microsoft.com/microsoft365dev/secure-by-design-keep-your-data-in-your-tenant-with-sharepoint-embedded/"
     },
     {
-      "id": "ms-official-blog-QUkgc2FmZXR5",
+      "id": "ms-official-blog-c4dd1ccb745bc0",
       "source": "Microsoft Official & AI Blog RSS",
       "category": "Copilot & AI",
       "productKey": "copilot",
@@ -19891,7 +19871,7 @@
       "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/"
     },
     {
-      "id": "m365-dev-blog-SFRNTCB3aWRn",
+      "id": "m365-dev-blog-e3104422b78b52",
       "source": "Microsoft 365 Dev & Copilot Extensions RSS",
       "category": "Developer & Extensions",
       "productKey": "teams",
@@ -19901,7 +19881,7 @@
       "url": "https://devblogs.microsoft.com/microsoft365dev/html-widgets-in-teams-give-your-agent-a-canvas-not-just-a-reply/"
     },
     {
-      "id": "ms-security-blog-V2hhdOKAmXMg",
+      "id": "ms-security-blog-6c53226341da1f",
       "source": "Microsoft Security & Defender RSS",
       "category": "Security & Zero Trust",
       "productKey": "teams",
@@ -19911,7 +19891,7 @@
       "url": "https://www.microsoft.com/en-us/security/blog/2026/12/03/whats-new-in-microsoft-security-december-2026/"
     },
     {
-      "id": "ms-security-blog-VW5wYWNraW5n",
+      "id": "ms-security-blog-02d8206e425111",
       "source": "Microsoft Security & Defender RSS",
       "category": "Security & Zero Trust",
       "productKey": "windows",
@@ -19921,7 +19901,7 @@
       "url": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/"
     },
     {
-      "id": "linkedin-ms-posts-VmVyeSBleGNp",
+      "id": "linkedin-ms-posts-01f9be85c45a58",
       "source": "LinkedIn Microsoft AI & Azure Posts",
       "category": "LinkedIn • Microsoft",
       "productKey": "linkedin",
@@ -19931,7 +19911,7 @@
       "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNcEo2Y3BPR3RNemJ0MUYzZm42S2dNNEN1elVKMmlaZXF1Qkk3MWs0bWF5T3Uzai10blVkWVpVMWdUT3hyTEw5SjBPLWxQQ29lcEJHd0lSZDlCQ0Jlai1mTHNfcGdhR0pzTXNGZkdQUVVJSndUS2hWWW5NeVRSVF9ncmZVZ2c0YTJFc0p5NVV0RV8wdG5qZUlIVDJGQmtGc2Y2c2lCT2NMZ25NQWoyOFRqS3dLZWt2WllIRUV0UXA2Q0padFZsQy1SV0tZUFYzR0k?oc=5"
     },
     {
-      "id": "linkedin-ms-posts-RGF0YWJyaWNr",
+      "id": "linkedin-ms-posts-35f8e539a0c66e",
       "source": "LinkedIn Microsoft AI & Azure Posts",
       "category": "LinkedIn • Microsoft",
       "productKey": "linkedin",
@@ -19941,7 +19921,7 @@
       "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOSkFPSW9wRFhGTjhZN1BRZ0l2MGZwaTJSSFp6d1NnVl9HcFNUQlJDNXowRVpzTF9BOVNMaHRoWnRKekhNUEdVdGFucFRlOG9BZWtZYUxiLTRqQkxnWjVIUzdOU01GSDhnclAyWEowdkxtd05zUkIyRjluWWpWeE5hVTRjLTVCWDZLaWhRSXFhNXFpaXBONTZjMW02el9HVHpuZ19rSGF1QTBnQlYwXzZKNFQ5T1hyNEFC?oc=5"
     },
     {
-      "id": "linkedin-ms-posts-QmlnIG5ld3Mg",
+      "id": "linkedin-ms-posts-7e947318fac226",
       "source": "LinkedIn Microsoft AI & Azure Posts",
       "category": "LinkedIn • Microsoft",
       "productKey": "linkedin",
@@ -19951,7 +19931,7 @@
       "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNTGttSDZQbExscElYRy1fOUxzSWkzc3pBWFljbFo3a3ZXWTFsN1VaQkl4eWhCdERkQmlGbENPLTNIelBfUlpUNjQ4MUExLXpsY05XR2dzX0xMNXp6MEgxd1pfSnJPY2luMFBPcGR3MkFES19QRWFtZElUdlM5b3Z6am9QNE1mQmx4NnFIMHV6NWRMVFBCTWhDUkxIT1pXVktFU2l3eEFjNjc2aG1DSVRpMHQ3aVZrakhFSjdnLTNzbHR0aWNGZUE?oc=5"
     },
     {
-      "id": "ms-security-blog-VGhyZWF0IGFj",
+      "id": "ms-security-blog-2e8e962f09baa0",
       "source": "Microsoft Security & Defender RSS",
       "category": "Security & Zero Trust",
       "productKey": "defender",
@@ -19961,7 +19941,7 @@
       "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/"
     },
     {
-      "id": "ms-security-blog-TWljcm9zb2Z0",
+      "id": "ms-security-blog-ee00f0fb607a89",
       "source": "Microsoft Security & Defender RSS",
       "category": "Security & Zero Trust",
       "productKey": "defender",
@@ -19971,7 +19951,7 @@
       "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/microsoft-named-a-leader-in-the-first-ever-gartner-magic-quadrant-for-integrated-security-operations-center-systems/"
     },
     {
-      "id": "m365-dev-blog-QWNjZWxlcmF0",
+      "id": "m365-dev-blog-9f8601ab3b404b",
       "source": "Microsoft 365 Dev & Copilot Extensions RSS",
       "category": "Developer & Extensions",
       "productKey": "sharepoint",
@@ -19981,7 +19961,7 @@
       "url": "https://devblogs.microsoft.com/microsoft365dev/accelerate-sharepoint-embedded-development-with-coding-agents/"
     },
     {
-      "id": "graph-changelog-U2VjdXJpdHk=",
+      "id": "graph-changelog-277a18b07d1c9a",
       "source": "Microsoft Graph Changelog RSS",
       "category": "Microsoft Graph API",
       "productKey": "defender",
@@ -19991,17 +19971,7 @@
       "url": "https://developer.microsoft.com/en-us/graph/changelog/rss"
     },
     {
-      "id": "graph-changelog-U2VjdXJpdHk=",
-      "source": "Microsoft Graph Changelog RSS",
-      "category": "Microsoft Graph API",
-      "productKey": "defender",
-      "title": "Security",
-      "summary": "Clarified workspace selection when using runHuntingQuery on the existing security singleton. The resource and its request paths are unchanged. Clarified how the schema in huntingQueryResults describes the result columns…",
-      "publishedAt": "2026-12-01T08:43:54.000Z",
-      "url": "https://developer.microsoft.com/en-us/graph/changelog/rss"
-    },
-    {
-      "id": "linkedin-ms-posts-UGVyc2lzdGVu",
+      "id": "linkedin-ms-posts-e935745104ce1b",
       "source": "LinkedIn Microsoft AI & Azure Posts",
       "category": "LinkedIn • Microsoft",
       "productKey": "linkedin",
@@ -20011,7 +19981,7 @@
       "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNeldyM1dWblFaMmRJbHYta3F3cUtDWGZ6ZmE2ODhQUjdLenQtUDcxQjFxcUh0T3AzNnVlQV9EQ3hpWFJ5UWFObFpnZmVJVjBWVm5INUdUNEtIWVJ4ZFYtSEVIelBudzFMUGtWRVg3SFVNUXoyQVFMNy13cnVpZUN4NlZDWXJQM05pZ1hFcTA2WV9qdEZwbDRqWVBBb0t4TG9ZcFNiMVZBTTU2dVRSOTlBSWtERFdmaEpTZ1JmZjFMYmItMUFUV2c?oc=5"
     },
     {
-      "id": "m365-dev-blog-Q29tZSBidWls",
+      "id": "m365-dev-blog-c50e40f07fabcb",
       "source": "Microsoft 365 Dev & Copilot Extensions RSS",
       "category": "Developer & Extensions",
       "productKey": "teams",
@@ -20021,7 +19991,7 @@
       "url": "https://devblogs.microsoft.com/microsoft365dev/build-an-ai-teammate-in-teams-dev-camp-and-guidance-sessions/"
     },
     {
-      "id": "linkedin-ms-pulse-TWljcm9zb2Z0",
+      "id": "linkedin-ms-pulse-7a26ff37043051",
       "source": "LinkedIn Microsoft Briefings & Articles",
       "category": "LinkedIn • Microsoft",
       "productKey": "linkedin",
@@ -20031,7 +20001,7 @@
       "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPSjR0MTR5MVJDdWMyNEZoNktnZlJ3VXBhSUVsbWtzVU1VNDVYWklaSVdDS3VaYXdpTldnVE9FcDZMUVRRRmlwbDMwNXdyMlNaUzUwX2Q1QmlSYTh2bVZYMjVJd1kycFQ1VDJQQ25CQjY2R0NjbkFJTEVfd1MtcjdXa1d5aXowQ2tQUWpCZlBPeFZ4X0R3OUx3?oc=5"
     },
     {
-      "id": "ms-security-blog-RGVmZW5kaW5n",
+      "id": "ms-security-blog-3692171253022d",
       "source": "Microsoft Security & Defender RSS",
       "category": "Security & Zero Trust",
       "productKey": "defender",
@@ -20041,17 +20011,7 @@
       "url": "https://www.microsoft.com/en-us/security/blog/2026/11/29/defending-against-artex-with-microsoft-perception/"
     },
     {
-      "id": "graph-changelog-VGVuYW50cw==",
-      "source": "Microsoft Graph Changelog RSS",
-      "category": "Microsoft Graph API",
-      "productKey": "graph",
-      "title": "Tenants",
-      "summary": "Added the relationshipLifetimeInDays property to the tenantGovernancePolicyTemplate resource to configure a relationship lifetime in days. Added the read-only relationshipLifetimeInDays property to the relationshipPolic…",
-      "publishedAt": "2026-11-25T15:08:09.000Z",
-      "url": "https://developer.microsoft.com/en-us/graph/changelog/rss"
-    },
-    {
-      "id": "linkedin-ms-pulse-TWljcm9zb2Z0",
+      "id": "linkedin-ms-pulse-f205d16e8ac407",
       "source": "LinkedIn Microsoft Briefings & Articles",
       "category": "LinkedIn • Microsoft",
       "productKey": "linkedin",
@@ -20061,57 +20021,7 @@
       "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPNjl2U21hbXFzTkdCQllfUktQdDVjTlZrcXFsM0ZYMmRmRG1RZ2R1dXNnVy1TT2tPMGF2WktqR2ltTkFIZk5XZm14SVY4UGs0cDFWRDZtWTlvNVNWb290SU8yQURQUFp4TU4wZ1NNcVJHRmhtbDI0aGV1akNMd2J5N2M1YTdCZGc2SG9KM1BxeEVoallt?oc=5"
     },
     {
-      "id": "graph-changelog-RGV2aWNlIGFu",
-      "source": "Microsoft Graph Changelog RSS",
-      "category": "Microsoft Graph API",
-      "productKey": "graph",
-      "title": "Device and app management",
-      "summary": "Added the List jobs method to the pullPrintPrinter resource. Added the /print/pullPrintPrinters/{pullPrintPrinterId}/jobs/{printJobId} endpoint to the Get printJob method to retrieve a job submitted to a pullPrintPrinte…",
-      "publishedAt": "2026-11-23T20:37:44.000Z",
-      "url": "https://developer.microsoft.com/en-us/graph/changelog/rss"
-    },
-    {
-      "id": "graph-changelog-RGV2aWNlIGFu",
-      "source": "Microsoft Graph Changelog RSS",
-      "category": "Microsoft Graph API",
-      "productKey": "graph",
-      "title": "Device and app management",
-      "summary": "Added the List jobs method to the pullPrintPrinter resource. Added the /print/pullPrintPrinters/{pullPrintPrinterId}/jobs/{printJobId} endpoint to the Get printJob method to retrieve a job submitted to a pullPrintPrinte…",
-      "publishedAt": "2026-11-23T20:37:44.000Z",
-      "url": "https://developer.microsoft.com/en-us/graph/changelog/rss"
-    },
-    {
-      "id": "graph-changelog-SWRlbnRpdHkg",
-      "source": "Microsoft Graph Changelog RSS",
-      "category": "Microsoft Graph API",
-      "productKey": "entra",
-      "title": "Identity and access",
-      "summary": "Exposed the existing passwordAuthenticationMethodConfiguration resource for public preview. Use its GET and PATCH operations to read and update tenant-wide password authentication settings. Exposed the existing allowPas…",
-      "publishedAt": "2026-11-23T00:00:00.000Z",
-      "url": "https://developer.microsoft.com/en-us/graph/changelog/rss"
-    },
-    {
-      "id": "graph-changelog-U2VjdXJpdHk=",
-      "source": "Microsoft Graph Changelog RSS",
-      "category": "Microsoft Graph API",
-      "productKey": "entra",
-      "title": "Security",
-      "summary": "Added the abstract contentPackageBase resource type for shared package identity and publisher metadata. It has no endpoint of its own. Updated contentPackage to inherit shared publisher metadata from contentPackageBase…",
-      "publishedAt": "2026-11-23T00:00:00.000Z",
-      "url": "https://developer.microsoft.com/en-us/graph/changelog/rss"
-    },
-    {
-      "id": "graph-changelog-U2VjdXJpdHk=",
-      "source": "Microsoft Graph Changelog RSS",
-      "category": "Microsoft Graph API",
-      "productKey": "defender",
-      "title": "Security",
-      "summary": "Added support for the microsoft.graph.Json type in the dependencies and mainTemplate properties of the contentItem , contentPackage , and installedPackage resources. Updated the description of the contentManagementRoot…",
-      "publishedAt": "2026-11-23T00:00:00.000Z",
-      "url": "https://developer.microsoft.com/en-us/graph/changelog/rss"
-    },
-    {
-      "id": "linkedin-ms-pulse-TWljcm9zb2Z0",
+      "id": "linkedin-ms-pulse-960d3fbc6f558c",
       "source": "LinkedIn Microsoft Briefings & Articles",
       "category": "LinkedIn • Microsoft",
       "productKey": "linkedin",
@@ -20121,7 +20031,7 @@
       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQODRSS2Q5TGZpaDZObDNKTi1UY1czUjl6c2RiVEhjUXhxQzU1dG14NmtCTGFzS2hQMzN3Q0FRd2JiOWRCanBYWDhpX3E1bjNRc0VJQkJkS3VTQVpkTXN1VEJYVW15U2h5TUJKNXJlaTZzZjlUeHBLRFNpM3dSRXFGdW1TTnN5WDBWc3F1WV9OWElfV1NjaHg0ZnlkajhYd0RCZTRIRUgxNA?oc=5"
     },
     {
-      "id": "linkedin-ms-pulse-V2hpY2ggOCBN",
+      "id": "linkedin-ms-pulse-1ad575edd9429e",
       "source": "LinkedIn Microsoft Briefings & Articles",
       "category": "LinkedIn • Microsoft",
       "productKey": "linkedin",
@@ -20131,17 +20041,7 @@
       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOU3NRR21pd2h1OXFETVJIZVFlNElYdjNXb282bUctMzU4UGU4ekExdUxvMldEaWxqenZucGIwQ043WGlQWGZ3ZWxVR29kT1pjbzh3c3NjT01mTVRDUEU3NVJtTUJmVXJERl9pejNQTzNhaWU4bVNSNzViMldla2k1eFZxV2lHT2RyUE5Bb1RTdnhHWVVYblpBTm9KRUNNU05Ua0xjVA?oc=5"
     },
     {
-      "id": "graph-changelog-SWRlbnRpdHkg",
-      "source": "Microsoft Graph Changelog RSS",
-      "category": "Microsoft Graph API",
-      "productKey": "entra",
-      "title": "Identity and access",
-      "summary": "Added the authenticationFeatureTogglePolicy resource. Added the Get operation to the authenticationFeatureTogglePolicy resource. Added the Update operation to the authenticationFeatureTogglePolicy resource. Added the ke…",
-      "publishedAt": "2026-11-19T14:38:16.000Z",
-      "url": "https://developer.microsoft.com/en-us/graph/changelog/rss"
-    },
-    {
-      "id": "linkedin-ms-pulse-SWduaXRlIDIw",
+      "id": "linkedin-ms-pulse-9c118bf8b50a9e",
       "source": "LinkedIn Microsoft Briefings & Articles",
       "category": "LinkedIn • Microsoft",
       "productKey": "linkedin",
@@ -20151,17 +20051,7 @@
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOeGx1ZmUyWlZPMGp4M2JfbHlhaktrNGkwTmVuOUJxcjIxcmJqNm1xbjZxd3NTejVDTUFuT1RteUY0T3ZiZEpiWl9XYTBBdjAtcXRiYWxTb18taXNfdS11MVF2eUFNS2o5c0dtYUhCQ2pLYmxuZVlRSkdQRGRzN3Jfem9TVC02VVh0SGNMSlhSck0zcmwyWmZFSGxsTVZMa3NOUFE?oc=5"
     },
     {
-      "id": "graph-changelog-QmFja3VwIGFu",
-      "source": "Microsoft Graph Changelog RSS",
-      "category": "Microsoft Graph API",
-      "productKey": "sharepoint",
-      "title": "Backup and recovery",
-      "summary": "Added the destinationType property to the granularRestoreArtifactBase resource. Use inPlace to restore granular SharePoint and OneDrive for Business artifacts to their original location. Added the destinationType proper…",
-      "publishedAt": "2026-11-18T00:00:00.000Z",
-      "url": "https://developer.microsoft.com/en-us/graph/changelog/rss"
-    },
-    {
-      "id": "powershell-blog-UG93ZXJTaGVs",
+      "id": "powershell-blog-0273b1eb9308b7",
       "source": "PowerShell Engineering RSS",
       "category": "PowerShell & CLI",
       "productKey": "windows",
@@ -20171,7 +20061,7 @@
       "url": "https://devblogs.microsoft.com/powershell/powershell-7-coming-to-windows/"
     },
     {
-      "id": "ms-official-blog-SWduaXRlIDIw",
+      "id": "ms-official-blog-c18047a92cff3c",
       "source": "Microsoft Official & AI Blog RSS",
       "category": "Copilot & AI",
       "productKey": "copilot",
@@ -20181,7 +20071,7 @@
       "url": "https://blogs.microsoft.com/blog/2026/11/17/ignite-2026-building-the-frontier-ecosystem/"
     },
     {
-      "id": "m365-blog-Q29waWxvdCBh",
+      "id": "m365-blog-2dfed6ef9afcdb",
       "source": "Microsoft 365 Official Blog RSS",
       "category": "Microsoft 365 & Copilot",
       "productKey": "copilot",
@@ -20191,7 +20081,7 @@
       "url": "https://www.microsoft.com/en-us/copilot/blog/2026/11/17/copilot-at-microsoft-ignite-expanding-whats-possible-with-intelligence-built-for-work/"
     },
     {
-      "id": "linkedin-ms-pulse-TWljcm9zb2Z0",
+      "id": "linkedin-ms-pulse-7d82a62bb76ec9",
       "source": "LinkedIn Microsoft Briefings & Articles",
       "category": "LinkedIn • Microsoft",
       "productKey": "linkedin",
@@ -20201,7 +20091,7 @@
       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQS3JQV0tjMUUzbW8zRGRtd0lja2M3d01fUGNaWW9uY3dpN05MQUdvSEREUWVoLVJGQVpoa3B3aXpIYlpPMUs2MjlONUprM0tpYlBRNlYyWkpNWW9FYWZoTGFjYlc2Z09EZVZuREd3Q3hpWDlpSFYxQnNHaEdNVFRWcXptNWJmMDhOZG1JXzFmVktsc21GS0VBTHdmTHVhUTFJc3VuXzNldw?oc=5"
     },
     {
-      "id": "linkedin-ms-pulse-TWljcm9zb2Z0",
+      "id": "linkedin-ms-pulse-30ff893ab2708a",
       "source": "LinkedIn Microsoft Briefings & Articles",
       "category": "LinkedIn • Microsoft",
       "productKey": "linkedin",
@@ -20211,27 +20101,7 @@
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNcllma1pieFY4VnEySHllN3lwaWRRdGdrUEs0ZDYzRUdOemFPbnp3MjBHWU5rVERBdWtDWUFFWVppdVhUTXV0TnlWU0hfTHlyNmJPaXo2SmZqZWljWnNta1kzdngwSXBXc1VPRTFxYzM3V0xKbG1Xb2NTbU9JRzlfZ21Gem9sNGhPN3VVb1ZNOTg5cUhJNGc2b0tCV0xWVEhUVVE?oc=5"
     },
     {
-      "id": "graph-changelog-QXBwbGljYXRp",
-      "source": "Microsoft Graph Changelog RSS",
-      "category": "Microsoft Graph API",
-      "productKey": "graph",
-      "title": "Applications",
-      "summary": "Added the extendRefreshTokenLifetime property to the authenticationBehaviors resource.",
-      "publishedAt": "2026-11-17T00:00:00.000Z",
-      "url": "https://developer.microsoft.com/en-us/graph/changelog/rss"
-    },
-    {
-      "id": "graph-changelog-SWRlbnRpdHkg",
-      "source": "Microsoft Graph Changelog RSS",
-      "category": "Microsoft Graph API",
-      "productKey": "entra",
-      "title": "Identity and access",
-      "summary": "Added the entra member to the trafficForwardingType enumeration used by the forwardingProfile and forwardingPolicy resources. Use the Prefer: include-unknown-enum-members request header to retrieve this value.",
-      "publishedAt": "2026-11-16T18:07:53.000Z",
-      "url": "https://developer.microsoft.com/en-us/graph/changelog/rss"
-    },
-    {
-      "id": "m365-blog-V2hhdCBBSSBh",
+      "id": "m365-blog-5f7917659bd7db",
       "source": "Microsoft 365 Official Blog RSS",
       "category": "Microsoft 365 & Copilot",
       "productKey": "copilot",
@@ -20241,7 +20111,7 @@
       "url": "https://www.microsoft.com/en-us/copilot/blog/2026/11/16/what-ai-at-work-really-costs/"
     },
     {
-      "id": "ms-official-blog-RnJvbSBBSSBh",
+      "id": "ms-official-blog-7b77e574569c9d",
       "source": "Microsoft Official & AI Blog RSS",
       "category": "Copilot & AI",
       "productKey": "copilot",
@@ -20251,7 +20121,7 @@
       "url": "https://blogs.microsoft.com/blog/2026/11/12/from-ai-ambition-to-business-impact/"
     },
     {
-      "id": "ms-official-blog-U2NhbGluZyBB",
+      "id": "ms-official-blog-6edf8f2c9b7e6d",
       "source": "Microsoft Official & AI Blog RSS",
       "category": "Copilot & AI",
       "productKey": "copilot",
@@ -20261,7 +20131,7 @@
       "url": "https://blogs.microsoft.com/blog/2026/11/12/scaling-ai-value-without-losing-control-lessons-from-frontier-firms/"
     },
     {
-      "id": "powershell-blog-QW5ub3VuY2lu",
+      "id": "powershell-blog-29fe1a78760f6e",
       "source": "PowerShell Engineering RSS",
       "category": "PowerShell & CLI",
       "productKey": "powershell",
@@ -20271,7 +20141,7 @@
       "url": "https://devblogs.microsoft.com/powershell/announcing-powershell-7-7/"
     },
     {
-      "id": "linkedin-ms-pulse-VG9wIDEwIE1p",
+      "id": "linkedin-ms-pulse-3d7306a226aeac",
       "source": "LinkedIn Microsoft Briefings & Articles",
       "category": "LinkedIn • Microsoft",
       "productKey": "linkedin",
@@ -20281,7 +20151,7 @@
       "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPYlVQZWthWG9ITWt6TWhWSUxWaGtpN1REeXBieEsxNXkzX3phSWtEdFh3WC16amFBd3M4Q3dteDdWcHhjbFd3Vk1pcTlwME5IbVJoWm5JNFg4bmoydE45ZmQyeGhqcWN2V0NsSHo1XzZ1bW01LVJwMjZ2NTVZSmF1eGhBRmlucGlHaUtrTThsNWtTQjlX?oc=5"
     },
     {
-      "id": "m365-blog-QnJpbmdpbmcg",
+      "id": "m365-blog-ee22d3e8a511d1",
       "source": "Microsoft 365 Official Blog RSS",
       "category": "Microsoft 365 & Copilot",
       "productKey": "copilot",
@@ -20291,7 +20161,7 @@
       "url": "https://www.microsoft.com/en-us/copilot/blog/2026/11/05/bringing-claude-models-in-microsoft-copilot-into-the-eu-data-boundary/"
     },
     {
-      "id": "m365-blog-TWljcm9zb2Z0",
+      "id": "m365-blog-2382db4f6ce5c2",
       "source": "Microsoft 365 Official Blog RSS",
       "category": "Microsoft 365 & Copilot",
       "productKey": "copilot",
@@ -20301,7 +20171,7 @@
       "url": "https://www.microsoft.com/en-us/copilot/blog/2026/10/29/microsoft-copilot-for-finance-purpose-built-for-the-way-finance-teams-work/"
     },
     {
-      "id": "ms-official-blog-SW50cm9kdWNp",
+      "id": "ms-official-blog-efba36e83c8992",
       "source": "Microsoft Official & AI Blog RSS",
       "category": "Copilot & AI",
       "productKey": "copilot",
@@ -20311,7 +20181,7 @@
       "url": "https://blogs.microsoft.com/blog/2026/10/28/introducing-the-microsoft-copilot-harness-unlocking-the-potential-of-truly-multi-model-agentic-work/"
     },
     {
-      "id": "ms-official-blog-VGhlIHBsYXRm",
+      "id": "ms-official-blog-bae40964b0f414",
       "source": "Microsoft Official & AI Blog RSS",
       "category": "Copilot & AI",
       "productKey": "copilot",
@@ -20321,7 +20191,7 @@
       "url": "https://blogs.microsoft.com/blog/2026/10/27/the-platform-approach-to-becoming-frontier/"
     },
     {
-      "id": "m365-blog-VGhlIEFJIGFk",
+      "id": "m365-blog-24d084a653f0fe",
       "source": "Microsoft 365 Official Blog RSS",
       "category": "Microsoft 365 & Copilot",
       "productKey": "copilot",
@@ -20331,7 +20201,7 @@
       "url": "https://www.microsoft.com/en-us/copilot/blog/2026/10/27/the-ai-advantage-your-company-can-keep/"
     },
     {
-      "id": "ms-official-blog-SW50cm9kdWNp",
+      "id": "ms-official-blog-0ad58389ed04aa",
       "source": "Microsoft Official & AI Blog RSS",
       "category": "Copilot & AI",
       "productKey": "copilot",
@@ -20341,7 +20211,7 @@
       "url": "https://blogs.microsoft.com/blog/2026/10/26/introducing-a-voluntary-exit-offer/"
     },
     {
-      "id": "m365-blog-SW50cm9kdWNp",
+      "id": "m365-blog-1a150103d7c5ee",
       "source": "Microsoft 365 Official Blog RSS",
       "category": "Microsoft 365 & Copilot",
       "productKey": "copilot",
@@ -20351,7 +20221,7 @@
       "url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/introducing-microsoft-copilot-for-legal/4564246"
     },
     {
-      "id": "ms-official-blog-QWR2YW5jaW5n",
+      "id": "ms-official-blog-17ab0424cf814b",
       "source": "Microsoft Official & AI Blog RSS",
       "category": "Copilot & AI",
       "productKey": "copilot",
@@ -20361,7 +20231,7 @@
       "url": "https://blogs.microsoft.com/blog/2026/10/20/advancing-digital-sovereignty-with-greater-control-and-choice/"
     },
     {
-      "id": "ms-official-blog-U2VjdXJpbmcg",
+      "id": "ms-official-blog-0b0c8294973779",
       "source": "Microsoft Official & AI Blog RSS",
       "category": "Copilot & AI",
       "productKey": "copilot",
@@ -20371,7 +20241,7 @@
       "url": "https://blogs.microsoft.com/blog/2026/10/19/securing-the-agentic-insider/"
     },
     {
-      "id": "ms-official-blog-TWljcm9zb2Z0",
+      "id": "ms-official-blog-75695d6c5b3e9b",
       "source": "Microsoft Official & AI Blog RSS",
       "category": "Copilot & AI",
       "productKey": "copilot",
@@ -20381,7 +20251,7 @@
       "url": "https://blogs.microsoft.com/blog/2026/10/12/microsoft-to-expand-azure-maia-system-to-multi-gigawatt-deployments/"
     },
     {
-      "id": "m365-blog-QnJpbmdpbmcg",
+      "id": "m365-blog-8418eaafb81d83",
       "source": "Microsoft 365 Official Blog RSS",
       "category": "Microsoft 365 & Copilot",
       "productKey": "copilot",
@@ -20391,7 +20261,7 @@
       "url": "https://www.microsoft.com/en-us/copilot/blog/2026/10/08/bringing-crm-into-the-flow-of-work-and-agents-into-business-process-for-sales-and-service-teams/"
     },
     {
-      "id": "m365-blog-SW50cm9kdWNp",
+      "id": "m365-blog-f6102383f3a847",
       "source": "Microsoft 365 Official Blog RSS",
       "category": "Microsoft 365 & Copilot",
       "productKey": "copilot",
@@ -20401,7 +20271,7 @@
       "url": "https://blogs.microsoft.com/blog/2026/09/25/introducing-the-new-copilot-with-home-code-and-autopilot/"
     },
     {
-      "id": "m365-blog-QnVpbGRpbmcg",
+      "id": "m365-blog-46f4e27ee90d3a",
       "source": "Microsoft 365 Official Blog RSS",
       "category": "Microsoft 365 & Copilot",
       "productKey": "copilot",
@@ -20411,7 +20281,7 @@
       "url": "https://www.microsoft.com/en-us/copilot/blog/2026/09/23/building-the-system-for-ai-at-work/"
     },
     {
-      "id": "powershell-blog-QW5ub3VuY2lu",
+      "id": "powershell-blog-8a08df046ec4fe",
       "source": "PowerShell Engineering RSS",
       "category": "PowerShell & CLI",
       "productKey": "windows",
@@ -20421,7 +20291,7 @@
       "url": "https://devblogs.microsoft.com/powershell/announcing-dsc-v3-3-0/"
     },
     {
-      "id": "powershell-blog-UG93ZXJTaGVs",
+      "id": "powershell-blog-1b5a4c9130d8ef",
       "source": "PowerShell Engineering RSS",
       "category": "PowerShell & CLI",
       "productKey": "defender",
@@ -20431,7 +20301,7 @@
       "url": "https://devblogs.microsoft.com/powershell/powershell-notarized-hardened-macos/"
     },
     {
-      "id": "powershell-blog-UG93ZXJTaGVs",
+      "id": "powershell-blog-b0eef598c8dfe5",
       "source": "PowerShell Engineering RSS",
       "category": "PowerShell & CLI",
       "productKey": "powershell",
@@ -20441,7 +20311,7 @@
       "url": "https://devblogs.microsoft.com/powershell/powershell-psresource-roadmap-and-best-practices/"
     },
     {
-      "id": "powershell-blog-QW5ub3VuY2lu",
+      "id": "powershell-blog-ab600b0ae1fa1f",
       "source": "PowerShell Engineering RSS",
       "category": "PowerShell & CLI",
       "productKey": "windows",
@@ -20451,7 +20321,7 @@
       "url": "https://devblogs.microsoft.com/powershell/announcing-dsc-v3-2-0/"
     },
     {
-      "id": "powershell-blog-UG93ZXJTaGVs",
+      "id": "powershell-blog-1ed27c3895e745",
       "source": "PowerShell Engineering RSS",
       "category": "PowerShell & CLI",
       "productKey": "powershell",
@@ -20461,7 +20331,7 @@
       "url": "https://devblogs.microsoft.com/powershell/powershell-msi-deprecation/"
     },
     {
-      "id": "powershell-blog-UG93ZXJTaGVs",
+      "id": "powershell-blog-5c5560aad3762b",
       "source": "PowerShell Engineering RSS",
       "category": "PowerShell & CLI",
       "productKey": "powershell",
@@ -20471,7 +20341,7 @@
       "url": "https://devblogs.microsoft.com/powershell/powershell-7-6-release-postmortem/"
     },
     {
-      "id": "powershell-blog-QW5ub3VuY2lu",
+      "id": "powershell-blog-9e183e3f05eba9",
       "source": "PowerShell Engineering RSS",
       "category": "PowerShell & CLI",
       "productKey": "powershell",
@@ -20481,7 +20351,7 @@
       "url": "https://devblogs.microsoft.com/powershell/announcing-powershell-7-6/"
     },
     {
-      "id": "powershell-blog-UG93ZXJTaGVs",
+      "id": "powershell-blog-7cbebad443fe94",
       "source": "PowerShell Engineering RSS",
       "category": "PowerShell & CLI",
       "productKey": "powershell",
@@ -20494,6 +20364,27 @@
   "jobs": {
     "items": [
       {
+        "id": "200072022",
+        "title": "Software Engineering IC5",
+        "department": "Software Engineering",
+        "location": "Bengaluru, KA, IN",
+        "allLocations": [
+          "Bengaluru, KA, IN"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 0.3,
+        "minutesAgo": 19,
+        "within24h": true,
+        "postedAt": "2026-12-28T05:08:37.000Z",
+        "certMatch": [
+          "AZ-104"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Software Engineering opening in Bengaluru, KA, IN (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557141572",
+        "source": "Live Microsoft Careers API"
+      },
+      {
         "id": "200069934",
         "title": "Critical Environment Industrial Controls Systems Engineer",
         "department": "Service Engineering",
@@ -20502,8 +20393,8 @@
           "Sydney, NSW, AU"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 13.2,
-        "minutesAgo": 790,
+        "hoursAgo": 13.5,
+        "minutesAgo": 808,
         "within24h": true,
         "postedAt": "2026-12-27T16:00:00.000Z",
         "certMatch": [
@@ -20524,8 +20415,8 @@
           "Melbourne, VIC, AU"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 13.2,
-        "minutesAgo": 790,
+        "hoursAgo": 13.5,
+        "minutesAgo": 808,
         "within24h": true,
         "postedAt": "2026-12-27T16:00:00.000Z",
         "certMatch": [
@@ -20546,8 +20437,8 @@
           "Melbourne, VIC, AU"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 13.2,
-        "minutesAgo": 790,
+        "hoursAgo": 13.5,
+        "minutesAgo": 808,
         "within24h": true,
         "postedAt": "2026-12-27T16:00:00.000Z",
         "certMatch": [
@@ -20568,8 +20459,8 @@
           "Melbourne, VIC, AU"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 13.2,
-        "minutesAgo": 790,
+        "hoursAgo": 13.5,
+        "minutesAgo": 808,
         "within24h": true,
         "postedAt": "2026-12-27T16:00:00.000Z",
         "certMatch": [
@@ -20589,8 +20480,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 26.6,
-        "minutesAgo": 1596,
+        "hoursAgo": 26.9,
+        "minutesAgo": 1614,
         "within24h": false,
         "postedAt": "2026-12-27T02:34:13.000Z",
         "certMatch": [
@@ -20610,8 +20501,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 26.6,
-        "minutesAgo": 1597,
+        "hoursAgo": 26.9,
+        "minutesAgo": 1615,
         "within24h": false,
         "postedAt": "2026-12-27T02:33:18.000Z",
         "certMatch": [
@@ -20631,8 +20522,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 26.6,
-        "minutesAgo": 1598,
+        "hoursAgo": 26.9,
+        "minutesAgo": 1616,
         "within24h": false,
         "postedAt": "2026-12-27T02:31:49.000Z",
         "certMatch": [
@@ -20652,8 +20543,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 26.7,
-        "minutesAgo": 1601,
+        "hoursAgo": 27,
+        "minutesAgo": 1619,
         "within24h": false,
         "postedAt": "2026-12-27T02:29:08.000Z",
         "certMatch": [
@@ -20673,8 +20564,8 @@
           "Tokyo, Tokyo, JP"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 71.6,
-        "minutesAgo": 4298,
+        "hoursAgo": 71.9,
+        "minutesAgo": 4315,
         "within24h": false,
         "postedAt": "2026-12-25T05:32:27.000Z",
         "certMatch": [
@@ -20694,8 +20585,8 @@
           "US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 81.7,
-        "minutesAgo": 4899,
+        "hoursAgo": 82,
+        "minutesAgo": 4917,
         "within24h": false,
         "postedAt": "2026-12-24T19:30:33.000Z",
         "certMatch": [
@@ -20715,8 +20606,8 @@
           "México D.F., CDMX, MX"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 84.2,
-        "minutesAgo": 5050,
+        "hoursAgo": 84.5,
+        "minutesAgo": 5068,
         "within24h": false,
         "postedAt": "2026-12-24T16:59:56.000Z",
         "certMatch": [
@@ -20736,8 +20627,8 @@
           "México D.F., CDMX, MX"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 84.2,
-        "minutesAgo": 5051,
+        "hoursAgo": 84.5,
+        "minutesAgo": 5069,
         "within24h": false,
         "postedAt": "2026-12-24T16:59:12.000Z",
         "certMatch": [
@@ -20758,8 +20649,8 @@
           "México D.F., CDMX, MX"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 84.2,
-        "minutesAgo": 5052,
+        "hoursAgo": 84.5,
+        "minutesAgo": 5070,
         "within24h": false,
         "postedAt": "2026-12-24T16:58:14.000Z",
         "certMatch": [
@@ -20781,8 +20672,8 @@
           "Durban, KZN, ZA"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 90,
-        "minutesAgo": 5400,
+        "hoursAgo": 90.3,
+        "minutesAgo": 5418,
         "within24h": false,
         "postedAt": "2026-12-24T11:10:14.000Z",
         "certMatch": [
@@ -20803,8 +20694,8 @@
           "Cambridge, England, GB"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 90.8,
-        "minutesAgo": 5447,
+        "hoursAgo": 91.1,
+        "minutesAgo": 5465,
         "within24h": false,
         "postedAt": "2026-12-24T10:23:14.000Z",
         "certMatch": [
@@ -20824,8 +20715,8 @@
           "Les Ulis, IDF, FR"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 91.7,
-        "minutesAgo": 5503,
+        "hoursAgo": 92,
+        "minutesAgo": 5521,
         "within24h": false,
         "postedAt": "2026-12-24T09:26:36.000Z",
         "certMatch": [
@@ -20845,8 +20736,8 @@
           "Osaka, Osaka, JP"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 92.7,
-        "minutesAgo": 5564,
+        "hoursAgo": 93,
+        "minutesAgo": 5582,
         "within24h": false,
         "postedAt": "2026-12-24T08:26:09.000Z",
         "certMatch": [
@@ -20866,8 +20757,8 @@
           "Bengaluru, KA, IN"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 94.3,
-        "minutesAgo": 5659,
+        "hoursAgo": 94.6,
+        "minutesAgo": 5677,
         "within24h": false,
         "postedAt": "2026-12-24T06:50:37.000Z",
         "certMatch": [
@@ -20887,8 +20778,8 @@
           "Hyderabad, TS, IN"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 95.3,
-        "minutesAgo": 5719,
+        "hoursAgo": 95.6,
+        "minutesAgo": 5737,
         "within24h": false,
         "postedAt": "2026-12-24T05:50:33.000Z",
         "certMatch": [
@@ -20908,8 +20799,8 @@
           "Ahmedabad, GJ, IN"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 95.4,
-        "minutesAgo": 5721,
+        "hoursAgo": 95.7,
+        "minutesAgo": 5739,
         "within24h": false,
         "postedAt": "2026-12-24T05:48:53.000Z",
         "certMatch": [
@@ -20930,8 +20821,8 @@
           "Bengaluru, KA, IN"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 95.5,
-        "minutesAgo": 5728,
+        "hoursAgo": 95.8,
+        "minutesAgo": 5746,
         "within24h": false,
         "postedAt": "2026-12-24T05:41:34.000Z",
         "certMatch": [
@@ -20951,8 +20842,8 @@
           "Pune, MH, IN"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 95.5,
-        "minutesAgo": 5731,
+        "hoursAgo": 95.8,
+        "minutesAgo": 5749,
         "within24h": false,
         "postedAt": "2026-12-24T05:39:06.000Z",
         "certMatch": [
@@ -20972,8 +20863,8 @@
           "Hyderabad, TS, IN"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 95.9,
-        "minutesAgo": 5757,
+        "hoursAgo": 96.2,
+        "minutesAgo": 5775,
         "within24h": false,
         "postedAt": "2026-12-24T05:13:23.000Z",
         "certMatch": [
@@ -20993,8 +20884,8 @@
           "Bengaluru, KA, IN"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 96.1,
-        "minutesAgo": 5763,
+        "hoursAgo": 96.3,
+        "minutesAgo": 5781,
         "within24h": false,
         "postedAt": "2026-12-24T05:06:58.000Z",
         "certMatch": [
@@ -21014,8 +20905,8 @@
           "Bengaluru, KA, IN"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 96.1,
-        "minutesAgo": 5766,
+        "hoursAgo": 96.4,
+        "minutesAgo": 5784,
         "within24h": false,
         "postedAt": "2026-12-24T05:03:48.000Z",
         "certMatch": [
@@ -21037,8 +20928,8 @@
           "US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 99.2,
-        "minutesAgo": 5952,
+        "hoursAgo": 99.5,
+        "minutesAgo": 5970,
         "within24h": false,
         "postedAt": "2026-12-24T01:57:30.000Z",
         "certMatch": [
@@ -21058,8 +20949,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 101.6,
-        "minutesAgo": 6093,
+        "hoursAgo": 101.9,
+        "minutesAgo": 6111,
         "within24h": false,
         "postedAt": "2026-12-23T23:36:50.000Z",
         "certMatch": [
@@ -21079,8 +20970,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 102.4,
-        "minutesAgo": 6147,
+        "hoursAgo": 102.7,
+        "minutesAgo": 6165,
         "within24h": false,
         "postedAt": "2026-12-23T22:43:11.000Z",
         "certMatch": [
@@ -21100,8 +20991,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 102.6,
-        "minutesAgo": 6156,
+        "hoursAgo": 102.9,
+        "minutesAgo": 6174,
         "within24h": false,
         "postedAt": "2026-12-23T22:33:49.000Z",
         "certMatch": [
@@ -21124,8 +21015,8 @@
           "New York, NY, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 103.9,
-        "minutesAgo": 6236,
+        "hoursAgo": 104.2,
+        "minutesAgo": 6253,
         "within24h": false,
         "postedAt": "2026-12-23T21:14:27.000Z",
         "certMatch": [
@@ -21148,8 +21039,8 @@
           "New York, NY, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 103.9,
-        "minutesAgo": 6236,
+        "hoursAgo": 104.2,
+        "minutesAgo": 6254,
         "within24h": false,
         "postedAt": "2026-12-23T21:13:33.000Z",
         "certMatch": [
@@ -21170,8 +21061,8 @@
           "US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 104.9,
-        "minutesAgo": 6294,
+        "hoursAgo": 105.2,
+        "minutesAgo": 6312,
         "within24h": false,
         "postedAt": "2026-12-23T20:15:43.000Z",
         "certMatch": [
@@ -21194,8 +21085,8 @@
           "MD,US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 104.9,
-        "minutesAgo": 6297,
+        "hoursAgo": 105.2,
+        "minutesAgo": 6315,
         "within24h": false,
         "postedAt": "2026-12-23T20:13:14.000Z",
         "certMatch": [
@@ -21215,8 +21106,8 @@
           "US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 105.1,
-        "minutesAgo": 6309,
+        "hoursAgo": 105.4,
+        "minutesAgo": 6327,
         "within24h": false,
         "postedAt": "2026-12-23T20:01:16.000Z",
         "certMatch": [
@@ -21236,8 +21127,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 105.7,
-        "minutesAgo": 6344,
+        "hoursAgo": 106,
+        "minutesAgo": 6362,
         "within24h": false,
         "postedAt": "2026-12-23T19:26:02.000Z",
         "certMatch": [
@@ -21257,8 +21148,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 105.8,
-        "minutesAgo": 6347,
+        "hoursAgo": 106.1,
+        "minutesAgo": 6365,
         "within24h": false,
         "postedAt": "2026-12-23T19:22:36.000Z",
         "certMatch": [
@@ -21279,8 +21170,8 @@
           "Mountain View, CA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 106.1,
-        "minutesAgo": 6368,
+        "hoursAgo": 106.4,
+        "minutesAgo": 6386,
         "within24h": false,
         "postedAt": "2026-12-23T19:01:47.000Z",
         "certMatch": [
@@ -21300,8 +21191,8 @@
           "Bengaluru, KA, IN"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 106.7,
-        "minutesAgo": 6400,
+        "hoursAgo": 107,
+        "minutesAgo": 6418,
         "within24h": false,
         "postedAt": "2026-12-23T18:30:00.000Z",
         "certMatch": [
@@ -21321,8 +21212,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 107.1,
-        "minutesAgo": 6423,
+        "hoursAgo": 107.3,
+        "minutesAgo": 6441,
         "within24h": false,
         "postedAt": "2026-12-23T18:06:58.000Z",
         "certMatch": [
@@ -21342,8 +21233,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 107.1,
-        "minutesAgo": 6429,
+        "hoursAgo": 107.4,
+        "minutesAgo": 6447,
         "within24h": false,
         "postedAt": "2026-12-23T18:01:21.000Z",
         "certMatch": [
@@ -21365,8 +21256,8 @@
           "Mountain View, CA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 107.2,
-        "minutesAgo": 6434,
+        "hoursAgo": 107.5,
+        "minutesAgo": 6452,
         "within24h": false,
         "postedAt": "2026-12-23T17:55:31.000Z",
         "certMatch": [
@@ -21387,8 +21278,8 @@
           "Mountain View, CA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 107.2,
-        "minutesAgo": 6435,
+        "hoursAgo": 107.5,
+        "minutesAgo": 6453,
         "within24h": false,
         "postedAt": "2026-12-23T17:55:16.000Z",
         "certMatch": [
@@ -21408,8 +21299,8 @@
           "São Paulo, SP, BR"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 107.3,
-        "minutesAgo": 6436,
+        "hoursAgo": 107.6,
+        "minutesAgo": 6454,
         "within24h": false,
         "postedAt": "2026-12-23T17:53:55.000Z",
         "certMatch": [
@@ -21429,8 +21320,8 @@
           "Dublin, D, IE"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 107.4,
-        "minutesAgo": 6441,
+        "hoursAgo": 107.6,
+        "minutesAgo": 6459,
         "within24h": false,
         "postedAt": "2026-12-23T17:48:58.000Z",
         "certMatch": [
@@ -21450,8 +21341,8 @@
           "US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 107.4,
-        "minutesAgo": 6442,
+        "hoursAgo": 107.7,
+        "minutesAgo": 6460,
         "within24h": false,
         "postedAt": "2026-12-23T17:48:18.000Z",
         "certMatch": [
@@ -21472,8 +21363,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 107.6,
-        "minutesAgo": 6459,
+        "hoursAgo": 107.9,
+        "minutesAgo": 6477,
         "within24h": false,
         "postedAt": "2026-12-23T17:31:03.000Z",
         "certMatch": [
@@ -21499,8 +21390,8 @@
           "Austin, TX, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 108,
-        "minutesAgo": 6480,
+        "hoursAgo": 108.3,
+        "minutesAgo": 6498,
         "within24h": false,
         "postedAt": "2026-12-23T17:09:52.000Z",
         "certMatch": [
@@ -21523,8 +21414,8 @@
           "New York, NY, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 108.1,
-        "minutesAgo": 6484,
+        "hoursAgo": 108.4,
+        "minutesAgo": 6502,
         "within24h": false,
         "postedAt": "2026-12-23T17:05:57.000Z",
         "certMatch": [
@@ -21545,8 +21436,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 108.1,
-        "minutesAgo": 6488,
+        "hoursAgo": 108.4,
+        "minutesAgo": 6506,
         "within24h": false,
         "postedAt": "2026-12-23T17:02:01.000Z",
         "certMatch": [
@@ -21566,8 +21457,8 @@
           "CA"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 108.2,
-        "minutesAgo": 6491,
+        "hoursAgo": 108.5,
+        "minutesAgo": 6509,
         "within24h": false,
         "postedAt": "2026-12-23T16:58:37.000Z",
         "certMatch": [
@@ -21587,8 +21478,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 108.4,
-        "minutesAgo": 6505,
+        "hoursAgo": 108.7,
+        "minutesAgo": 6523,
         "within24h": false,
         "postedAt": "2026-12-23T16:45:07.000Z",
         "certMatch": [
@@ -21608,8 +21499,8 @@
           "México D.F., CDMX, MX"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 108.8,
-        "minutesAgo": 6528,
+        "hoursAgo": 109.1,
+        "minutesAgo": 6546,
         "within24h": false,
         "postedAt": "2026-12-23T16:21:58.000Z",
         "certMatch": [
@@ -21629,8 +21520,8 @@
           "México D.F., CDMX, MX"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 108.9,
-        "minutesAgo": 6532,
+        "hoursAgo": 109.2,
+        "minutesAgo": 6550,
         "within24h": false,
         "postedAt": "2026-12-23T16:17:29.000Z",
         "certMatch": [
@@ -21650,8 +21541,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 108.9,
-        "minutesAgo": 6535,
+        "hoursAgo": 109.2,
+        "minutesAgo": 6552,
         "within24h": false,
         "postedAt": "2026-12-23T16:15:28.000Z",
         "certMatch": [
@@ -21671,8 +21562,8 @@
           "Busan, Busan, KR"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 109.2,
-        "minutesAgo": 6550,
+        "hoursAgo": 109.5,
+        "minutesAgo": 6568,
         "within24h": false,
         "postedAt": "2026-12-23T16:00:00.000Z",
         "certMatch": [
@@ -21692,8 +21583,8 @@
           "US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 109.2,
-        "minutesAgo": 6551,
+        "hoursAgo": 109.5,
+        "minutesAgo": 6569,
         "within24h": false,
         "postedAt": "2026-12-23T15:58:33.000Z",
         "certMatch": [
@@ -21714,8 +21605,8 @@
           "ES"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 109.7,
-        "minutesAgo": 6582,
+        "hoursAgo": 110,
+        "minutesAgo": 6600,
         "within24h": false,
         "postedAt": "2026-12-23T15:28:18.000Z",
         "certMatch": [
@@ -21735,8 +21626,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 110,
-        "minutesAgo": 6599,
+        "hoursAgo": 110.3,
+        "minutesAgo": 6617,
         "within24h": false,
         "postedAt": "2026-12-23T15:11:15.000Z",
         "certMatch": [
@@ -21756,8 +21647,8 @@
           "Paris, IDF, FR"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 110.1,
-        "minutesAgo": 6603,
+        "hoursAgo": 110.3,
+        "minutesAgo": 6621,
         "within24h": false,
         "postedAt": "2026-12-23T15:06:58.000Z",
         "certMatch": [
@@ -21767,31 +21658,9 @@
         "summary": "Consulting Project Management opening in Paris, IDF, FR (Onsite). Directly crawled from Microsoft Careers Portal.",
         "url": "https://apply.careers.microsoft.com/careers/job/1970393557079148",
         "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200072173",
-        "title": "Executive Recruiting Director",
-        "department": "Talent Acquisition",
-        "location": "Redmond, WA, US",
-        "allLocations": [
-          "Redmond, WA, US",
-          "Redmond, WA, US"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 110.3,
-        "minutesAgo": 6618,
-        "within24h": false,
-        "postedAt": "2026-12-23T14:52:20.000Z",
-        "certMatch": [
-          "AZ-104"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Talent Acquisition opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557150925",
-        "source": "Live Microsoft Careers API"
       }
     ],
-    "last24hCount": 4,
-    "totalMicrosoftOpenings": 1885
+    "last24hCount": 5,
+    "totalMicrosoftOpenings": 1886
   }
 }

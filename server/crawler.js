@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -425,7 +426,17 @@ async function crawlLearnAndTenantArticles(telemetry, prevCache) {
       .filter((x) => x.score >= 3)
       .sort((a, b) => b.score - a.score || b.modTs - a.modTs);
 
-    const mappedTenantArticles = scored.slice(0, 500).map(({ item }) => {
+    // Deduplicate tenant articles cleanly by UID and normalized title
+    const seenArticleTitles = new Set();
+    const mappedTenantArticles = scored
+      .filter(({ item }) => {
+        const key = stripHtml(item.title).toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 56);
+        if (!key || seenArticleTitles.has(key)) return false;
+        seenArticleTitles.add(key);
+        return true;
+      })
+      .slice(0, 500)
+      .map(({ item }) => {
       const title = stripHtml(item.title);
       const summary = truncate(item.summary || '', 210);
       const products = (item.products || ['Microsoft 365']).slice(0, 3);
@@ -445,8 +456,15 @@ async function crawlLearnAndTenantArticles(telemetry, prevCache) {
       };
     });
 
+    const seenModTitles = new Set();
     const recentModules = [...modules]
       .sort((a, b) => new Date(b.last_modified || 0).getTime() - new Date(a.last_modified || 0).getTime())
+      .filter((m) => {
+        const key = stripHtml(m.title).toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 56);
+        if (!key || seenModTitles.has(key)) return false;
+        seenModTitles.add(key);
+        return true;
+      })
       .slice(0, 48)
       .map((m) => ({
         uid: m.uid,
@@ -585,8 +603,9 @@ async function crawlMicrosoftNewsAndDeprecations(telemetry) {
           const pub = it.pubDate || it.published ? new Date(it.pubDate || it.published).toISOString() : new Date().toISOString();
           const link = typeof it.link === 'string' ? it.link : it.link?.['@_href'] || f.url;
           const productKey = inferProductKey(`${title} ${desc} ${f.category}`);
+          const uniqueHash = crypto.createHash('sha1').update(`${f.id}|${link}|${title}`).digest('hex').slice(0, 14);
           liveNews.push({
-            id: `${f.id}-${Buffer.from(title).toString('base64').slice(0, 12)}`,
+            id: `${f.id}-${uniqueHash}`,
             source: f.name,
             category: f.category,
             productKey,
@@ -598,7 +617,7 @@ async function crawlMicrosoftNewsAndDeprecations(telemetry) {
 
           if (/deprecat|retir|remov|breaking|end of support|sunset/i.test(`${title} ${desc}`)) {
             liveDeprecations.push({
-              id: `live-dep-${Buffer.from(title).toString('base64').slice(0, 8)}`,
+              id: `live-dep-${uniqueHash.slice(0, 10)}`,
               category: f.category,
               severity: 'Medium',
               status: 'Live Changelog Notice',
@@ -644,9 +663,35 @@ async function crawlMicrosoftNewsAndDeprecations(telemetry) {
 
   liveNews.sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
 
+  // Enforce zero duplicacy across all RSS & LinkedIn feeds (by canonical URL + normalized headline slug)
+  const seenUrls = new Set();
+  const seenTitles = new Set();
+  const uniqueNews = liveNews.filter((item) => {
+    const cleanUrl = String(item.url || '').split('?')[0].replace(/\/+$/, '').toLowerCase();
+    const cleanTitle = String(item.title || '')
+      .replace(/\s*[-–|]\s*(LinkedIn|Microsoft.*)$/i, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, '')
+      .slice(0, 52);
+    if (!cleanTitle || seenTitles.has(cleanTitle) || (cleanUrl && seenUrls.has(cleanUrl))) {
+      return false;
+    }
+    seenTitles.add(cleanTitle);
+    if (cleanUrl) seenUrls.add(cleanUrl);
+    return true;
+  });
+
+  const seenDepTitles = new Set();
+  const uniqueDeprecations = [...liveDeprecations.slice(0, 12), ...BASELINE_DEPRECATIONS].filter((d) => {
+    const k = String(d.title || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 52);
+    if (!k || seenDepTitles.has(k)) return false;
+    seenDepTitles.add(k);
+    return true;
+  });
+
   return {
-    news: liveNews.slice(0, 120),
-    deprecations: [...liveDeprecations.slice(0, 8), ...BASELINE_DEPRECATIONS],
+    news: uniqueNews.slice(0, 120),
+    deprecations: uniqueDeprecations,
   };
 }
 

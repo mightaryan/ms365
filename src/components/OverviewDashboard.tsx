@@ -39,10 +39,21 @@ export function OverviewDashboard({
 }: OverviewDashboardProps) {
   const activeIncidents = snapshot.health.filter((h) => h.kind !== 'healthy');
   const freshJobs = snapshot.jobs.items.filter((j) => j.within24h).slice(0, 5);
-  const topNews = snapshot.news.slice(0, 8);
-  const linkedinNews = snapshot.news
-    .filter((n) => /linkedin/i.test(`${n.source} ${n.category} ${n.title}`))
-    .slice(0, 4);
+  const seenNewsKeys = new Set<string>();
+  const topNews = snapshot.news
+    .filter((n) => {
+      const slug = n.title
+        .replace(/\s*[-–|]\s*(LinkedIn|Microsoft.*)$/i, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, '')
+        .slice(0, 52);
+      const urlKey = n.url.split('?')[0].replace(/\/+$/, '').toLowerCase();
+      if (!slug || seenNewsKeys.has(slug) || seenNewsKeys.has(urlKey)) return false;
+      seenNewsKeys.add(slug);
+      seenNewsKeys.add(urlKey);
+      return true;
+    })
+    .slice(0, 8);
   const tenantCount = snapshot.tenantArticles?.length || 0;
   const totalIndexedItems =
     tenantCount +
@@ -460,15 +471,14 @@ export function OverviewDashboard({
         </div>
       </section>
 
-      {/* Instant Error Codes + LinkedIn Microsoft Pulse + 3D Cert Fast-Track */}
+      {/* Top Error Codes Quick Decoder & 3D Cert Fast-Track (No duplicated news/LinkedIn box) */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        {/* Top Error Codes Quick Decoder */}
-        <div className="lg:col-span-5 glass-card rounded-3xl p-5 space-y-3.5">
+        <div className="lg:col-span-7 glass-card rounded-3xl p-5 sm:p-6 space-y-3.5">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <MsProductLogo product="defender" size={20} />
-              <h2 className="font-display text-base font-extrabold text-[var(--text-primary)]">
-                Top Microsoft Error Codes &amp; Fixes
+              <h2 className="font-display text-base sm:text-lg font-extrabold text-[var(--text-primary)]">
+                Top Microsoft Error Codes &amp; Quick Fixes
               </h2>
             </div>
             <button
@@ -480,7 +490,7 @@ export function OverviewDashboard({
             </button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2.5">
             {MS_ERROR_CODES.slice(0, 6).map((err) => (
               <button
                 key={err.code}
@@ -501,51 +511,13 @@ export function OverviewDashboard({
           </div>
         </div>
 
-        {/* LinkedIn & Microsoft Ecosystem Pulse */}
-        <div className="lg:col-span-4 glass-card rounded-3xl p-5 space-y-3.5">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <MsProductLogo product="linkedin" size={20} />
-              <h2 className="font-display text-base font-extrabold text-[var(--text-primary)]">
-                LinkedIn • Microsoft AI Pulse
-              </h2>
-            </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('news')}
-              className="text-xs font-bold text-sky-600 dark:text-sky-400 hover:underline cursor-pointer"
-            >
-              View Feed →
-            </button>
-          </div>
-
-          <div className="space-y-2.5">
-            {(linkedinNews.length > 0 ? linkedinNews : topNews.slice(0, 4)).map((item) => (
-              <a
-                key={item.id}
-                href={item.url}
-                target="_blank"
-                rel="noreferrer"
-                className="skeuo-well rounded-2xl p-3 flex items-start gap-2.5 hover:border-sky-500/45 transition"
-              >
-                <MsProductLogo product={item.productKey || inferProductLogo(item.title)} size={18} className="shrink-0 mt-0.5" />
-                <div className="min-w-0 flex-1">
-                  <div className="text-xs font-bold text-[var(--text-primary)] line-clamp-1">{item.title}</div>
-                  <div className="text-[10px] text-[var(--text-muted)] line-clamp-1 mt-0.5">{item.source}</div>
-                </div>
-                <ExternalLink className="h-3 w-3 text-sky-500 shrink-0 mt-1" />
-              </a>
-            ))}
-          </div>
-        </div>
-
         {/* 1-Stop 3D Certification Fast-Track */}
-        <div className="lg:col-span-3 glass-card rounded-3xl p-5 space-y-3.5">
+        <div className="lg:col-span-5 glass-card rounded-3xl p-5 sm:p-6 space-y-3.5">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <MsProductLogo product="azure" size={20} />
-              <h2 className="font-display text-base font-extrabold text-[var(--text-primary)]">
-                3D Cert Paths
+              <h2 className="font-display text-base sm:text-lg font-extrabold text-[var(--text-primary)]">
+                1-Stop 3D Certification Tracks
               </h2>
             </div>
             <button
@@ -553,11 +525,11 @@ export function OverviewDashboard({
               onClick={() => onNavigate('academy')}
               className="text-xs font-bold text-violet-600 dark:text-violet-300 hover:underline cursor-pointer"
             >
-              Planner →
+              Open 3D Planner →
             </button>
           </div>
 
-          <div className="space-y-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {[
               ['AZ-900 → AZ-104 → AZ-305', 'Azure Cloud Architect', 'azure'],
               ['MS-900 → MD-102 → MS-102', 'M365 & Copilot Admin', 'm365'],
@@ -568,11 +540,11 @@ export function OverviewDashboard({
                 key={path}
                 type="button"
                 onClick={() => onNavigate('academy')}
-                className="skeuo-well w-full rounded-2xl p-2.5 text-left flex items-center gap-2.5 hover:border-violet-500/45 transition cursor-pointer"
+                className="skeuo-well w-full rounded-2xl p-3 text-left flex items-center gap-2.5 hover:border-violet-500/45 transition cursor-pointer"
               >
-                <MsProductLogo product={logo as 'azure'} size={18} />
+                <MsProductLogo product={logo as 'azure'} size={20} />
                 <div className="min-w-0">
-                  <div className="text-[11px] font-extrabold text-[var(--text-primary)] truncate">{title}</div>
+                  <div className="text-xs font-extrabold text-[var(--text-primary)] truncate">{title}</div>
                   <div className="font-mono text-[10px] text-emerald-600 dark:text-emerald-300 truncate">{path}</div>
                 </div>
               </button>

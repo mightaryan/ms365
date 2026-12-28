@@ -16,9 +16,19 @@ export function NewsAndAIHub({ news, strings }: NewsAndAIHubProps) {
   const categories = ['All', ...Array.from(new Set(news.map((n) => n.category)))];
   const q = query.trim().toLowerCase();
 
+  const seenNews = new Set<string>();
   const filtered = news.filter((item) => {
     if (categoryFilter !== 'All' && item.category !== categoryFilter) return false;
     if (q && !`${item.title} ${item.summary} ${item.source} ${item.category}`.toLowerCase().includes(q)) return false;
+    const slug = item.title
+      .replace(/\s*[-–|]\s*(LinkedIn|Microsoft.*)$/i, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, '')
+      .slice(0, 52);
+    const urlKey = item.url.split('?')[0].toLowerCase();
+    if (seenNews.has(slug) || seenNews.has(urlKey)) return false;
+    seenNews.add(slug);
+    seenNews.add(urlKey);
     return true;
   });
 
@@ -105,7 +115,7 @@ export function NewsAndAIHub({ news, strings }: NewsAndAIHubProps) {
       </div>
 
       {/* News Cards Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4">
+      <div key={categoryFilter} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4">
         {filtered.map((item) => {
           const logoKey = item.productKey || inferProductLogo(`${item.title} ${item.category}`);
           const badgeTone = /ai|copilot/i.test(item.category)
