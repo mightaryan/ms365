@@ -1,26 +1,15 @@
 {
   "meta": {
-    "domain": "MS365.help",
-    "reason": "manual-refresh",
-    "lastSyncedAt": "2026-12-28T04:17:45.320Z",
-    "startedAt": "2026-12-28T04:17:37.074Z",
-    "nextScheduledAt": "2026-12-28T05:17:45.320Z",
+    "domain": "ms365.help",
+    "reason": "linkedin-and-advisor-sync",
+    "lastSyncedAt": "2026-12-28T05:10:02.122Z",
+    "startedAt": "2026-12-28T05:09:52.957Z",
+    "nextScheduledAt": "2026-12-28T06:10:02.122Z",
     "intervalMinutes": 60,
-    "liveFeedsCount": 14,
-    "totalFeedsCount": 14
+    "liveFeedsCount": 16,
+    "totalFeedsCount": 16
   },
   "telemetry": [
-    {
-      "id": "azure-status-rss",
-      "name": "Azure Service Status RSS",
-      "url": "https://azurestatuscdn.azureedge.net/en-us/status/feed/",
-      "status": "live",
-      "httpStatus": 200,
-      "count": 0,
-      "latencyMs": 140,
-      "fetchedAt": "2026-12-28T04:17:37.226Z",
-      "note": "200 OK — 0 active Azure outages reported globally"
-    },
     {
       "id": "ms-news-center",
       "name": "Microsoft News Center RSS",
@@ -28,9 +17,20 @@
       "status": "live",
       "httpStatus": 200,
       "count": 10,
-      "latencyMs": 341,
-      "fetchedAt": "2026-12-28T04:17:37.432Z",
+      "latencyMs": 361,
+      "fetchedAt": "2026-12-28T05:09:53.386Z",
       "note": "10 recent dispatches synced"
+    },
+    {
+      "id": "azure-status-rss",
+      "name": "Azure Service Status RSS",
+      "url": "https://azurestatuscdn.azureedge.net/en-us/status/feed/",
+      "status": "live",
+      "httpStatus": 200,
+      "count": 0,
+      "latencyMs": 421,
+      "fetchedAt": "2026-12-28T05:09:53.389Z",
+      "note": "200 OK — 0 active Azure outages reported globally"
     },
     {
       "id": "ms-official-blog",
@@ -39,8 +39,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 10,
-      "latencyMs": 348,
-      "fetchedAt": "2026-12-28T04:17:37.437Z",
+      "latencyMs": 377,
+      "fetchedAt": "2026-12-28T05:09:53.395Z",
       "note": "10 recent dispatches synced"
     },
     {
@@ -50,8 +50,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 10,
-      "latencyMs": 458,
-      "fetchedAt": "2026-12-28T04:17:37.547Z",
+      "latencyMs": 470,
+      "fetchedAt": "2026-12-28T05:09:53.491Z",
       "note": "10 recent dispatches synced"
     },
     {
@@ -61,8 +61,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 10,
-      "latencyMs": 913,
-      "fetchedAt": "2026-12-28T04:17:38.004Z",
+      "latencyMs": 922,
+      "fetchedAt": "2026-12-28T05:09:53.946Z",
       "note": "10 recent dispatches synced"
     },
     {
@@ -72,8 +72,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 10,
-      "latencyMs": 1030,
-      "fetchedAt": "2026-12-28T04:17:38.123Z",
+      "latencyMs": 1033,
+      "fetchedAt": "2026-12-28T05:09:54.062Z",
       "note": "10 recent dispatches synced"
     },
     {
@@ -83,8 +83,19 @@
       "status": "live",
       "httpStatus": 200,
       "count": 12,
-      "latencyMs": 1160,
-      "fetchedAt": "2026-12-28T04:17:38.281Z",
+      "latencyMs": 1215,
+      "fetchedAt": "2026-12-28T05:09:54.272Z",
+      "note": "12 recent dispatches synced"
+    },
+    {
+      "id": "linkedin-ms-posts",
+      "name": "LinkedIn Microsoft AI & Azure Posts",
+      "url": "https://news.google.com/rss/search?q=site:linkedin.com/posts+Microsoft+Copilot+Azure+when:30d&hl=en-US&gl=US&ceid=US:en",
+      "status": "live",
+      "httpStatus": 200,
+      "count": 12,
+      "latencyMs": 1420,
+      "fetchedAt": "2026-12-28T05:09:54.458Z",
       "note": "12 recent dispatches synced"
     },
     {
@@ -94,9 +105,20 @@
       "status": "live",
       "httpStatus": 200,
       "count": 10,
-      "latencyMs": 1404,
-      "fetchedAt": "2026-12-28T04:17:38.493Z",
+      "latencyMs": 1472,
+      "fetchedAt": "2026-12-28T05:09:54.494Z",
       "note": "10 recent dispatches synced"
+    },
+    {
+      "id": "linkedin-ms-pulse",
+      "name": "LinkedIn Microsoft Briefings & Articles",
+      "url": "https://news.google.com/rss/search?q=site:linkedin.com/pulse+Microsoft+Azure+Copilot+when:60d&hl=en-US&gl=US&ceid=US:en",
+      "status": "live",
+      "httpStatus": 200,
+      "count": 12,
+      "latencyMs": 1557,
+      "fetchedAt": "2026-12-28T05:09:54.591Z",
+      "note": "12 recent dispatches synced"
     },
     {
       "id": "m365-blog",
@@ -105,8 +127,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 10,
-      "latencyMs": 1513,
-      "fetchedAt": "2026-12-28T04:17:38.601Z",
+      "latencyMs": 1597,
+      "fetchedAt": "2026-12-28T05:09:54.618Z",
       "note": "10 recent dispatches synced"
     },
     {
@@ -116,8 +138,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 500,
-      "latencyMs": 1693,
-      "fetchedAt": "2026-12-28T04:17:38.904Z",
+      "latencyMs": 2531,
+      "fetchedAt": "2026-12-28T05:09:55.672Z",
       "note": "500 curated tenant/admin articles crawled from 3551 modules & 848 paths"
     },
     {
@@ -127,8 +149,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 12,
-      "latencyMs": 3760,
-      "fetchedAt": "2026-12-28T04:17:41.162Z",
+      "latencyMs": 3971,
+      "fetchedAt": "2026-12-28T05:09:57.253Z",
       "note": "12 recent dispatches synced"
     },
     {
@@ -138,9 +160,9 @@
       "status": "live",
       "httpStatus": 200,
       "count": 60,
-      "latencyMs": 3272,
-      "fetchedAt": "2026-12-28T04:17:43.170Z",
-      "note": "30 live openings fetched now • 4 within 24h (1888 active global roles)"
+      "latencyMs": 2831,
+      "fetchedAt": "2026-12-28T05:09:58.670Z",
+      "note": "20 live openings fetched now • 4 within 24h (1885 active global roles)"
     },
     {
       "id": "m365-roadmap-api",
@@ -149,8 +171,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 350,
-      "latencyMs": 6616,
-      "fetchedAt": "2026-12-28T04:17:43.730Z",
+      "latencyMs": 6855,
+      "fetchedAt": "2026-12-28T05:09:59.899Z",
       "note": "2419 total official M365 items indexed; top 350 newest active"
     },
     {
@@ -160,8 +182,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 100,
-      "latencyMs": 1583,
-      "fetchedAt": "2026-12-28T04:17:45.319Z",
+      "latencyMs": 2216,
+      "fetchedAt": "2026-12-28T05:10:02.122Z",
       "note": "100 newest Azure roadmap & GA updates synced"
     }
   ],
@@ -8419,7 +8441,7 @@
       "uid": "learn.wwl.govern-protect-local-ai-agents",
       "kind": "Module",
       "category": "Entra ID & Zero Trust",
-      "productKey": "copilot",
+      "productKey": "entra",
       "title": "Govern and protect local AI agents",
       "summary": "Identify the risks that local AI agents introduce on managed devices, and select the governance and protection controls that fit each risk across the agent lifecycle.",
       "durationMinutes": 42,
@@ -8440,7 +8462,7 @@
       "uid": "learn.wwl.secure-multi-agent-systems-azure-zero-trust",
       "kind": "Module",
       "category": "Entra ID & Zero Trust",
-      "productKey": "copilot",
+      "productKey": "entra",
       "title": "Secure multi-agent systems with Azure zero-trust architecture",
       "summary": "Secure production multi-agent systems using Azure zero-trust architecture principles. Apply per-agent managed identities with least-privilege access and design authentication flows covering managed identity, o…",
       "durationMinutes": 71,
@@ -8487,7 +8509,7 @@
       "uid": "learn.wwl.ai-workloads-governance",
       "kind": "Learning Path",
       "category": "Defender & Purview",
-      "productKey": "copilot",
+      "productKey": "azure",
       "title": "AI workload governance and DLP",
       "summary": "Master the art of safeguarding sensitive data and enforcing governance for AI workloads on Azure. This learning path is crafted for IT and security professionals tasked with maintaining data protection and com…",
       "durationMinutes": 54,
@@ -8862,7 +8884,7 @@
       "uid": "learn.wwl.implement-ai-security",
       "kind": "Learning Path",
       "category": "Entra ID & Zero Trust",
-      "productKey": "copilot",
+      "productKey": "entra",
       "title": "Implement security for AI",
       "summary": "Implement a defense-in-depth security strategy for AI workloads across Microsoft's AI platform. Configure data security posture management in Microsoft Purview, secure agent identities in Microsoft Entra, and…",
       "durationMinutes": 239,
@@ -8882,7 +8904,7 @@
       "uid": "learn.wwl.manage-network-access-ai-workloads",
       "kind": "Learning Path",
       "category": "Copilot & Microsoft AI",
-      "productKey": "copilot",
+      "productKey": "azure",
       "title": "Manage Network Access for AI workloads",
       "summary": "Strengthen your command over securing network access for AI workloads in Azure. This learning path is tailored for Cloud Administrators and IT professionals looking to enforce precise access controls and ensur…",
       "durationMinutes": 20,
@@ -8909,7 +8931,7 @@
       "uid": "learn.wwl.entra-ai-secure-workloads",
       "kind": "Learning Path",
       "category": "Entra ID & Zero Trust",
-      "productKey": "copilot",
+      "productKey": "entra",
       "title": "Secure AI identity infrastructure with Microsoft Entra",
       "summary": "Learn how to secure identities used by AI workloads in Azure. Build skills in workload identity architecture, access management, Conditional Access, and identity risk response by using Microsoft Entra.",
       "durationMinutes": 188,
@@ -8969,7 +8991,7 @@
       "uid": "learn.wwl.purview-protect-ai",
       "kind": "Learning Path",
       "category": "Entra ID & Zero Trust",
-      "productKey": "copilot",
+      "productKey": "entra",
       "title": "Secure AI interactions and environments with Microsoft Purview",
       "summary": "AI is changing how people work and introduces new risks for data exposure. Explore how Microsoft Purview protects sensitive information in AI-enabled environments across Microsoft 365 Copilot, non-Microsoft AI…",
       "durationMinutes": 210,
@@ -8992,7 +9014,7 @@
       "uid": "learn.wwl.defender-for-cloud-ai-understand-protections",
       "kind": "Module",
       "category": "Entra ID & Zero Trust",
-      "productKey": "copilot",
+      "productKey": "defender",
       "title": "Understand how Microsoft Defender for Cloud supports AI security and governance in Azure",
       "summary": "Understand how Microsoft Defender for Cloud strengthens AI security in Azure through posture management and integration with key governance and identity services.",
       "durationMinutes": 26,
@@ -9075,7 +9097,7 @@
       "uid": "learn.azure.get-started-with-finops",
       "kind": "Module",
       "category": "Azure Governance & Networking",
-      "productKey": "azure",
+      "productKey": "fabric",
       "title": "Get started with FinOps",
       "summary": "Learn about the FinOps Framework and the impact of transitioning from a CapEx to an OpEx model.",
       "durationMinutes": 20,
@@ -9176,7 +9198,7 @@
       "uid": "learn.azure.adopt-finops-on-azure",
       "kind": "Module",
       "category": "Azure Governance & Networking",
-      "productKey": "azure",
+      "productKey": "fabric",
       "title": "Adopt FinOps on Azure",
       "summary": "Learn how to implement FinOps on Azure.",
       "durationMinutes": 179,
@@ -9602,7 +9624,7 @@
       "uid": "learn.wwl.implement-activity-event-collection-sentinel",
       "kind": "Learning Path",
       "category": "Defender & Purview",
-      "productKey": "defender",
+      "productKey": "sentinel",
       "title": "Implement activity and event collection in Microsoft Sentinel",
       "summary": "Build a complete event collection and response architecture in Microsoft Sentinel. Set up and secure a Microsoft Sentinel workspace, deploy Content Hub solutions, connect Azure resource data, collect Linux and…",
       "durationMinutes": 218,
@@ -9745,7 +9767,7 @@
       "uid": "learn.wwl.manage-data-storage-audit-logs-sentinel",
       "kind": "Module",
       "category": "Defender & Purview",
-      "productKey": "defender",
+      "productKey": "sentinel",
       "title": "Manage data storage and query audit logs in Microsoft Sentinel",
       "summary": "Manage data storage in Microsoft Sentinel by creating custom log tables, configuring retention tiers and archive policies for compliance. Then, connect Microsoft Purview Audit as a data source, and query audit…",
       "durationMinutes": 31,
@@ -9765,7 +9787,7 @@
       "uid": "learn.github.security-remediation",
       "kind": "Module",
       "category": "Defender & Purview",
-      "productKey": "defender",
+      "productKey": "github",
       "title": "Security operations and remediation workflows with GitHub Advanced Security",
       "summary": "This module guides you through the operational management of GitHub Advanced Security alerts. You'll learn how to apply a standardized alert lifecycle, prioritize vulnerabilities using CVE, CWE, and severity i…",
       "durationMinutes": 21,
@@ -9808,7 +9830,7 @@
       "uid": "learn.wwl.implement-developer-self-service",
       "kind": "Module",
       "category": "Azure Governance & Networking",
-      "productKey": "azure",
+      "productKey": "github",
       "title": "Implement Developer Self-Service",
       "summary": "This module focuses on enabling developers to independently manage their resources and workflows, fostering agility and innovation. Learners will understand the importance of combining flexibility with robust…",
       "durationMinutes": 121,
@@ -9943,7 +9965,7 @@
       "uid": "learn.github.ado-github-migrations-four",
       "kind": "Module",
       "category": "Entra ID & Zero Trust",
-      "productKey": "azure",
+      "productKey": "github",
       "title": "Azure DevOps to GitHub Enterprise Migrations Part IV - Post-Migration Stabilization, Enablement, and Operations",
       "summary": "Transition from a completed migration to a sustainable developer platform by resolving identity mismatches, enforcing governance, validating integrations, enabling adoption, and retiring Azure DevOps.",
       "durationMinutes": 35,
@@ -10048,7 +10070,7 @@
       "uid": "learn.wwl.identify-ai-data-risks-purview",
       "kind": "Module",
       "category": "Teams & SharePoint",
-      "productKey": "copilot",
+      "productKey": "defender",
       "title": "Identify AI data risks using Microsoft Purview Data Security Posture Management",
       "summary": "Discover and assess AI data risks in your environment using Microsoft Purview Data Security Posture Management (DSPM) for AI. Configure DSPM, assess SharePoint overexposure, and identify risks in Copilot and A…",
       "durationMinutes": 21,
@@ -10151,7 +10173,7 @@
       "uid": "learn-m365.purview-protect-govern-ai",
       "kind": "Learning Path",
       "category": "Defender & Purview",
-      "productKey": "copilot",
+      "productKey": "purview",
       "title": "Govern and protect sensitive information in the age of AI",
       "summary": "Develop skills in securing and governing data within AI-driven environments, using Microsoft Purview to navigate AI risks and ensure compliance. This path enhances your understanding of adapting security and g…",
       "durationMinutes": 128,
@@ -10444,7 +10466,7 @@
       "uid": "learn.wwl.deploy-govern-agentic-ai-solutions-azure",
       "kind": "Learning Path",
       "category": "Copilot & Microsoft AI",
-      "productKey": "copilot",
+      "productKey": "azure",
       "title": "Deploy and govern enterprise agentic AI solutions on Azure",
       "summary": "Learn how to deploy multi-agent systems to Azure at enterprise scale and establish robust operational governance frameworks. Learners advance from foundational single-agent deployment and CI/CD patterns to coo…",
       "durationMinutes": 194,
@@ -10529,7 +10551,7 @@
       "uid": "learn.wwl.implement-azure-storage-security",
       "kind": "Learning Path",
       "category": "Entra ID & Zero Trust",
-      "productKey": "copilot",
+      "productKey": "defender",
       "title": "Implement security for Azure Storage for the cloud and AI security engineer",
       "summary": "Implement a defense-in-depth security strategy for Azure Storage. Harden storage accounts, govern access with Microsoft Entra ID and stored access policies, enforce network perimeter controls using firewall ru…",
       "durationMinutes": 100,
@@ -10638,7 +10660,7 @@
       "uid": "learn.manage-iam-for-ai-workloads-on-azure",
       "kind": "Learning Path",
       "category": "Entra ID & Zero Trust",
-      "productKey": "copilot",
+      "productKey": "entra",
       "title": "Manage Authentication, Authorization, and RBAC for AI workloads on Azure",
       "summary": "Boost your expertise in securing Azure's AI solutions with this comprehensive learning path tailored for identity and IT professionals. Dive into securing Azure OpenAI authentication and authorization, safegua…",
       "durationMinutes": 52,
@@ -10666,7 +10688,7 @@
       "uid": "learn.wwl.implement-security-controls-aks",
       "kind": "Module",
       "category": "Entra ID & Zero Trust",
-      "productKey": "defender",
+      "productKey": "aks",
       "title": "Implement security controls for Azure Kubernetes Service",
       "summary": "Implement security controls for Azure Kubernetes Service. Configure Microsoft Entra integration and Kubernetes RBAC for API server authentication and authorization, enforce network policies and private cluster…",
       "durationMinutes": 31,
@@ -11050,7 +11072,7 @@
       "uid": "learn.wwl.analyze-ai-identity-risks-defender-xdr",
       "kind": "Module",
       "category": "Entra ID & Zero Trust",
-      "productKey": "copilot",
+      "productKey": "entra",
       "title": "Analyze AI identity risks using Microsoft Defender XDR",
       "summary": "Discover AI agents in your environment and assess the identity-based risks they present using Microsoft Defender XDR. Identify agent blast radius and analyze attack paths to understand the scope of exposure fr…",
       "durationMinutes": 19,
@@ -11160,7 +11182,7 @@
       "uid": "learn.wwl.entra-ai-understand",
       "kind": "Module",
       "category": "Entra ID & Zero Trust",
-      "productKey": "copilot",
+      "productKey": "entra",
       "title": "Understand identity architecture for AI workloads",
       "summary": "Explore how Microsoft Entra ID defines who can deploy, invoke, and manage AI workloads in Azure through identity types, authentication flows, and role scope decisions.",
       "durationMinutes": 38,
@@ -11404,7 +11426,7 @@
       "uid": "learn.wwl.manage-secure-microsoft-365-ai-services",
       "kind": "Learning Path",
       "category": "Tenant Onboarding & DNS",
-      "productKey": "copilot",
+      "productKey": "entra",
       "title": "Manage and secure Microsoft 365 AI services",
       "summary": "Roll out, secure, and monitor Microsoft Copilot and agents across a growing tenant—enable Copilot safely, establish and govern agent identities, curate the agent catalog, monitor and govern agents in productio…",
       "durationMinutes": 526,
@@ -11665,7 +11687,7 @@
       "uid": "learn.github.governance-guardrails-operations",
       "kind": "Module",
       "category": "Defender & Purview",
-      "productKey": "m365",
+      "productKey": "github",
       "title": "Governance, guardrails, and operations",
       "summary": "Agent systems must operate within clear governance frameworks to ensure security, compliance, and accountability. In the GitHub ecosystem, governance is enforced through repository controls, workflows, and pol…",
       "durationMinutes": 45,
@@ -12016,7 +12038,7 @@
       "uid": "learn.wwl.run-governed-ai-workloads-microsoft-foundry",
       "kind": "Module",
       "category": "Copilot & Microsoft AI",
-      "productKey": "copilot",
+      "productKey": "azure",
       "title": "Run governed AI workloads with Microsoft Foundry",
       "summary": "Implement enterprise AI governance with Microsoft Foundry by understanding the governance framework, configuring policy‑driven controls, enforcing quotas and safeguards, and applying hands‑on exercises to bala…",
       "durationMinutes": 47,
@@ -12355,7 +12377,7 @@
       "uid": "learn.monitor-ai-workloads-on-azure",
       "kind": "Learning Path",
       "category": "Copilot & Microsoft AI",
-      "productKey": "copilot",
+      "productKey": "azure",
       "title": "Monitor AI workloads on Azure",
       "summary": "Optimize your AI operations with the \"Monitor AI Workloads on Azure\" learning path. Through targeted modules, you learn to monitor Azure AI services, evaluate the performance of AI applications with Azure Moni…",
       "durationMinutes": 95,
@@ -12791,7 +12813,7 @@
       "uid": "learn.aks-governance-azure-policy",
       "kind": "Module",
       "category": "Defender & Purview",
-      "productKey": "azure",
+      "productKey": "aks",
       "title": "Azure Kubernetes Service governance with Azure Policy",
       "summary": "In this module, we discuss how to use Azure Policy for Kubernetes to enforce rules and detect noncompliance in AKS clusters.",
       "durationMinutes": 117,
@@ -12893,7 +12915,7 @@
       "uid": "learn.wwl.manage-agents-microsoft-agent-365",
       "kind": "Module",
       "category": "Copilot & Microsoft AI",
-      "productKey": "copilot",
+      "productKey": "azure",
       "title": "Manage agents using Microsoft Agent 365",
       "summary": "Govern AI agents in your Microsoft 365 environment using Microsoft Agent 365. Enable and navigate the Agent 365 management interface, register agents and apply access controls, and monitor agent activity to en…",
       "durationMinutes": 23,
@@ -12970,7 +12992,7 @@
       "uid": "learn.wwl.manage-identity-projects-pipelines-agents",
       "kind": "Module",
       "category": "Entra ID & Zero Trust",
-      "productKey": "copilot",
+      "productKey": "entra",
       "title": "Manage identity for projects, pipelines, and agents",
       "summary": "Manage identity for projects, pipelines, and agents.",
       "durationMinutes": 74,
@@ -13107,7 +13129,7 @@
       "uid": "learn.wwl.implement-api-security-api-management",
       "kind": "Module",
       "category": "Defender & Purview",
-      "productKey": "copilot",
+      "productKey": "openai",
       "title": "Implement API backend security using Azure API Management",
       "summary": "Implement security policies for backend API protection using Azure API Management. Configure subscription key management, JSON Web Token (JWT) validation, and OAuth 2.0 policies, and apply IP filtering and rat…",
       "durationMinutes": 36,
@@ -13193,7 +13215,7 @@
       "uid": "learn.wwl.secure-access-entra-agent-identity",
       "kind": "Module",
       "category": "Entra ID & Zero Trust",
-      "productKey": "copilot",
+      "productKey": "entra",
       "title": "Secure access for Microsoft Entra Agent Identity",
       "summary": "Secure AI agent identities by applying Conditional Access policies through Microsoft Entra Agent Identity. Map authentication flows, configure CA policies scoped to agents, and control agent access and lifecyc…",
       "durationMinutes": 23,
@@ -13723,7 +13745,7 @@
       "uid": "learn.wwl.examine-exchange-online-protection",
       "kind": "Module",
       "category": "Exchange & Mail Flow",
-      "productKey": "m365",
+      "productKey": "exchange",
       "title": "Examine email protection in Microsoft 365",
       "summary": "This module examines how Exchange Online Protection (EOP) protects organizations from phishing and spoofing. It also explores how EOP blocks spam, bulk email, and malware before they arrive in users’ mailboxes.",
       "durationMinutes": 57,
@@ -13744,7 +13766,7 @@
       "uid": "learn.mec.implement-agentic-public-sector-security-operations-center",
       "kind": "Module",
       "category": "Defender & Purview",
-      "productKey": "copilot",
+      "productKey": "defender",
       "title": "Implement an agentic public sector security operations center",
       "summary": "Learn the importance of modernizing security operations centers (SOC) in public sector organizations and the steps involved in SOC modernization.",
       "durationMinutes": 64,
@@ -13769,7 +13791,7 @@
       "uid": "learn.wwl.secure-azure-openai-content-safety-controls",
       "kind": "Module",
       "category": "Entra ID & Zero Trust",
-      "productKey": "copilot",
+      "productKey": "openai",
       "title": "Secure Azure OpenAI with content safety controls",
       "summary": "This module shows you how to secure Azure OpenAI workloads in Microsoft Foundry by using centralized governance, managed identities, private networking, content safety controls, and container image protection…",
       "durationMinutes": 57,
@@ -13948,7 +13970,7 @@
       "uid": "learn.wwl.make-your-meetings-more-productive-ai",
       "kind": "Module",
       "category": "Teams & SharePoint",
-      "productKey": "copilot",
+      "productKey": "m365",
       "title": "Make your meetings more productive with AI",
       "summary": "Apply Copilot and the Facilitator agent in Microsoft Teams to run structured, outcome-driven meetings, from agenda setup and real-time AI notes to Intelligent Recap and audio recap.",
       "durationMinutes": 43,
@@ -14011,7 +14033,7 @@
       "uid": "learn.wwl.configure-integrate-analytics-agent-defender-cloud",
       "kind": "Module",
       "category": "Defender & Purview",
-      "productKey": "copilot",
+      "productKey": "azure",
       "title": "Collect guest operating system monitoring data from Azure and hybrid virtual machines using Azure Monitor Agent",
       "summary": "Discover how to set up and integrate a Log Analytics agent with a workspace in Defender for Cloud using the Azure portal, enhancing security data analysis capabilities.",
       "durationMinutes": 77,
@@ -14032,7 +14054,7 @@
       "uid": "learn.ai-center-excellence",
       "kind": "Learning Path",
       "category": "Entra ID & Zero Trust",
-      "productKey": "copilot",
+      "productKey": "azure",
       "title": "AI Center of Excellence",
       "summary": "Learn about the AI Center of Excellence (AI CoE), how it centralizes information about AI adoption, operations, governance, best practices, and security.",
       "durationMinutes": 94,
@@ -14094,7 +14116,7 @@
       "uid": "learn.wwl.devops-foundations-core-principles-practices",
       "kind": "Learning Path",
       "category": "Teams & SharePoint",
-      "productKey": "azure",
+      "productKey": "github",
       "title": "DevOps foundations: The core principles and practices",
       "summary": "Explore DevOps practices using GitHub. Your development and operations teams will experience improved collaboration, agility, continuous integration, continuous delivery, automation, and operational excellence…",
       "durationMinutes": 269,
@@ -14555,7 +14577,7 @@
       "uid": "learn.wwl.defender-for-cloud-ai-protect-workloads",
       "kind": "Module",
       "category": "Defender & Purview",
-      "productKey": "copilot",
+      "productKey": "defender",
       "title": "Protect AI workloads with Microsoft Defender for Cloud",
       "summary": "Learn how Microsoft Defender for Cloud extends protection to AI workloads across Azure. See how it discovers AI resources, assesses configuration risks, detects active threats, and integrates with Microsoft De…",
       "durationMinutes": 38,
@@ -14597,7 +14619,7 @@
       "uid": "learn.wwl.observability-continuous-improvement",
       "kind": "Module",
       "category": "Azure Governance & Networking",
-      "productKey": "azure",
+      "productKey": "github",
       "title": "Observability and Continuous Improvement",
       "summary": "Learners will discover the significance of observability in providing real-time insights into system performance and identifying inefficiencies. This module emphasizes the importance of continuous improvement…",
       "durationMinutes": 64,
@@ -14809,7 +14831,7 @@
       "uid": "learn.wwl.purview-ai-developer-apps",
       "kind": "Module",
       "category": "Entra ID & Zero Trust",
-      "productKey": "copilot",
+      "productKey": "entra",
       "title": "Secure developer AI environments with Microsoft Purview",
       "summary": "Microsoft Purview provides tools to secure developer AI environments by discovering apps, assessing data access, and applying appropriate protections. This includes detecting generative AI usage, assigning use…",
       "durationMinutes": 63,
@@ -14872,7 +14894,7 @@
       "uid": "learn.wwl.connect-microsoft-services-to-azure-sentinel",
       "kind": "Module",
       "category": "Entra ID & Zero Trust",
-      "productKey": "entra",
+      "productKey": "sentinel",
       "title": "Connect Microsoft services to Microsoft Sentinel",
       "summary": "Connect Microsoft services to Microsoft Sentinel",
       "durationMinutes": 26,
@@ -15041,7 +15063,7 @@
       "uid": "learn.wwl.examine-microsoft-defender-office-365",
       "kind": "Module",
       "category": "Tenant Onboarding & DNS",
-      "productKey": "defender",
+      "productKey": "exchange",
       "title": "Enhance your email protection using Microsoft Defender for Office 365",
       "summary": "This module examines how Microsoft Defender for Office 365 extends EOP protection through various tools, including Safe Attachments, Safe Links, spoofed intelligence, spam filtering policies, and the Tenant Al…",
       "durationMinutes": 48,
@@ -15231,7 +15253,7 @@
       "uid": "learn.mec.deploy-manage-agent-365-education",
       "kind": "Module",
       "category": "Copilot & Microsoft AI",
-      "productKey": "copilot",
+      "productKey": "m365",
       "title": "Deploy and manage Agent 365 in education (Partner Success Series)",
       "summary": "Education system administrators can deploy, configure, and manage AI agents in Microsoft 365 using Agent 365, the control plane for agents. Part of the Partner Success Series.",
       "durationMinutes": 16,
@@ -15253,7 +15275,7 @@
       "uid": "learn.github.agent-tooling-mcp-execution-environments",
       "kind": "Module",
       "category": "Azure Governance & Networking",
-      "productKey": "copilot",
+      "productKey": "github",
       "title": "Tooling, MCP, and Agent Execution Environments",
       "summary": "This module introduces how modern software agents interact with tools, APIs, and execution environments to perform meaningful tasks. It covers the role of Model Context Protocol (MCP), GitHub Actions, and agen…",
       "durationMinutes": 80,
@@ -16187,7 +16209,7 @@
       "uid": "learn.dpu.secure-ai-agents-windows",
       "kind": "Module",
       "category": "Entra ID & Zero Trust",
-      "productKey": "copilot",
+      "productKey": "windows",
       "title": "Secure AI agents and workloads on Windows",
       "summary": "Explore how to secure AI agents and AI-powered workloads on Windows. Learn how identity, governance, policy controls, containment, monitoring, and development lifecycle security practices help reduce risk whil…",
       "durationMinutes": 35,
@@ -16591,7 +16613,7 @@
       "uid": "learn.dpu.enterprise-ai-strategy",
       "kind": "Module",
       "category": "Entra ID & Zero Trust",
-      "productKey": "copilot",
+      "productKey": "windows",
       "title": "Prepare an enterprise governance strategy for AI agents",
       "summary": "In this module, you'll explore how AI agents change enterprise security and management requirements, and learn how identity, containment, and management support agent governance. You'll also evaluate governanc…",
       "durationMinutes": 29,
@@ -16671,7 +16693,7 @@
       "uid": "learn.wwl.purview-ai-agent-data-security",
       "kind": "Module",
       "category": "Defender & Purview",
-      "productKey": "copilot",
+      "productKey": "defender",
       "title": "Secure AI agents with Microsoft Purview data security controls",
       "summary": "Learn how to identify which Microsoft Purview capabilities cover which AI agent types, discover active agents, assess coverage gaps, and configure agent-specific data security and compliance controls.",
       "durationMinutes": 41,
@@ -16710,7 +16732,7 @@
       "uid": "learn.wwl.mitigate-incidents-microsoft-365-defender",
       "kind": "Module",
       "category": "Defender & Purview",
-      "productKey": "defender",
+      "productKey": "sentinel",
       "title": "Mitigate incidents using Microsoft Defender",
       "summary": "Mitigate incidents using Microsoft Defender",
       "durationMinutes": 82,
@@ -17001,7 +17023,7 @@
       "uid": "learn.wwl.introduction-to-github-actions",
       "kind": "Module",
       "category": "Azure Governance & Networking",
-      "productKey": "azure",
+      "productKey": "github",
       "title": "Introduction to GitHub Actions",
       "summary": "Learn GitHub Actions fundamentals including workflows, events, jobs, and runners to automate your development processes",
       "durationMinutes": 30,
@@ -17078,7 +17100,7 @@
       "uid": "learn.wwl.govern-ai-ready-workloads-microsoft-foundry",
       "kind": "Module",
       "category": "Entra ID & Zero Trust",
-      "productKey": "copilot",
+      "productKey": "azure",
       "title": "Govern AI ready workloads with Microsoft Foundry",
       "summary": "Learn to govern AI workloads using Microsoft Foundry by enforcing policy‑driven controls, securing identity access, monitoring compliance, and managing model lifecycle, quotas, and costs through practical, han…",
       "durationMinutes": 87,
@@ -17121,7 +17143,7 @@
       "uid": "learn.wwl.secure-email-collaboration-defender-office365",
       "kind": "Module",
       "category": "Exchange & Mail Flow",
-      "productKey": "defender",
+      "productKey": "exchange",
       "title": "Secure email and collaboration with Microsoft Defender for Office 365",
       "summary": "Defend email and collaboration workloads using Microsoft Defender for Office 365—configure threat protection policies, manage alerts, investigate and respond to threats, and run attack simulation training—and…",
       "durationMinutes": 64,
@@ -17140,7 +17162,7 @@
       "uid": "learn.wwl.monitor-optimize-m365-ai-services",
       "kind": "Module",
       "category": "Copilot & Microsoft AI",
-      "productKey": "copilot",
+      "productKey": "m365",
       "title": "Monitor and optimize Microsoft 365 AI services",
       "summary": "Learn why Microsoft 365 offers several Microsoft Copilot and agent report sources, choose the right one for a given question, reconcile Microsoft 365 and Microsoft Foundry costs without double-counting, and us…",
       "durationMinutes": 82,
@@ -17182,7 +17204,7 @@
       "uid": "learn.wwl.uncover-new-data-insights-ai",
       "kind": "Module",
       "category": "Copilot & Microsoft AI",
-      "productKey": "copilot",
+      "productKey": "m365",
       "title": "Uncover new data insights with AI",
       "summary": "Learn how to use Copilot in Excel to analyze data, run Python-powered forecasts, enrich workbooks with organizational and web data, and explore cross-file insights with the Analyst agent.",
       "durationMinutes": 38,
@@ -17205,7 +17227,7 @@
       "uid": "learn.wwl.draft-impactful-documents-using-ai",
       "kind": "Module",
       "category": "Copilot & Microsoft AI",
-      "productKey": "copilot",
+      "productKey": "m365",
       "title": "Draft impactful documents using AI",
       "summary": "Learn how to use Copilot in Microsoft Word to draft, edit, and enhance your content.",
       "durationMinutes": 35,
@@ -17248,7 +17270,7 @@
       "uid": "learn.wwl.present-copilot-microsoft-powerpoint",
       "kind": "Module",
       "category": "Copilot & Microsoft AI",
-      "productKey": "copilot",
+      "productKey": "m365",
       "title": "Build effective presentations with AI",
       "summary": "Learn how to create and improve your presentations using Copilot in Microsoft PowerPoint.",
       "durationMinutes": 49,
@@ -17294,7 +17316,7 @@
       "uid": "learn.wwl.from-inbox-impact-improve-your-email-workflows-ai",
       "kind": "Module",
       "category": "Exchange & Mail Flow",
-      "productKey": "copilot",
+      "productKey": "exchange",
       "title": "From inbox to impact: Improve your email workflows with AI",
       "summary": "Learn how to use Copilot in Microsoft Outlook to triage email, draft personalized responses, schedule meetings from threads, and get writing feedback within your existing workflow.",
       "durationMinutes": 32,
@@ -17418,7 +17440,7 @@
       "uid": "learn.wwl.sovereignty-ai-emerging-requirements",
       "kind": "Module",
       "category": "Copilot & Microsoft AI",
-      "productKey": "copilot",
+      "productKey": "azure",
       "title": "AI sovereignty and emerging requirements",
       "summary": "Design workload-based sovereign AI controls for data boundaries, model governance, productivity scenarios, regulated operating patterns, and post-quantum readiness.",
       "durationMinutes": 76,
@@ -17438,7 +17460,7 @@
       "uid": "learn.intro-azure-ai-gateway",
       "kind": "Module",
       "category": "Defender & Purview",
-      "productKey": "copilot",
+      "productKey": "azure",
       "title": "Introduction to Azure AI Gateway",
       "summary": "Explore how Azure AI Gateway governs access to models and tools, and evaluate its routing, security, consumption controls, and observability for your workloads.",
       "durationMinutes": 29,
@@ -17616,7 +17638,7 @@
       "uid": "learn.wwl.transition-traditional-ops-agent-automation",
       "kind": "Module",
       "category": "Copilot & Microsoft AI",
-      "productKey": "copilot",
+      "productKey": "github",
       "title": "Transition from traditional ops to agentic DevOps workflows",
       "summary": "Evolve familiar operations into bounded Copilot workflows using reviewed building blocks, validated handoffs and repeatable evaluation.",
       "durationMinutes": 95,
@@ -17871,7 +17893,7 @@
       "uid": "learn.wwl.manage-azure-kubernetes-service-azure-stack-hci",
       "kind": "Module",
       "category": "Azure Governance & Networking",
-      "productKey": "azure",
+      "productKey": "aks",
       "title": "Manage Azure Kubernetes Service on Azure Local",
       "summary": "Prepare, deploy, validate, and maintain AKS clusters on hyperconverged Azure Local deployments.",
       "durationMinutes": 112,
@@ -18023,7 +18045,7 @@
       "uid": "learn.wwl.sc-200-create-detections-perform-investigations-azure-sentinel",
       "kind": "Learning Path",
       "category": "Defender & Purview",
-      "productKey": "defender",
+      "productKey": "sentinel",
       "title": "Create detections and perform investigations using Microsoft Sentinel",
       "summary": "Create detections and perform investigations using Microsoft Sentinel",
       "durationMinutes": 394,
@@ -18085,7 +18107,7 @@
       "uid": "learn.wwl.azure-data-fundamentals-explore-core-data-concepts",
       "kind": "Learning Path",
       "category": "Azure Governance & Networking",
-      "productKey": "azure",
+      "productKey": "fabric",
       "title": "Introduction to Microsoft Azure Data core data concepts",
       "summary": "Data is the foundation on which all software is built. Learn about common data formats, workloads, roles, and services, which are vital to data professionals.",
       "durationMinutes": 57,
@@ -18110,7 +18132,7 @@
       "uid": "learn.wwl.sc-200-configure-your-azure-sentinel-environment",
       "kind": "Learning Path",
       "category": "Defender & Purview",
-      "productKey": "defender",
+      "productKey": "sentinel",
       "title": "Configure your Microsoft Sentinel environment",
       "summary": "Configure your Microsoft Sentinel environment",
       "durationMinutes": 225,
@@ -18174,7 +18196,7 @@
       "uid": "learn.wwl.secure-application-platform-services",
       "kind": "Learning Path",
       "category": "Defender & Purview",
-      "productKey": "copilot",
+      "productKey": "aks",
       "title": "Secure Azure application platform services for the cloud and AI security engineer",
       "summary": "Implement security controls across Azure application platform services—from container workloads to the API layer. Configure Microsoft Defender for Containers, secure Azure Kubernetes Service (AKS), Azure Conta…",
       "durationMinutes": 189,
@@ -18274,7 +18296,7 @@
       "uid": "learn.wwl.designing-implementing-platform-engineering",
       "kind": "Learning Path",
       "category": "Azure Governance & Networking",
-      "productKey": "azure",
+      "productKey": "github",
       "title": "Design and Implement Platform Engineering",
       "summary": "This learning path provides a comprehensive guide to Design and Implement Platform Engineering within modern enterprises. It covers the foundational principles, strategic alignment with business goals, and the…",
       "durationMinutes": 362,
@@ -18324,7 +18346,7 @@
       "uid": "learn.wwl.secure-azure-using-microsoft-defender-cloud-sentinel",
       "kind": "Learning Path",
       "category": "Defender & Purview",
-      "productKey": "defender",
+      "productKey": "sentinel",
       "title": "Strengthen security posture using Microsoft Defender for Cloud and Microsoft Sentinel",
       "summary": "Strengthen security posture using Microsoft Defender for Cloud and Microsoft Sentinel",
       "durationMinutes": 454,
@@ -18383,7 +18405,7 @@
       "uid": "learn.maximize-cost-efficiency-ai-agents",
       "kind": "Learning Path",
       "category": "Copilot & Microsoft AI",
-      "productKey": "copilot",
+      "productKey": "azure",
       "title": "Maximize the Cost Efficiency of AI Agents on Azure",
       "summary": "Maximize the ROI of AI agent investments by making cost-conscious, informed decisions at every stage. This learning path offers actionable guidance, from identifying high-impact use cases and understanding cos…",
       "durationMinutes": 292,
@@ -18430,7 +18452,7 @@
       "uid": "learn.wwl.configure-key-vault-security",
       "kind": "Learning Path",
       "category": "Entra ID & Zero Trust",
-      "productKey": "copilot",
+      "productKey": "defender",
       "title": "Secure Azure Key Vault with defense in depth for the cloud and AI workloads",
       "summary": "Implement a defense-in-depth security strategy for Azure Key Vault. Configure hardened vault settings, control access through RBAC and just-in-time privilege, manage keys, secrets, and certificates, and detect…",
       "durationMinutes": 104,
@@ -18663,7 +18685,7 @@
       "uid": "learn.wwl.az-400-implement-ci-azure-pipelines-github-actions",
       "kind": "Learning Path",
       "category": "Azure Governance & Networking",
-      "productKey": "azure",
+      "productKey": "github",
       "title": "AZ-400: Implement CI with Azure Pipelines and GitHub Actions",
       "summary": "AZ-400: Implement CI with Azure Pipelines and GitHub Actions",
       "durationMinutes": 396,
@@ -18808,7 +18830,7 @@
       "uid": "learn.github.azure-devops-to-github-enterprise-migrations-part-migration-testing-and-production-migration",
       "kind": "Module",
       "category": "Azure Governance & Networking",
-      "productKey": "azure",
+      "productKey": "github",
       "title": "Azure Devops to GitHub Enterprise Migrations Part III - Migration Testing and Production Migration",
       "summary": "Learn how to complete the final stages of your Azure DevOps to GitHub Enterprise migration. This module helps you test your migration plan with real repositories and carry out a smooth production migration whi…",
       "durationMinutes": 19,
@@ -18851,7 +18873,7 @@
       "uid": "learn.github.azure-devops-to-github-enterprise-migrations-part-ii-assessment-setup",
       "kind": "Module",
       "category": "Azure Governance & Networking",
-      "productKey": "azure",
+      "productKey": "github",
       "title": "Azure Devops to GitHub Enterprise Migrations Part II - Source Environment Assessment and Target Environment Setup",
       "summary": "This module guides you through the critical preparation steps for migrating from Azure DevOps (ADO) to GitHub Enterprise Cloud (GHEC). You'll learn how to analyze the structure and dependencies of your ADO env…",
       "durationMinutes": 26,
@@ -18997,7 +19019,7 @@
       "uid": "learn.intro-to-azure-sentinel",
       "kind": "Module",
       "category": "Defender & Purview",
-      "productKey": "defender",
+      "productKey": "sentinel",
       "title": "Introduction to Microsoft Sentinel",
       "summary": "Get familiar with Microsoft Sentinel, a cloud-native, security information and event management (SIEM) service.",
       "durationMinutes": 29,
@@ -19289,6 +19311,26 @@
   ],
   "news": [
     {
+      "id": "linkedin-ms-pulse-TWljcm9zb2Z0",
+      "source": "LinkedIn Microsoft Briefings & Articles",
+      "category": "LinkedIn • Microsoft",
+      "productKey": "linkedin",
+      "title": "Microsoft Graph Data Connect: M365 Analytics at Scale in 2026 - LinkedIn",
+      "summary": "Microsoft Graph Data Connect: M365 Analytics at Scale in 2026 LinkedIn",
+      "publishedAt": "2026-12-27T15:00:07.000Z",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQUGg4TW1BeXNMNTg0OE1COUtqbTRsdDVlWjZXVElvY3ltd3NVenNTazJWcFF0YkI2dlRQclQ0My15R1FJWnlPT2hlcTlCLWNfSktZVU5tLVh3RHBqM012eVFaR2FwTlVGWFNKbTRkREktTzZSN3lZQldGMGFYQ1FIOVlOMmYwQllKQjNUN1BsRzdWTVNQOERqS25ONTR0dFF3M01RNjZzdw?oc=5"
+    },
+    {
+      "id": "linkedin-ms-posts-8J+agCBNaWNy",
+      "source": "LinkedIn Microsoft AI & Azure Posts",
+      "category": "LinkedIn • Microsoft",
+      "productKey": "linkedin",
+      "title": "🚀 Microsoft Tools for Engineering Productivity – The AI-Powered Software Development Ecosystem Software engineering is evolving rapidly. AI is no longer just helping developers write code; it is transforming the entire software development lifecycle. Microso - LinkedIn",
+      "summary": "🚀 Microsoft Tools for Engineering Productivity – The AI-Powered Software Development Ecosystem Software engineering is evolving rapidly. AI is no longer just helping developers write code; it is transforming the entire…",
+      "publishedAt": "2026-12-27T01:17:53.000Z",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQUGJ4QnZId213MlM2cDhHZk5Yclo0M2p0ZUNlLU1GeUdCUnFTX3lPbFlELXQ0aDZFb09PdHgyQ2x4bmtWSm9nVThESWcwc09oQU8yNFdtVGhYemFMOWVXYXFJcDhDczFqMGp5MXNWZHVoLS12RFY5OEotUXZFNHlUcjZ0Tkdqc1labHNtbENGbFdPYXc2bktfSWdHaTcwN1pvaUJaOXFIYm9YOU90T2xNekZGU2ZNVFdjZHpIQg?oc=5"
+    },
+    {
       "id": "techcommunity-blog-QXp1cmUgU1FM",
       "source": "Microsoft TechCommunity IT Pro RSS",
       "category": "IT Pro & Tenant Ops",
@@ -19309,10 +19351,20 @@
       "url": "https://techcommunity.microsoft.com/t5/azure-database-support-blog/azure-sql-connectivity-diagnosing-proxy-redirect-and-private/ba-p/4585380"
     },
     {
+      "id": "linkedin-ms-pulse-TTM2NSBDb24g",
+      "source": "LinkedIn Microsoft Briefings & Articles",
+      "category": "LinkedIn • Microsoft",
+      "productKey": "linkedin",
+      "title": "M365 Con 27 Preview Week Day 5: M365 Con 27 Preview Week — Governance, Data Protection and Azure Foundations - LinkedIn",
+      "summary": "M365 Con 27 Preview Week Day 5: M365 Con 27 Preview Week — Governance, Data Protection and Azure Foundations LinkedIn",
+      "publishedAt": "2026-12-25T05:00:10.000Z",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNV3RWZjZSQVBBY1JZUWw0cTJheFpGSDhIQU4tUWR1Y0xlMlVoaDF1RGdZTFNiSHRxY1hWTHhxeXlabnhwU053cjBORERsMWZ2S2JkOXkxbEgzazMtR0RBZXpxd0w4eHdhaXZKUzhSSFZoNnlVSjJIRENZeWYzWGh3Y21NejBESF9hQXFvanZ0T0xPV3IwUVM4ZjRVVnJDNWZWSzUyQ3VOTQ?oc=5"
+    },
+    {
       "id": "techcommunity-blog-QXp1cmUgU1JF",
       "source": "Microsoft TechCommunity IT Pro RSS",
       "category": "IT Pro & Tenant Ops",
-      "productKey": "copilot",
+      "productKey": "openai",
       "title": "Azure SRE Agent expands inference options with Anthropic EU data zone and OpenAI Direct",
       "summary": "As we've expanded Azure SRE Agent to more Azure regions, teams have gained more choice about where to deploy their agents. But for teams in Europe that wanted to use Anthropic models, deploying an agent in the EU wasn't…",
       "publishedAt": "2026-12-24T06:16:04.000Z",
@@ -19329,20 +19381,10 @@
       "url": "https://techcommunity.microsoft.com/t5/reliability-and-resiliency-in/when-terraform-cloud-goes-dark-building-resilient-infrastructure/ba-p/4581888"
     },
     {
-      "id": "ms-security-blog-QmVoaW5kIHRo",
-      "source": "Microsoft Security & Defender RSS",
-      "category": "Security & Zero Trust",
-      "productKey": "copilot",
-      "title": "Behind the prompts: What agentic attackers’ own conversations reveal",
-      "summary": "AI-powered attacks are getting cheaper, but they're not always going according to plan. Recovered conversations between attackers and their AI agents reveal what happens behind the scenes. The post Behind the prompts: W…",
-      "publishedAt": "2026-12-23T22:22:29.000Z",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/"
-    },
-    {
       "id": "techcommunity-blog-VGhpbmsgbGlr",
       "source": "Microsoft TechCommunity IT Pro RSS",
       "category": "IT Pro & Tenant Ops",
-      "productKey": "copilot",
+      "productKey": "entra",
       "title": "Think like an attacker, defend proactively with red team agents in Microsoft Perception",
       "summary": "A vulnerable application, a cloud misconfiguration, or an overly permissive identity can create an opportunity for attackers. When these weaknesses connect, they can create paths to sensitive data, privileged access, an…",
       "publishedAt": "2026-12-23T18:51:05.000Z",
@@ -19352,11 +19394,21 @@
       "id": "techcommunity-blog-RXAgNDcgfCBI",
       "source": "Microsoft TechCommunity IT Pro RSS",
       "category": "IT Pro & Tenant Ops",
-      "productKey": "copilot",
+      "productKey": "powerplatform",
       "title": "Ep 47 | How Microsoft Partners Can Differentiate Beyond Technology",
       "summary": "In today's Microsoft partner ecosystem, technology alone is no longer enough to create a competitive advantage. Whether you're implementing Microsoft 365, Azure, Dynamics 365, Power Platform, or AI solutions, chances ar…",
       "publishedAt": "2026-12-23T17:00:00.000Z",
       "url": "https://techcommunity.microsoft.com/t5/partner-news/ep-47-how-microsoft-partners-can-differentiate-beyond-technology/ba-p/4584240"
+    },
+    {
+      "id": "linkedin-ms-posts-QXZhaWxhYmxl",
+      "source": "LinkedIn Microsoft AI & Azure Posts",
+      "category": "LinkedIn • Microsoft",
+      "productKey": "linkedin",
+      "title": "Available today: Anthropic's Claude Opus 5.6 and Claude Sonnet 5.6 in Microsoft Copilot. Different work calls for different models. That's why we bring models from multiple providers into Microsoft Copilot, so you can match the model to the task. Today, we're a - LinkedIn",
+      "summary": "Available today: Anthropic's Claude Opus 5.6 and Claude Sonnet 5.6 in Microsoft Copilot. Different work calls for different models. That's why we bring models from multiple providers into Microsoft Copilot, so you can m…",
+      "publishedAt": "2026-12-23T10:06:58.000Z",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPUE50SkpaTEhRQTRZenhHcHl0Q09BSHVYa3M4VmM3WUZiSlRuWDVHbUoxNlFYRXN5YkljY09tTWtla0g5NUhySUtPYnkyVmRBX280dUd4TUNJUFhWdmNhVURmUHFwUG9PZkRsYjJPZ1ZzMjVGQURNWVB6U205emtYS3AxdW1ib1pqaTVVZXNGQTBXWU9COTFGSk5UaHRGSTNwd3RRU1doUWpMdUNXdWlKZm9jd3ZKSlE?oc=5"
     },
     {
       "id": "techcommunity-blog-T25ib2FyZGlu",
@@ -19369,30 +19421,10 @@
       "url": "https://techcommunity.microsoft.com/t5/azure-infrastructure-blog/onboarding-applications-to-azure-at-scale/ba-p/4584160"
     },
     {
-      "id": "ms-security-blog-U3Rvcm0tMzQy",
-      "source": "Microsoft Security & Defender RSS",
-      "category": "Security & Zero Trust",
-      "productKey": "entra",
-      "title": "Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access",
-      "summary": "Storm-3429 used valid Ivanti-linked app secrets to sign in to Microsoft Entra tenants and search mailboxes. Learn how to investigate, contain, and recover. The post Storm-3429 uses AOFs and targets Ivanti integration cr…",
-      "publishedAt": "2026-12-23T03:35:12.000Z",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
-    },
-    {
-      "id": "ms-security-blog-RGVmZW5kaW5n",
-      "source": "Microsoft Security & Defender RSS",
-      "category": "Security & Zero Trust",
-      "productKey": "defender",
-      "title": "Defending against a critical JSON.parse vulnerability in Node.js",
-      "summary": "CVE-2026-143945 lets unauthenticated attackers crash Node.js apps and, under specific conditions, run code. Learn how to find, patch, and protect affected apps. The post Defending against a critical JSON.parse vulnerabi…",
-      "publishedAt": "2026-12-23T02:43:08.000Z",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/"
-    },
-    {
       "id": "techcommunity-blog-WW91ciBBSSBm",
       "source": "Microsoft TechCommunity IT Pro RSS",
       "category": "IT Pro & Tenant Ops",
-      "productKey": "copilot",
+      "productKey": "openai",
       "title": "Your AI feature will hit Azure OpenAI 429s in week one",
       "summary": "The pattern repeats with almost every startup I work with that ships an AI feature on Azure OpenAI. The demo runs fine for weeks. Launch day goes well. Then the first real traffic spike lands, someone posts 429 Too Many…",
       "publishedAt": "2026-12-23T01:22:51.000Z",
@@ -19432,21 +19464,31 @@
       "id": "techcommunity-blog-QnVpbGQgcmVh",
       "source": "Microsoft TechCommunity IT Pro RSS",
       "category": "IT Pro & Tenant Ops",
-      "productKey": "copilot",
+      "productKey": "teams",
       "title": "Build real-world security skills with new Security Skilling Sessions",
       "summary": "As organizations accelerate their adoption of AI, the pressure on security teams has never been greater. Threats are moving faster, identities now include AI agents as well as people, and sensitive data is flowing into…",
       "publishedAt": "2026-12-22T17:57:10.000Z",
       "url": "https://techcommunity.microsoft.com/t5/microsoft-security-community/build-real-world-security-skills-with-new-security-skilling/ba-p/4583015"
     },
     {
-      "id": "ms-security-blog-TWVldGluZyB0",
-      "source": "Microsoft Security & Defender RSS",
-      "category": "Security & Zero Trust",
-      "productKey": "copilot",
-      "title": "Meeting the pace of AI-powered attacks: New agentic defenses against ARTEX",
-      "summary": "Learn how Microsoft Perception and Defender help you counter agentic attacks like ARTEX, from web app pen testing to automated incident remediation. The post Meeting the pace of AI-powered attacks: New agentic defenses…",
-      "publishedAt": "2026-12-22T02:00:00.000Z",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/"
+      "id": "linkedin-ms-posts-SWYgeW91IHJ1",
+      "source": "LinkedIn Microsoft AI & Azure Posts",
+      "category": "LinkedIn • Microsoft",
+      "productKey": "linkedin",
+      "title": "If you run agents in Copilot Studio, Foundry and Fabric, your January budget has three AI lines, and one solution can draw on more than one. I map an agent's meters before I choose where to build it, because each Microsoft tool charges in a different shape. C - LinkedIn",
+      "summary": "If you run agents in Copilot Studio, Foundry and Fabric, your January budget has three AI lines, and one solution can draw on more than one. I map an agent's meters before I choose where to build it, because each Micros…",
+      "publishedAt": "2026-12-22T11:30:07.000Z",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNQUpDQmZ6OG8wdFdwNnZaYjFqcFlnUHdJd09UWEFfbXFnT1F1TUtJdnRuekNRaEctei1oOTU1Ry15ZVFtN1U1T0V5UGFnU0hWUkZMaUk0SUF4OW1MR0x3cExpTk0xOHBTTlk3WmFZcTEwME5RVWVqQnhKTUJ6UnhBS2FQeTJ6OWNfX3JDYVRqUFBLdzdPTzBmak0xSEFldUs1d3FOb0hsV1VhZ1pLUmVXOTdjZi1MVHVPaGpoQkswUTA?oc=5"
+    },
+    {
+      "id": "linkedin-ms-posts-8J+agCBGaXZl",
+      "source": "LinkedIn Microsoft AI & Azure Posts",
+      "category": "LinkedIn • Microsoft",
+      "productKey": "linkedin",
+      "title": "🚀 Five live courses, three certification paths and one goal: stronger AI skills for Microsoft partners. Registration for the Frontier Transformation Engineer Accelerator is now open. 💡 The next generation of AI solutions calls for deeper expertise. We prepared this - LinkedIn",
+      "summary": "🚀 Five live courses, three certification paths and one goal: stronger AI skills for Microsoft partners. Registration for the Frontier Transformation Engineer Accelerator is now open. 💡 The next generation of AI soluti…",
+      "publishedAt": "2026-12-22T11:26:39.000Z",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOVE1ldnI0TzVoN01xQWw2U3NoY3FVOUtaXy1rRDdWSUg0cDlwNnVFQ0tLSDFqRmlWMlhRM01pRzFCT1UwRXIySFJNS21kUUhHWTFQUWhNSmdyTE1RUU5LNFgxb0s1cGQ0SUF2OC1OMlVjSVQzYldVNG1Fa0dhZlpHV0puT0NIYXdxbTVCM2ZmNHpVM2xhR2J2N2dWSVpvTHpjZ0d0VDdvT0pBMTNJ?oc=5"
     },
     {
       "id": "windows-blog-Q2xvc2luZyBv",
@@ -19479,24 +19521,24 @@
       "url": "https://devblogs.microsoft.com/microsoft365dev/secure-by-design-share-smart-govern-with-confidence-with-sharepoint-embedded-part-3/"
     },
     {
-      "id": "ms-security-blog-QmV5b25kIEFS",
-      "source": "Microsoft Security & Defender RSS",
-      "category": "Security & Zero Trust",
-      "productKey": "copilot",
-      "title": "Beyond ARTEX: What CyberStrikeAI teaches defenders about agentic offensive frameworks",
-      "summary": "CyberStrikeAI allows threat actors to execute familiar intrusion techniques with agentic speed and scale. Microsoft examines observed activity and defenses that limit exposure. The post Beyond ARTEX: What CyberStrikeAI…",
-      "publishedAt": "2026-12-21T16:48:41.000Z",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/"
-    },
-    {
       "id": "ms-news-center-TWVldCBHUFQt",
       "source": "Microsoft News Center RSS",
       "category": "Microsoft AI & Innovation",
-      "productKey": "copilot",
+      "productKey": "m365",
       "title": "Meet GPT-Ada, an AI model designed to keep working on tough problems",
       "summary": "The post Meet GPT-Ada, an AI model designed to keep working on tough problems appeared first on Source .",
       "publishedAt": "2026-12-21T15:55:46.000Z",
       "url": "https://azure.microsoft.com/en-us/blog/gpt-ada-joins-6-3-astra-in-microsoft-foundry-frontier-intelligence-for-the-worlds-hardest-problems-from-the-cloud-customers-trust/"
+    },
+    {
+      "id": "linkedin-ms-pulse-TWljcm9zb2Z0",
+      "source": "LinkedIn Microsoft Briefings & Articles",
+      "category": "LinkedIn • Microsoft",
+      "productKey": "linkedin",
+      "title": "Microsoft 365 Daily Briefing Sunday, December 20, 2026 | 08:00 CET - LinkedIn",
+      "summary": "Microsoft 365 Daily Briefing Sunday, December 20, 2026 | 08:00 CET LinkedIn",
+      "publishedAt": "2026-12-20T13:50:27.000Z",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNTEgzdTQtTVhPaGpCMFh6Nnl1M2diNHQ2bXhNWXk2NExmVzVxaTZVNkpOaUlMUlpHRS1LVmFPNWF5Z3U5VWJXOEVPVHZDRHlQb1F1a2g3ajYtZHZJVWh5clo1Rk9xQmY5Uk9tenBaSlV2ZFE0UFNVUDRFTVBlRUR0cWJXTVVwR3FZSjI0S0tldExNaXFhVk5MYld3QUNMTVlIZUZyY0ln?oc=5"
     },
     {
       "id": "windows-blog-TW92aW5nIHRv",
@@ -19509,30 +19551,10 @@
       "url": "https://blogs.windows.com/windowsexperience/2026/12/18/moving-to-post-quantum-cryptography-with-windows/"
     },
     {
-      "id": "ms-security-blog-QWNjZWxlcmF0",
-      "source": "Microsoft Security & Defender RSS",
-      "category": "Security & Zero Trust",
-      "productKey": "defender",
-      "title": "Accelerating the transition to stronger cryptography",
-      "summary": "The move to post-quantum cryptography will be one of the most consequential security transitions our industry has faced. The post Accelerating the transition to stronger cryptography appeared first on Microsoft Security…",
-      "publishedAt": "2026-12-18T17:00:00.000Z",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/"
-    },
-    {
-      "id": "ms-security-blog-TURBU0ggaGVs",
-      "source": "Microsoft Security & Defender RSS",
-      "category": "Security & Zero Trust",
-      "productKey": "teams",
-      "title": "MDASH helps teams strengthen cryptography in source code",
-      "summary": "New cryptographic detection in MDASH helps teams strengthen cryptography in source code, understand the security impact, and plan the transition to post-quantum cryptography. The post MDASH helps teams strengthen crypto…",
-      "publishedAt": "2026-12-18T17:00:00.000Z",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/mdash-helps-teams-strengthen-cryptography-in-source-code/"
-    },
-    {
       "id": "ms-news-center-U3RyZW5ndGhl",
       "source": "Microsoft News Center RSS",
       "category": "Microsoft AI & Innovation",
-      "productKey": "copilot",
+      "productKey": "defender",
       "title": "Strengthening security through modernization",
       "summary": "The post Strengthening security through modernization appeared first on Source .",
       "publishedAt": "2026-12-18T16:43:00.000Z",
@@ -19542,27 +19564,27 @@
       "id": "ms-news-center-My41IG91bmNl",
       "source": "Microsoft News Center RSS",
       "category": "Microsoft AI & Innovation",
-      "productKey": "copilot",
+      "productKey": "m365",
       "title": "3.5 ounces of fun: The making of the XBOX Nano Controller",
       "summary": "The post 3.5 ounces of fun: The making of the XBOX Nano Controller appeared first on Source .",
       "publishedAt": "2026-12-18T15:27:04.000Z",
       "url": "https://news.xbox.com/en-us/2026/12/18/xbox-nano-controller-making-of/"
     },
     {
-      "id": "ms-security-blog-SG93IFByb2pl",
-      "source": "Microsoft Security & Defender RSS",
-      "category": "Security & Zero Trust",
-      "productKey": "defender",
-      "title": "How Project Hyenas found a missing reference in ksmbd",
-      "summary": "Microsoft researchers used Project Hyenas to identify and validate a use-after-free vulnerability in the Linux kernel's SMB server. The post How Project Hyenas found a missing reference in ksmbd appeared first on Micros…",
-      "publishedAt": "2026-12-17T21:07:16.000Z",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/17/hyenas-found-missing-reference-ksmbd/"
+      "id": "linkedin-ms-posts-QXZhaWxhYmxl",
+      "source": "LinkedIn Microsoft AI & Azure Posts",
+      "category": "LinkedIn • Microsoft",
+      "productKey": "linkedin",
+      "title": "Available today: OpenAI's GPT-6.3 Astra in Microsoft Copilot. Different work calls for different models. That's why we bring frontier models from multiple providers into Microsoft Copilot, so you can choose the right one for each task and switch as the work chang - LinkedIn",
+      "summary": "Available today: OpenAI's GPT-6.3 Astra in Microsoft Copilot. Different work calls for different models. That's why we bring frontier models from multiple providers into Microsoft Copilot, so you can choose the right on…",
+      "publishedAt": "2026-12-18T05:17:14.000Z",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOX1pGbHJPb2tPTll2em5kUFliaEs0MV95S0xvV3ZJdXFYX3dLMzVpWTJrWTNicWFzc2t5Y3RCSmEyV0g1djk5YUNmVXZTNFNkYlpFQjdsN1JfM0pQMjZFRzQwbEFtN0MyWkptenR0MktFbWw2aHZCTmhjc2RnX1pzYkJ5WE1lQVh1M0ZxM3NuUjNMTngyTTltcGFIeU5LZWl2YzJhNERfTGlveDViWTRacWM2QldRb0U?oc=5"
     },
     {
       "id": "ms-news-center-V2hlbiBwcm9w",
       "source": "Microsoft News Center RSS",
       "category": "Microsoft AI & Innovation",
-      "productKey": "copilot",
+      "productKey": "m365",
       "title": "When propaganda becomes entertainment: How AI is changing foreign influence operations",
       "summary": "The post When propaganda becomes entertainment: How AI is changing foreign influence operations appeared first on Source .",
       "publishedAt": "2026-12-17T20:02:21.000Z",
@@ -19579,10 +19601,20 @@
       "url": "https://devblogs.microsoft.com/microsoft365dev/upcoming-security-change-to-microsoft-graph-powershell-interactive-sign-in/"
     },
     {
+      "id": "linkedin-ms-posts-Rm9yIE1pY3Jv",
+      "source": "LinkedIn Microsoft AI & Azure Posts",
+      "category": "LinkedIn • Microsoft",
+      "productKey": "linkedin",
+      "title": "For Microsoft ISV Partners, SaaS isn’t disappearing, it’s just moving into a new Frontier customer workflow powered by Copilot. Check out Satya Nadella’s deeper read on this topic in his Infinite SaaS Factory article (https://lnkd.in/eR4iYQNh). The exciting growt - LinkedIn",
+      "summary": "For Microsoft ISV Partners, SaaS isn’t disappearing, it’s just moving into a new Frontier customer workflow powered by Copilot. Check out Satya Nadella’s deeper read on this topic in his Infinite SaaS Factory article (h…",
+      "publishedAt": "2026-12-17T14:40:06.000Z",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQcXRkNFgwcmFJUWY2c1RYYjhsM1RGZkR0T19YSFpueXh1azl0ajNQdVQ4cS1OYTdxRERObEdKNVFiQUlCSjdGWkZXMnhzVkZsZjRscHVQYmVtTUlfRUxUYjZCd2xOZUthWHpwaEc2cnk5TXNlaWxxT2tYSllnazFRMlpoeEtwcDJlLU9FWHVWVnZoTWVwVGZ0ZS1UTXN6TEs1OUlfV1dQLWRwcFlLQ2ItUTZvODFKNnFXQ0pJc3NDaVg1Z2s?oc=5"
+    },
+    {
       "id": "ms-news-center-Rml2ZSBjb25j",
       "source": "Microsoft News Center RSS",
       "category": "Microsoft AI & Innovation",
-      "productKey": "copilot",
+      "productKey": "m365",
       "title": "Five concerns about AI and work, and what the evidence shows so far",
       "summary": "The post Five concerns about AI and work, and what the evidence shows so far appeared first on Source .",
       "publishedAt": "2026-12-17T00:15:00.000Z",
@@ -19602,7 +19634,7 @@
       "id": "ms-news-center-SG93IHRvIGN1",
       "source": "Microsoft News Center RSS",
       "category": "Microsoft AI & Innovation",
-      "productKey": "copilot",
+      "productKey": "m365",
       "title": "How to customize an XBOX controller, from colors to engraving‌",
       "summary": "The post How to customize an XBOX controller, from colors to engraving‌ appeared first on Source .",
       "publishedAt": "2026-12-16T19:48:39.000Z",
@@ -19612,7 +19644,7 @@
       "id": "m365-dev-blog-SWduaXRlIDIw",
       "source": "Microsoft 365 Dev & Copilot Extensions RSS",
       "category": "Developer & Extensions",
-      "productKey": "copilot",
+      "productKey": "teams",
       "title": "Ignite 2026 recap: building AI agents that work with your team",
       "summary": "At Microsoft Ignite 2026, Natalie, Umang and Ricky from the Teams Agent Platform team showed what developers can build when AI agents work as teammates in Microsoft Teams, inside the conversations where teams make decis…",
       "publishedAt": "2026-12-16T19:48:10.000Z",
@@ -19639,10 +19671,20 @@
       "url": "https://blogs.windows.com/windowsdeveloper/2026/12/16/announcing-the-microsoft-store-awards-2026-winners/"
     },
     {
+      "id": "linkedin-ms-posts-U2NpZW5zdXMg",
+      "source": "LinkedIn Microsoft AI & Azure Posts",
+      "category": "LinkedIn • Microsoft",
+      "productKey": "linkedin",
+      "title": "Sciensus increased prescription transcription throughput by 13.5% with Azure AI, combining AI and human expertise to support 300,000 patients annually. Find out how: http://msft.it/6046xwZzk - LinkedIn",
+      "summary": "Sciensus increased prescription transcription throughput by 13.5% with Azure AI, combining AI and human expertise to support 300,000 patients annually. Find out how: http://msft.it/6046xwZzk LinkedIn",
+      "publishedAt": "2026-12-16T11:00:39.000Z",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNa0V5b0FqX2Izdi1kR0tXenRwM1gzU0pWOWZPajNnQ09oM255S25tZ3BKVDc2UU9PMTRiRXdCSk9PeUk3bGZCWmhHUHJzOFJMWkpIckh2UVVJZ3JTZXd6Rkc0dGxUaXR3SEdXN04xaVRDSnNZQmh5U2Q4bFZRbFZJbzF2a1NJazFKNlhHdWJYU1NNdjk0R0JzdF9ZaEtQSjI3SEdNbGlsVjREUTlLUkpjamdSWW1fTUNlMFp3Rw?oc=5"
+    },
+    {
       "id": "ms-news-center-R2l2aW5nIGFu",
       "source": "Microsoft News Center RSS",
       "category": "Microsoft AI & Innovation",
-      "productKey": "copilot",
+      "productKey": "m365",
       "title": "Giving an XBOX this holiday? Here’s how to set up a safer experience for your kids",
       "summary": "The post Giving an XBOX this holiday? Here’s how to set up a safer experience for your kids appeared first on Source .",
       "publishedAt": "2026-12-15T21:45:00.000Z",
@@ -19652,21 +19694,11 @@
       "id": "ms-news-center-TWljcm9zb2Z0",
       "source": "Microsoft News Center RSS",
       "category": "Microsoft AI & Innovation",
-      "productKey": "copilot",
+      "productKey": "m365",
       "title": "Microsoft joins New Mexico’s push to become a quantum computing hub",
       "summary": "The post Microsoft joins New Mexico’s push to become a quantum computing hub appeared first on Source .",
       "publishedAt": "2026-12-15T20:38:50.000Z",
       "url": "https://quantum.microsoft.com/en-us/insights/blogs/new-mexico-chooses-microsoft-as-quantum-software-provider"
-    },
-    {
-      "id": "ms-security-blog-TWljcm9zb2Z0",
-      "source": "Microsoft Security & Defender RSS",
-      "category": "Security & Zero Trust",
-      "productKey": "copilot",
-      "title": "Microsoft named an Overall Leader in the KuppingerCole Analysts Leadership Compass AI-SPM 2026",
-      "summary": "Discover how Microsoft is helping organizations manage AI security risks across agents, identities, sensitive data, and cloud environments, following its recognition in the KuppingerCole Leadership Compass for AI-SPM. T…",
-      "publishedAt": "2026-12-15T19:15:00.000Z",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/15/microsoft-named-an-overall-leader-in-the-kuppingercole-analysts-leadership-compass-ai-spm-2026/"
     },
     {
       "id": "m365-dev-blog-U2VjdXJlIGJ5",
@@ -19682,7 +19714,7 @@
       "id": "windows-blog-QW5ub3VuY2lu",
       "source": "Windows & Surface Product Blog RSS",
       "category": "Product Launches",
-      "productKey": "windows",
+      "productKey": "github",
       "title": "Announcing new builds for 14 December 2026",
       "summary": "Hey Windows Insiders, We have new Beta and Experimental (Future Platforms) builds today, and expect to share more this week on the other builds. Github Learn publishing is currently down so we will be posting all of tod…",
       "publishedAt": "2026-12-14T22:05:36.000Z",
@@ -19692,7 +19724,7 @@
       "id": "ms-news-center-U21hbGwgQUkg",
       "source": "Microsoft News Center RSS",
       "category": "Microsoft AI & Innovation",
-      "productKey": "copilot",
+      "productKey": "windows",
       "title": "Small AI models sharpen video on Windows PCs, even with limited bandwidth",
       "summary": "The post Small AI models sharpen video on Windows PCs, even with limited bandwidth appeared first on Source .",
       "publishedAt": "2026-12-14T20:35:04.000Z",
@@ -19702,21 +19734,11 @@
       "id": "ms-news-center-QSBmcmVzaCB0",
       "source": "Microsoft News Center RSS",
       "category": "Microsoft AI & Innovation",
-      "productKey": "copilot",
+      "productKey": "windows",
       "title": "A fresh take on a Windows classic: Meet the new wallpaper collections",
       "summary": "The post A fresh take on a Windows classic: Meet the new wallpaper collections appeared first on Source .",
       "publishedAt": "2026-12-14T19:20:58.000Z",
       "url": "https://blogs.windows.com/windowsexperience/2026/12/11/a-new-collection-of-windows-wallpapers-designed-for-you/"
-    },
-    {
-      "id": "ms-security-blog-QWdlbnRpYyBv",
-      "source": "Microsoft Security & Defender RSS",
-      "category": "Security & Zero Trust",
-      "productKey": "copilot",
-      "title": "Agentic offensive framework used in software supply chain attack affecting hundreds",
-      "summary": "Signs of AI-agent operation surface in Stealer, a credential stealer delivered through a trusted diagnostic software updater. Learn how agentic naming patterns appear across the attack chain and how to detect, contain,…",
-      "publishedAt": "2026-12-14T18:45:07.000Z",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
     },
     {
       "id": "windows-blog-TW9yZSBjb250",
@@ -19739,6 +19761,26 @@
       "url": "https://devblogs.microsoft.com/microsoft365dev/github-copilot-meets-microsoft-iq/"
     },
     {
+      "id": "ms-security-blog-QmV5b25kIHBh",
+      "source": "Microsoft Security & Defender RSS",
+      "category": "Security & Zero Trust",
+      "productKey": "defender",
+      "title": "Beyond patching: Protecting your business against AI-enabled attacks like ARTEX",
+      "summary": "Attackers are now abusing AI-powered penetration testing frameworks to accelerate cyberattacks. ARTEX, an open-source framework used by both nation-state actors and cybercriminals, belongs to a growing category called a…",
+      "publishedAt": "2026-12-12T03:20:24.000Z",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/"
+    },
+    {
+      "id": "ms-security-blog-Q3JpdGljYWwg",
+      "source": "Microsoft Security & Defender RSS",
+      "category": "Security & Zero Trust",
+      "productKey": "defender",
+      "title": "Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance",
+      "summary": "Microsoft is tracking active exploitation of CVE-2026-142748 (ASP.NET on .NET Framework) and CVE-2026-105519 (IIS). Learn how the attacks work and how to patch, investigate, and detect them with Microsoft Defender. The…",
+      "publishedAt": "2026-12-11T21:40:18.000Z",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/"
+    },
+    {
       "id": "m365-blog-RXZlcnkgYnVz",
       "source": "Microsoft 365 Official Blog RSS",
       "category": "Microsoft 365 & Copilot",
@@ -19759,6 +19801,36 @@
       "url": "https://blogs.windows.com/windowsexperience/2026/12/11/a-new-collection-of-windows-wallpapers-designed-for-you/"
     },
     {
+      "id": "ms-security-blog-U2hhZG93V3Jh",
+      "source": "Microsoft Security & Defender RSS",
+      "category": "Security & Zero Trust",
+      "productKey": "defender",
+      "title": "ShadowWraith & FrostyMorph: Reverse engineering Secret Blizzard’s .NET arsenal",
+      "summary": "To support their objective of gaining long-term access to target systems for intelligence collection, Russian state actor Secret Blizzard extensively uses sophisticated custom .NET-based espionage frameworks that incorp…",
+      "publishedAt": "2026-12-11T17:00:00.000Z",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/"
+    },
+    {
+      "id": "linkedin-ms-posts-TWljcm9zb2Z0",
+      "source": "LinkedIn Microsoft AI & Azure Posts",
+      "category": "LinkedIn • Microsoft",
+      "productKey": "linkedin",
+      "title": "Microsoft Copilot Connectors Update: November 2026. Your organization's most important work runs across CRM, IT service management, project tools, research databases and line-of-business systems. Microsoft Copilot Connectors bring that knowledge into - LinkedIn",
+      "summary": "Microsoft Copilot Connectors Update: November 2026. Your organization's most important work runs across CRM, IT service management, project tools, research databases and line-of-business systems. Microsoft Copilot Conne…",
+      "publishedAt": "2026-12-11T08:00:00.000Z",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOeUVPcDU5NjBySDU3QmhNVHltRnpIVkJpcTJCYzRvWW85dy1NQnFVUFBDWmpIc01RUURHdXU0U1ZQb1pIZVFXTFRMUDNNbEdHZEs5X05IejZwSl9wZi1CM1NqVU5LRWVSYTBsWlFLbTgzd2dCcGVRTTkxX3QtZjdKci0tWjIwdW0tQ01IX1BMczlleWJQUGU3UVMtUl9xSnBMY0lpM2pnVkFfNkFRVGYzYTJ0dVpndlk?oc=5"
+    },
+    {
+      "id": "ms-security-blog-RnJvbSBmaXJz",
+      "source": "Microsoft Security & Defender RSS",
+      "category": "Security & Zero Trust",
+      "productKey": "defender",
+      "title": "From first alert to verified outcome: How to operationalize Microsoft Perception",
+      "summary": "How to operationalize Microsoft Perception in five steps: get ready, start with your SOC, expand into proactive protection, validate your first week, and measure impact. The post From first alert to verified outcome: Ho…",
+      "publishedAt": "2026-12-10T20:37:18.000Z",
+      "url": "https://techcommunity.microsoft.com/blog/perception-blog/from-first-alert-to-verified-outcome-how-to-operationalize-microsoft-perception/4580424"
+    },
+    {
       "id": "m365-dev-blog-UmVkdWNpbmcg",
       "source": "Microsoft 365 Dev & Copilot Extensions RSS",
       "category": "Developer & Extensions",
@@ -19777,6 +19849,26 @@
       "summary": "The web is a great platform for building, discovering, and using applications. That's why we've been working with the Chromium open-source community to make web app installation simpler and more flexible. We're excited…",
       "publishedAt": "2026-12-10T17:31:13.000Z",
       "url": "https://blogs.windows.com/msedgedev/2026/12/10/making-the-web-a-better-place-to-discover-and-install-apps/"
+    },
+    {
+      "id": "linkedin-ms-pulse-TWljcm9zb2Z0",
+      "source": "LinkedIn Microsoft Briefings & Articles",
+      "category": "LinkedIn • Microsoft",
+      "productKey": "linkedin",
+      "title": "Microsoft Ignite 2026: 7 Copilot and agent announcements, and the 4-column sheet to fill before you switch one on - LinkedIn",
+      "summary": "Microsoft Ignite 2026: 7 Copilot and agent announcements, and the 4-column sheet to fill before you switch one on LinkedIn",
+      "publishedAt": "2026-12-09T13:30:03.000Z",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNeDJLSnBySzRwdTZLa2ZnS3ItMm5KczlFRFhuXzBxbXhOdHJSMlI2MG5pQ1BaUHpZejV3TjdLV1BUNmdlSHZaUDFrSVEwejV4NDhDbDNqZTZZZXdRWHlzaF9Xc01Lb0FjV3JkTVNSVEVXUEJBSXRnUWM2cWk5eVpub2lNZ00tNmlYbGIwcDZPQ0ZFVkRINnQ3TTVQV1dNSGc2MkUzQ05Iak4?oc=5"
+    },
+    {
+      "id": "ms-security-blog-Q2xpY2tGaXgg",
+      "source": "Microsoft Security & Defender RSS",
+      "category": "Security & Zero Trust",
+      "productKey": "defender",
+      "title": "ClickFix campaign targets crypto users with AI coding agent",
+      "summary": "Microsoft Threat Intelligence identified a ClickFix campaign targeting cryptocurrency users that deploys a malicious browser extension and abuses a legitimate AI coding agent to steal data. The post ClickFix campaign ta…",
+      "publishedAt": "2026-12-08T19:31:32.000Z",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/"
     },
     {
       "id": "m365-dev-blog-U2VjdXJlIGJ5",
@@ -19802,17 +19894,87 @@
       "id": "m365-dev-blog-SFRNTCB3aWRn",
       "source": "Microsoft 365 Dev & Copilot Extensions RSS",
       "category": "Developer & Extensions",
-      "productKey": "copilot",
+      "productKey": "teams",
       "title": "HTML widgets in Teams: give your agent a canvas, not just a reply",
       "summary": "HTML widgets, now in public preview, let your Teams agent show live, interactive views like maps, charts, forms and tables right inside the conversation. Built on the open MCP Apps standard, they call your Teams agent's…",
       "publishedAt": "2026-12-03T23:38:43.000Z",
       "url": "https://devblogs.microsoft.com/microsoft365dev/html-widgets-in-teams-give-your-agent-a-canvas-not-just-a-reply/"
     },
     {
+      "id": "ms-security-blog-V2hhdOKAmXMg",
+      "source": "Microsoft Security & Defender RSS",
+      "category": "Security & Zero Trust",
+      "productKey": "teams",
+      "title": "What’s new in Microsoft Security: December 2026",
+      "summary": "This month’s In the Loop focuses on their practical implications for security, endpoint, and identity teams. The post What’s new in Microsoft Security: December 2026 appeared first on Microsoft Security Blog .",
+      "publishedAt": "2026-12-03T17:00:00.000Z",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/03/whats-new-in-microsoft-security-december-2026/"
+    },
+    {
+      "id": "ms-security-blog-VW5wYWNraW5n",
+      "source": "Microsoft Security & Defender RSS",
+      "category": "Security & Zero Trust",
+      "productKey": "windows",
+      "title": "Unpacking the SoftwareOK attack chain: A Python RAT and native backdoor",
+      "summary": "Microsoft investigates tampered Q-Dir and DesktopOK installers that deployed Python-based backdoors, enabling persistent remote access to Windows devices. The post Unpacking the SoftwareOK attack chain: A Python RAT and…",
+      "publishedAt": "2026-12-03T02:34:26.000Z",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/"
+    },
+    {
+      "id": "linkedin-ms-posts-VmVyeSBleGNp",
+      "source": "LinkedIn Microsoft AI & Azure Posts",
+      "category": "LinkedIn • Microsoft",
+      "productKey": "linkedin",
+      "title": "Very excited that today, we are expanding our partnership with Microsoft, increasing our commitment to Microsoft Azure and connecting Snowflake Cortex AI with Microsoft Foundry and Microsoft Copilot. Together we’re making it easier for enterprises to build, s - LinkedIn",
+      "summary": "Very excited that today, we are expanding our partnership with Microsoft, increasing our commitment to Microsoft Azure and connecting Snowflake Cortex AI with Microsoft Foundry and Microsoft Copilot. Together we’re maki…",
+      "publishedAt": "2026-12-02T21:25:58.000Z",
+      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNcEo2Y3BPR3RNemJ0MUYzZm42S2dNNEN1elVKMmlaZXF1Qkk3MWs0bWF5T3Uzai10blVkWVpVMWdUT3hyTEw5SjBPLWxQQ29lcEJHd0lSZDlCQ0Jlai1mTHNfcGdhR0pzTXNGZkdQUVVJSndUS2hWWW5NeVRSVF9ncmZVZ2c0YTJFc0p5NVV0RV8wdG5qZUlIVDJGQmtGc2Y2c2lCT2NMZ25NQWoyOFRqS3dLZWt2WllIRUV0UXA2Q0padFZsQy1SV0tZUFYzR0k?oc=5"
+    },
+    {
+      "id": "linkedin-ms-posts-RGF0YWJyaWNr",
+      "source": "LinkedIn Microsoft AI & Azure Posts",
+      "category": "LinkedIn • Microsoft",
+      "productKey": "linkedin",
+      "title": "Databricks Genie + Microsoft Copilot: all your context in one place - LinkedIn",
+      "summary": "Databricks Genie + Microsoft Copilot: all your context in one place LinkedIn",
+      "publishedAt": "2026-12-02T08:00:00.000Z",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOSkFPSW9wRFhGTjhZN1BRZ0l2MGZwaTJSSFp6d1NnVl9HcFNUQlJDNXowRVpzTF9BOVNMaHRoWnRKekhNUEdVdGFucFRlOG9BZWtZYUxiLTRqQkxnWjVIUzdOU01GSDhnclAyWEowdkxtd05zUkIyRjluWWpWeE5hVTRjLTVCWDZLaWhRSXFhNXFpaXBONTZjMW02el9HVHpuZ19rSGF1QTBnQlYwXzZKNFQ5T1hyNEFC?oc=5"
+    },
+    {
+      "id": "linkedin-ms-posts-QmlnIG5ld3Mg",
+      "source": "LinkedIn Microsoft AI & Azure Posts",
+      "category": "LinkedIn • Microsoft",
+      "productKey": "linkedin",
+      "title": "Big news with Microsoft today. We're expanding our partnership, including a multi-billion dollar commitment to Azure over the next several years. For customers who run on both, this means deeper Snowflake Cortex AI integrations into Microsoft Foundry and Mi - LinkedIn",
+      "summary": "Big news with Microsoft today. We're expanding our partnership, including a multi-billion dollar commitment to Azure over the next several years. For customers who run on both, this means deeper Snowflake Cortex AI inte…",
+      "publishedAt": "2026-12-02T08:00:00.000Z",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNTGttSDZQbExscElYRy1fOUxzSWkzc3pBWFljbFo3a3ZXWTFsN1VaQkl4eWhCdERkQmlGbENPLTNIelBfUlpUNjQ4MUExLXpsY05XR2dzX0xMNXp6MEgxd1pfSnJPY2luMFBPcGR3MkFES19QRWFtZElUdlM5b3Z6am9QNE1mQmx4NnFIMHV6NWRMVFBCTWhDUkxIT1pXVktFU2l3eEFjNjc2aG1DSVRpMHQ3aVZrakhFSjdnLTNzbHR0aWNGZUE?oc=5"
+    },
+    {
+      "id": "ms-security-blog-VGhyZWF0IGFj",
+      "source": "Microsoft Security & Defender RSS",
+      "category": "Security & Zero Trust",
+      "productKey": "defender",
+      "title": "Threat actors use AI-assisted framework to target Linux systems",
+      "summary": "Learn how AI-assisted attacks accelerated Linux server intrusions, and how defenders can detect, contain, and mitigate similar activity. The post Threat actors use AI-assisted framework to target Linux systems appeared…",
+      "publishedAt": "2026-12-01T22:34:57.000Z",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/"
+    },
+    {
+      "id": "ms-security-blog-TWljcm9zb2Z0",
+      "source": "Microsoft Security & Defender RSS",
+      "category": "Security & Zero Trust",
+      "productKey": "defender",
+      "title": "Microsoft named a Leader in the first-ever Gartner® Magic Quadrant™ for Integrated Security Operations Center Systems",
+      "summary": "​We’re honored that Microsoft has been named a Leader in the inaugural Gartner® Magic Quadrant™ for Integrated Security Operations Center Systems. The post Microsoft named a Leader in the first-ever Gartner® Magic Quadr…",
+      "publishedAt": "2026-12-01T17:00:00.000Z",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/microsoft-named-a-leader-in-the-first-ever-gartner-magic-quadrant-for-integrated-security-operations-center-systems/"
+    },
+    {
       "id": "m365-dev-blog-QWNjZWxlcmF0",
       "source": "Microsoft 365 Dev & Copilot Extensions RSS",
       "category": "Developer & Extensions",
-      "productKey": "copilot",
+      "productKey": "sharepoint",
       "title": "Accelerate SharePoint Embedded development with coding agents",
       "summary": "SharePoint Embedded gives developers API-first document storage and Microsoft 365 collaboration capabilities for custom applications. With the SharePoint Embedded MCP server (preview), which uses the Model Context Proto…",
       "publishedAt": "2026-12-01T14:00:38.000Z",
@@ -19839,14 +20001,44 @@
       "url": "https://developer.microsoft.com/en-us/graph/changelog/rss"
     },
     {
+      "id": "linkedin-ms-posts-UGVyc2lzdGVu",
+      "source": "LinkedIn Microsoft AI & Azure Posts",
+      "category": "LinkedIn • Microsoft",
+      "productKey": "linkedin",
+      "title": "Persistent Systems has announced a Forward Deployed Engineering (FDE) programme with Microsoft to design and deploy enterprise-grade AI solutions on Microsoft Azure. The programme embeds Persistent engineering teams within client organisations, us - LinkedIn",
+      "summary": "Persistent Systems has announced a Forward Deployed Engineering (FDE) programme with Microsoft to design and deploy enterprise-grade AI solutions on Microsoft Azure. The programme embeds Persistent engineering teams wit…",
+      "publishedAt": "2026-12-01T08:00:00.000Z",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNeldyM1dWblFaMmRJbHYta3F3cUtDWGZ6ZmE2ODhQUjdLenQtUDcxQjFxcUh0T3AzNnVlQV9EQ3hpWFJ5UWFObFpnZmVJVjBWVm5INUdUNEtIWVJ4ZFYtSEVIelBudzFMUGtWRVg3SFVNUXoyQVFMNy13cnVpZUN4NlZDWXJQM05pZ1hFcTA2WV9qdEZwbDRqWVBBb0t4TG9ZcFNiMVZBTTU2dVRSOTlBSWtERFdmaEpTZ1JmZjFMYmItMUFUV2c?oc=5"
+    },
+    {
       "id": "m365-dev-blog-Q29tZSBidWls",
       "source": "Microsoft 365 Dev & Copilot Extensions RSS",
       "category": "Developer & Extensions",
-      "productKey": "copilot",
+      "productKey": "teams",
       "title": "Come build an AI teammate for Teams with us this December",
       "summary": "Code along with the Teams Agent Platform team in three live sessions this December, then book time with our engineers whenever you need a hand. This December, we want to build with you. Most agents start in a 1:1 chat,…",
       "publishedAt": "2026-11-30T22:59:48.000Z",
       "url": "https://devblogs.microsoft.com/microsoft365dev/build-an-ai-teammate-in-teams-dev-camp-and-guidance-sessions/"
+    },
+    {
+      "id": "linkedin-ms-pulse-TWljcm9zb2Z0",
+      "source": "LinkedIn Microsoft Briefings & Articles",
+      "category": "LinkedIn • Microsoft",
+      "productKey": "linkedin",
+      "title": "Microsoft is changing how Claude works in Copilot. What should schools be thinking about? - LinkedIn",
+      "summary": "Microsoft is changing how Claude works in Copilot. What should schools be thinking about? LinkedIn",
+      "publishedAt": "2026-11-30T12:54:49.000Z",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPSjR0MTR5MVJDdWMyNEZoNktnZlJ3VXBhSUVsbWtzVU1VNDVYWklaSVdDS3VaYXdpTldnVE9FcDZMUVRRRmlwbDMwNXdyMlNaUzUwX2Q1QmlSYTh2bVZYMjVJd1kycFQ1VDJQQ25CQjY2R0NjbkFJTEVfd1MtcjdXa1d5aXowQ2tQUWpCZlBPeFZ4X0R3OUx3?oc=5"
+    },
+    {
+      "id": "ms-security-blog-RGVmZW5kaW5n",
+      "source": "Microsoft Security & Defender RSS",
+      "category": "Security & Zero Trust",
+      "productKey": "defender",
+      "title": "Defending against ARTEX with Microsoft Perception",
+      "summary": "ARTEX attacks at machine speed. See how Microsoft Perception turns one threat article into exposure checks, detections, and prioritized fixes. The post Defending against ARTEX with Microsoft Perception appeared first on…",
+      "publishedAt": "2026-11-29T18:15:41.000Z",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/11/29/defending-against-artex-with-microsoft-perception/"
     },
     {
       "id": "graph-changelog-VGVuYW50cw==",
@@ -19857,6 +20049,16 @@
       "summary": "Added the relationshipLifetimeInDays property to the tenantGovernancePolicyTemplate resource to configure a relationship lifetime in days. Added the read-only relationshipLifetimeInDays property to the relationshipPolic…",
       "publishedAt": "2026-11-25T15:08:09.000Z",
       "url": "https://developer.microsoft.com/en-us/graph/changelog/rss"
+    },
+    {
+      "id": "linkedin-ms-pulse-TWljcm9zb2Z0",
+      "source": "LinkedIn Microsoft Briefings & Articles",
+      "category": "LinkedIn • Microsoft",
+      "productKey": "linkedin",
+      "title": "Microsoft quietly unbundles Copilot from Microsoft 365 - LinkedIn",
+      "summary": "Microsoft quietly unbundles Copilot from Microsoft 365 LinkedIn",
+      "publishedAt": "2026-11-24T08:00:00.000Z",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPNjl2U21hbXFzTkdCQllfUktQdDVjTlZrcXFsM0ZYMmRmRG1RZ2R1dXNnVy1TT2tPMGF2WktqR2ltTkFIZk5XZm14SVY4UGs0cDFWRDZtWTlvNVNWb290SU8yQURQUFp4TU4wZ1NNcVJHRmhtbDI0aGV1akNMd2J5N2M1YTdCZGc2SG9KM1BxeEVoallt?oc=5"
     },
     {
       "id": "graph-changelog-RGV2aWNlIGFu",
@@ -19909,6 +20111,26 @@
       "url": "https://developer.microsoft.com/en-us/graph/changelog/rss"
     },
     {
+      "id": "linkedin-ms-pulse-TWljcm9zb2Z0",
+      "source": "LinkedIn Microsoft Briefings & Articles",
+      "category": "LinkedIn • Microsoft",
+      "productKey": "linkedin",
+      "title": "Microsoft Copilot: GPT-6.2 Sol and Astra rolling out - LinkedIn",
+      "summary": "Microsoft Copilot: GPT-6.2 Sol and Astra rolling out LinkedIn",
+      "publishedAt": "2026-11-21T08:00:00.000Z",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQODRSS2Q5TGZpaDZObDNKTi1UY1czUjl6c2RiVEhjUXhxQzU1dG14NmtCTGFzS2hQMzN3Q0FRd2JiOWRCanBYWDhpX3E1bjNRc0VJQkJkS3VTQVpkTXN1VEJYVW15U2h5TUJKNXJlaTZzZjlUeHBLRFNpM3dSRXFGdW1TTnN5WDBWc3F1WV9OWElfV1NjaHg0ZnlkajhYd0RCZTRIRUgxNA?oc=5"
+    },
+    {
+      "id": "linkedin-ms-pulse-V2hpY2ggOCBN",
+      "source": "LinkedIn Microsoft Briefings & Articles",
+      "category": "LinkedIn • Microsoft",
+      "productKey": "linkedin",
+      "title": "Which 8 Microsoft Ignite announcements am I most bullish on for enterprise AI, and why - LinkedIn",
+      "summary": "Which 8 Microsoft Ignite announcements am I most bullish on for enterprise AI, and why LinkedIn",
+      "publishedAt": "2026-11-21T08:00:00.000Z",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOU3NRR21pd2h1OXFETVJIZVFlNElYdjNXb282bUctMzU4UGU4ekExdUxvMldEaWxqenZucGIwQ043WGlQWGZ3ZWxVR29kT1pjbzh3c3NjT01mTVRDUEU3NVJtTUJmVXJERl9pejNQTzNhaWU4bVNSNzViMldla2k1eFZxV2lHT2RyUE5Bb1RTdnhHWVVYblpBTm9KRUNNU05Ua0xjVA?oc=5"
+    },
+    {
       "id": "graph-changelog-SWRlbnRpdHkg",
       "source": "Microsoft Graph Changelog RSS",
       "category": "Microsoft Graph API",
@@ -19917,6 +20139,16 @@
       "summary": "Added the authenticationFeatureTogglePolicy resource. Added the Get operation to the authenticationFeatureTogglePolicy resource. Added the Update operation to the authenticationFeatureTogglePolicy resource. Added the ke…",
       "publishedAt": "2026-11-19T14:38:16.000Z",
       "url": "https://developer.microsoft.com/en-us/graph/changelog/rss"
+    },
+    {
+      "id": "linkedin-ms-pulse-SWduaXRlIDIw",
+      "source": "LinkedIn Microsoft Briefings & Articles",
+      "category": "LinkedIn • Microsoft",
+      "productKey": "linkedin",
+      "title": "Ignite 2026, Day Two: Microsoft Wants to Set the Price of Intelligence - LinkedIn",
+      "summary": "Ignite 2026, Day Two: Microsoft Wants to Set the Price of Intelligence LinkedIn",
+      "publishedAt": "2026-11-18T08:00:00.000Z",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOeGx1ZmUyWlZPMGp4M2JfbHlhaktrNGkwTmVuOUJxcjIxcmJqNm1xbjZxd3NTejVDTUFuT1RteUY0T3ZiZEpiWl9XYTBBdjAtcXRiYWxTb18taXNfdS11MVF2eUFNS2o5c0dtYUhCQ2pLYmxuZVlRSkdQRGRzN3Jfem9TVC02VVh0SGNMSlhSck0zcmwyWmZFSGxsTVZMa3NOUFE?oc=5"
     },
     {
       "id": "graph-changelog-QmFja3VwIGFu",
@@ -19957,6 +20189,26 @@
       "summary": "Explore new Microsoft Copilot experiences and capabilities announced at Microsoft Ignite 2026, including Home, Autopilot, Workspaces, and Code. The post Copilot at Microsoft Ignite: Expanding what’s possible with intell…",
       "publishedAt": "2026-11-17T18:05:00.000Z",
       "url": "https://www.microsoft.com/en-us/copilot/blog/2026/11/17/copilot-at-microsoft-ignite-expanding-whats-possible-with-intelligence-built-for-work/"
+    },
+    {
+      "id": "linkedin-ms-pulse-TWljcm9zb2Z0",
+      "source": "LinkedIn Microsoft Briefings & Articles",
+      "category": "LinkedIn • Microsoft",
+      "productKey": "linkedin",
+      "title": "Microsoft Certifications Have Been Rebuilt for AI: Here's the Partner's Map - LinkedIn",
+      "summary": "Microsoft Certifications Have Been Rebuilt for AI: Here's the Partner's Map LinkedIn",
+      "publishedAt": "2026-11-17T08:00:00.000Z",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQS3JQV0tjMUUzbW8zRGRtd0lja2M3d01fUGNaWW9uY3dpN05MQUdvSEREUWVoLVJGQVpoa3B3aXpIYlpPMUs2MjlONUprM0tpYlBRNlYyWkpNWW9FYWZoTGFjYlc2Z09EZVZuREd3Q3hpWDlpSFYxQnNHaEdNVFRWcXptNWJmMDhOZG1JXzFmVktsc21GS0VBTHdmTHVhUTFJc3VuXzNldw?oc=5"
+    },
+    {
+      "id": "linkedin-ms-pulse-TWljcm9zb2Z0",
+      "source": "LinkedIn Microsoft Briefings & Articles",
+      "category": "LinkedIn • Microsoft",
+      "productKey": "linkedin",
+      "title": "Microsoft at Ignite 2026: Selling the Receipt for AI Work - LinkedIn",
+      "summary": "Microsoft at Ignite 2026: Selling the Receipt for AI Work LinkedIn",
+      "publishedAt": "2026-11-17T08:00:00.000Z",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNcllma1pieFY4VnEySHllN3lwaWRRdGdrUEs0ZDYzRUdOemFPbnp3MjBHWU5rVERBdWtDWUFFWVppdVhUTXV0TnlWU0hfTHlyNmJPaXo2SmZqZWljWnNta1kzdngwSXBXc1VPRTFxYzM3V0xKbG1Xb2NTbU9JRzlfZ21Gem9sNGhPN3VVb1ZNOTg5cUhJNGc2b0tCV0xWVEhUVVE?oc=5"
     },
     {
       "id": "graph-changelog-QXBwbGljYXRp",
@@ -20017,6 +20269,16 @@
       "summary": "This post announces the General Availability (GA) of PowerShell 7.7, the next Standard Term Support (STS) release. The post Announcing PowerShell 7.7 GA Release appeared first on PowerShell Team .",
       "publishedAt": "2026-11-10T21:05:06.000Z",
       "url": "https://devblogs.microsoft.com/powershell/announcing-powershell-7-7/"
+    },
+    {
+      "id": "linkedin-ms-pulse-VG9wIDEwIE1p",
+      "source": "LinkedIn Microsoft Briefings & Articles",
+      "category": "LinkedIn • Microsoft",
+      "productKey": "linkedin",
+      "title": "Top 10 Microsoft Solutions Partners in UAE: A Comprehensive 2026 Guide for Choosing the Right Partner - LinkedIn",
+      "summary": "Top 10 Microsoft Solutions Partners in UAE: A Comprehensive 2026 Guide for Choosing the Right Partner LinkedIn",
+      "publishedAt": "2026-11-06T08:00:00.000Z",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPYlVQZWthWG9ITWt6TWhWSUxWaGtpN1REeXBieEsxNXkzX3phSWtEdFh3WC16amFBd3M4Q3dteDdWcHhjbFd3Vk1pcTlwME5IbVJoWm5JNFg4bmoydE45ZmQyeGhqcWN2V0NsSHo1XzZ1bW01LVJwMjZ2NTVZSmF1eGhBRmlucGlHaUtrTThsNWtTQjlX?oc=5"
     },
     {
       "id": "m365-blog-QnJpbmdpbmcg",
@@ -20240,8 +20502,8 @@
           "Sydney, NSW, AU"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 12.3,
-        "minutesAgo": 738,
+        "hoursAgo": 13.2,
+        "minutesAgo": 790,
         "within24h": true,
         "postedAt": "2026-12-27T16:00:00.000Z",
         "certMatch": [
@@ -20262,8 +20524,8 @@
           "Melbourne, VIC, AU"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 12.3,
-        "minutesAgo": 738,
+        "hoursAgo": 13.2,
+        "minutesAgo": 790,
         "within24h": true,
         "postedAt": "2026-12-27T16:00:00.000Z",
         "certMatch": [
@@ -20284,8 +20546,8 @@
           "Melbourne, VIC, AU"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 12.3,
-        "minutesAgo": 738,
+        "hoursAgo": 13.2,
+        "minutesAgo": 790,
         "within24h": true,
         "postedAt": "2026-12-27T16:00:00.000Z",
         "certMatch": [
@@ -20306,8 +20568,8 @@
           "Melbourne, VIC, AU"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 12.3,
-        "minutesAgo": 738,
+        "hoursAgo": 13.2,
+        "minutesAgo": 790,
         "within24h": true,
         "postedAt": "2026-12-27T16:00:00.000Z",
         "certMatch": [
@@ -20327,8 +20589,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 25.7,
-        "minutesAgo": 1544,
+        "hoursAgo": 26.6,
+        "minutesAgo": 1596,
         "within24h": false,
         "postedAt": "2026-12-27T02:34:13.000Z",
         "certMatch": [
@@ -20348,8 +20610,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 25.7,
-        "minutesAgo": 1544,
+        "hoursAgo": 26.6,
+        "minutesAgo": 1597,
         "within24h": false,
         "postedAt": "2026-12-27T02:33:18.000Z",
         "certMatch": [
@@ -20369,8 +20631,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 25.8,
-        "minutesAgo": 1546,
+        "hoursAgo": 26.6,
+        "minutesAgo": 1598,
         "within24h": false,
         "postedAt": "2026-12-27T02:31:49.000Z",
         "certMatch": [
@@ -20390,8 +20652,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 25.8,
-        "minutesAgo": 1549,
+        "hoursAgo": 26.7,
+        "minutesAgo": 1601,
         "within24h": false,
         "postedAt": "2026-12-27T02:29:08.000Z",
         "certMatch": [
@@ -20411,8 +20673,8 @@
           "Tokyo, Tokyo, JP"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 70.8,
-        "minutesAgo": 4245,
+        "hoursAgo": 71.6,
+        "minutesAgo": 4298,
         "within24h": false,
         "postedAt": "2026-12-25T05:32:27.000Z",
         "certMatch": [
@@ -20432,8 +20694,8 @@
           "US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 80.8,
-        "minutesAgo": 4847,
+        "hoursAgo": 81.7,
+        "minutesAgo": 4899,
         "within24h": false,
         "postedAt": "2026-12-24T19:30:33.000Z",
         "certMatch": [
@@ -20453,8 +20715,8 @@
           "México D.F., CDMX, MX"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 83.3,
-        "minutesAgo": 4998,
+        "hoursAgo": 84.2,
+        "minutesAgo": 5050,
         "within24h": false,
         "postedAt": "2026-12-24T16:59:56.000Z",
         "certMatch": [
@@ -20474,8 +20736,8 @@
           "México D.F., CDMX, MX"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 83.3,
-        "minutesAgo": 4999,
+        "hoursAgo": 84.2,
+        "minutesAgo": 5051,
         "within24h": false,
         "postedAt": "2026-12-24T16:59:12.000Z",
         "certMatch": [
@@ -20496,8 +20758,8 @@
           "México D.F., CDMX, MX"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 83.3,
-        "minutesAgo": 4999,
+        "hoursAgo": 84.2,
+        "minutesAgo": 5052,
         "within24h": false,
         "postedAt": "2026-12-24T16:58:14.000Z",
         "certMatch": [
@@ -20519,8 +20781,8 @@
           "Durban, KZN, ZA"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 89.1,
-        "minutesAgo": 5347,
+        "hoursAgo": 90,
+        "minutesAgo": 5400,
         "within24h": false,
         "postedAt": "2026-12-24T11:10:14.000Z",
         "certMatch": [
@@ -20541,8 +20803,8 @@
           "Cambridge, England, GB"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 89.9,
-        "minutesAgo": 5394,
+        "hoursAgo": 90.8,
+        "minutesAgo": 5447,
         "within24h": false,
         "postedAt": "2026-12-24T10:23:14.000Z",
         "certMatch": [
@@ -20562,8 +20824,8 @@
           "Les Ulis, IDF, FR"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 90.9,
-        "minutesAgo": 5451,
+        "hoursAgo": 91.7,
+        "minutesAgo": 5503,
         "within24h": false,
         "postedAt": "2026-12-24T09:26:36.000Z",
         "certMatch": [
@@ -20583,8 +20845,8 @@
           "Osaka, Osaka, JP"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 91.9,
-        "minutesAgo": 5512,
+        "hoursAgo": 92.7,
+        "minutesAgo": 5564,
         "within24h": false,
         "postedAt": "2026-12-24T08:26:09.000Z",
         "certMatch": [
@@ -20604,8 +20866,8 @@
           "Bengaluru, KA, IN"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 93.5,
-        "minutesAgo": 5607,
+        "hoursAgo": 94.3,
+        "minutesAgo": 5659,
         "within24h": false,
         "postedAt": "2026-12-24T06:50:37.000Z",
         "certMatch": [
@@ -20625,8 +20887,8 @@
           "Hyderabad, TS, IN"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 94.5,
-        "minutesAgo": 5667,
+        "hoursAgo": 95.3,
+        "minutesAgo": 5719,
         "within24h": false,
         "postedAt": "2026-12-24T05:50:33.000Z",
         "certMatch": [
@@ -20646,8 +20908,8 @@
           "Ahmedabad, GJ, IN"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 94.5,
-        "minutesAgo": 5669,
+        "hoursAgo": 95.4,
+        "minutesAgo": 5721,
         "within24h": false,
         "postedAt": "2026-12-24T05:48:53.000Z",
         "certMatch": [
@@ -20668,8 +20930,8 @@
           "Bengaluru, KA, IN"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 94.6,
-        "minutesAgo": 5676,
+        "hoursAgo": 95.5,
+        "minutesAgo": 5728,
         "within24h": false,
         "postedAt": "2026-12-24T05:41:34.000Z",
         "certMatch": [
@@ -20689,8 +20951,8 @@
           "Pune, MH, IN"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 94.6,
-        "minutesAgo": 5679,
+        "hoursAgo": 95.5,
+        "minutesAgo": 5731,
         "within24h": false,
         "postedAt": "2026-12-24T05:39:06.000Z",
         "certMatch": [
@@ -20710,8 +20972,8 @@
           "Hyderabad, TS, IN"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 95.1,
-        "minutesAgo": 5704,
+        "hoursAgo": 95.9,
+        "minutesAgo": 5757,
         "within24h": false,
         "postedAt": "2026-12-24T05:13:23.000Z",
         "certMatch": [
@@ -20731,8 +20993,8 @@
           "Bengaluru, KA, IN"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 95.2,
-        "minutesAgo": 5711,
+        "hoursAgo": 96.1,
+        "minutesAgo": 5763,
         "within24h": false,
         "postedAt": "2026-12-24T05:06:58.000Z",
         "certMatch": [
@@ -20752,8 +21014,8 @@
           "Bengaluru, KA, IN"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 95.2,
-        "minutesAgo": 5714,
+        "hoursAgo": 96.1,
+        "minutesAgo": 5766,
         "within24h": false,
         "postedAt": "2026-12-24T05:03:48.000Z",
         "certMatch": [
@@ -20775,8 +21037,8 @@
           "US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 98.3,
-        "minutesAgo": 5900,
+        "hoursAgo": 99.2,
+        "minutesAgo": 5952,
         "within24h": false,
         "postedAt": "2026-12-24T01:57:30.000Z",
         "certMatch": [
@@ -20796,8 +21058,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 100.7,
-        "minutesAgo": 6041,
+        "hoursAgo": 101.6,
+        "minutesAgo": 6093,
         "within24h": false,
         "postedAt": "2026-12-23T23:36:50.000Z",
         "certMatch": [
@@ -20817,8 +21079,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 101.6,
-        "minutesAgo": 6095,
+        "hoursAgo": 102.4,
+        "minutesAgo": 6147,
         "within24h": false,
         "postedAt": "2026-12-23T22:43:11.000Z",
         "certMatch": [
@@ -20838,8 +21100,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 101.7,
-        "minutesAgo": 6104,
+        "hoursAgo": 102.6,
+        "minutesAgo": 6156,
         "within24h": false,
         "postedAt": "2026-12-23T22:33:49.000Z",
         "certMatch": [
@@ -20862,8 +21124,8 @@
           "New York, NY, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 103.1,
-        "minutesAgo": 6183,
+        "hoursAgo": 103.9,
+        "minutesAgo": 6236,
         "within24h": false,
         "postedAt": "2026-12-23T21:14:27.000Z",
         "certMatch": [
@@ -20886,8 +21148,8 @@
           "New York, NY, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 103.1,
-        "minutesAgo": 6184,
+        "hoursAgo": 103.9,
+        "minutesAgo": 6236,
         "within24h": false,
         "postedAt": "2026-12-23T21:13:33.000Z",
         "certMatch": [
@@ -20908,8 +21170,8 @@
           "US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 104,
-        "minutesAgo": 6242,
+        "hoursAgo": 104.9,
+        "minutesAgo": 6294,
         "within24h": false,
         "postedAt": "2026-12-23T20:15:43.000Z",
         "certMatch": [
@@ -20932,8 +21194,8 @@
           "MD,US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 104.1,
-        "minutesAgo": 6244,
+        "hoursAgo": 104.9,
+        "minutesAgo": 6297,
         "within24h": false,
         "postedAt": "2026-12-23T20:13:14.000Z",
         "certMatch": [
@@ -20953,8 +21215,8 @@
           "US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 104.3,
-        "minutesAgo": 6256,
+        "hoursAgo": 105.1,
+        "minutesAgo": 6309,
         "within24h": false,
         "postedAt": "2026-12-23T20:01:16.000Z",
         "certMatch": [
@@ -20974,8 +21236,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 104.9,
-        "minutesAgo": 6292,
+        "hoursAgo": 105.7,
+        "minutesAgo": 6344,
         "within24h": false,
         "postedAt": "2026-12-23T19:26:02.000Z",
         "certMatch": [
@@ -20995,8 +21257,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 104.9,
-        "minutesAgo": 6295,
+        "hoursAgo": 105.8,
+        "minutesAgo": 6347,
         "within24h": false,
         "postedAt": "2026-12-23T19:22:36.000Z",
         "certMatch": [
@@ -21017,8 +21279,8 @@
           "Mountain View, CA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 105.3,
-        "minutesAgo": 6316,
+        "hoursAgo": 106.1,
+        "minutesAgo": 6368,
         "within24h": false,
         "postedAt": "2026-12-23T19:01:47.000Z",
         "certMatch": [
@@ -21038,8 +21300,8 @@
           "Bengaluru, KA, IN"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 105.8,
-        "minutesAgo": 6348,
+        "hoursAgo": 106.7,
+        "minutesAgo": 6400,
         "within24h": false,
         "postedAt": "2026-12-23T18:30:00.000Z",
         "certMatch": [
@@ -21059,8 +21321,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 106.2,
-        "minutesAgo": 6371,
+        "hoursAgo": 107.1,
+        "minutesAgo": 6423,
         "within24h": false,
         "postedAt": "2026-12-23T18:06:58.000Z",
         "certMatch": [
@@ -21080,8 +21342,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 106.3,
-        "minutesAgo": 6376,
+        "hoursAgo": 107.1,
+        "minutesAgo": 6429,
         "within24h": false,
         "postedAt": "2026-12-23T18:01:21.000Z",
         "certMatch": [
@@ -21103,8 +21365,8 @@
           "Mountain View, CA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 106.4,
-        "minutesAgo": 6382,
+        "hoursAgo": 107.2,
+        "minutesAgo": 6434,
         "within24h": false,
         "postedAt": "2026-12-23T17:55:31.000Z",
         "certMatch": [
@@ -21125,8 +21387,8 @@
           "Mountain View, CA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 106.4,
-        "minutesAgo": 6382,
+        "hoursAgo": 107.2,
+        "minutesAgo": 6435,
         "within24h": false,
         "postedAt": "2026-12-23T17:55:16.000Z",
         "certMatch": [
@@ -21146,8 +21408,8 @@
           "São Paulo, SP, BR"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 106.4,
-        "minutesAgo": 6384,
+        "hoursAgo": 107.3,
+        "minutesAgo": 6436,
         "within24h": false,
         "postedAt": "2026-12-23T17:53:55.000Z",
         "certMatch": [
@@ -21167,8 +21429,8 @@
           "Dublin, D, IE"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 106.5,
-        "minutesAgo": 6389,
+        "hoursAgo": 107.4,
+        "minutesAgo": 6441,
         "within24h": false,
         "postedAt": "2026-12-23T17:48:58.000Z",
         "certMatch": [
@@ -21188,8 +21450,8 @@
           "US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 106.5,
-        "minutesAgo": 6389,
+        "hoursAgo": 107.4,
+        "minutesAgo": 6442,
         "within24h": false,
         "postedAt": "2026-12-23T17:48:18.000Z",
         "certMatch": [
@@ -21210,8 +21472,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 106.8,
-        "minutesAgo": 6407,
+        "hoursAgo": 107.6,
+        "minutesAgo": 6459,
         "within24h": false,
         "postedAt": "2026-12-23T17:31:03.000Z",
         "certMatch": [
@@ -21237,8 +21499,8 @@
           "Austin, TX, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 107.1,
-        "minutesAgo": 6428,
+        "hoursAgo": 108,
+        "minutesAgo": 6480,
         "within24h": false,
         "postedAt": "2026-12-23T17:09:52.000Z",
         "certMatch": [
@@ -21261,8 +21523,8 @@
           "New York, NY, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 107.2,
-        "minutesAgo": 6432,
+        "hoursAgo": 108.1,
+        "minutesAgo": 6484,
         "within24h": false,
         "postedAt": "2026-12-23T17:05:57.000Z",
         "certMatch": [
@@ -21283,8 +21545,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 107.3,
-        "minutesAgo": 6436,
+        "hoursAgo": 108.1,
+        "minutesAgo": 6488,
         "within24h": false,
         "postedAt": "2026-12-23T17:02:01.000Z",
         "certMatch": [
@@ -21304,8 +21566,8 @@
           "CA"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 107.3,
-        "minutesAgo": 6439,
+        "hoursAgo": 108.2,
+        "minutesAgo": 6491,
         "within24h": false,
         "postedAt": "2026-12-23T16:58:37.000Z",
         "certMatch": [
@@ -21325,8 +21587,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 107.5,
-        "minutesAgo": 6453,
+        "hoursAgo": 108.4,
+        "minutesAgo": 6505,
         "within24h": false,
         "postedAt": "2026-12-23T16:45:07.000Z",
         "certMatch": [
@@ -21346,8 +21608,8 @@
           "México D.F., CDMX, MX"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 107.9,
-        "minutesAgo": 6476,
+        "hoursAgo": 108.8,
+        "minutesAgo": 6528,
         "within24h": false,
         "postedAt": "2026-12-23T16:21:58.000Z",
         "certMatch": [
@@ -21367,8 +21629,8 @@
           "México D.F., CDMX, MX"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 108,
-        "minutesAgo": 6480,
+        "hoursAgo": 108.9,
+        "minutesAgo": 6532,
         "within24h": false,
         "postedAt": "2026-12-23T16:17:29.000Z",
         "certMatch": [
@@ -21388,8 +21650,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 108,
-        "minutesAgo": 6482,
+        "hoursAgo": 108.9,
+        "minutesAgo": 6535,
         "within24h": false,
         "postedAt": "2026-12-23T16:15:28.000Z",
         "certMatch": [
@@ -21409,8 +21671,8 @@
           "Busan, Busan, KR"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 108.3,
-        "minutesAgo": 6498,
+        "hoursAgo": 109.2,
+        "minutesAgo": 6550,
         "within24h": false,
         "postedAt": "2026-12-23T16:00:00.000Z",
         "certMatch": [
@@ -21430,8 +21692,8 @@
           "US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 108.3,
-        "minutesAgo": 6499,
+        "hoursAgo": 109.2,
+        "minutesAgo": 6551,
         "within24h": false,
         "postedAt": "2026-12-23T15:58:33.000Z",
         "certMatch": [
@@ -21452,8 +21714,8 @@
           "ES"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 108.8,
-        "minutesAgo": 6529,
+        "hoursAgo": 109.7,
+        "minutesAgo": 6582,
         "within24h": false,
         "postedAt": "2026-12-23T15:28:18.000Z",
         "certMatch": [
@@ -21473,8 +21735,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 109.1,
-        "minutesAgo": 6546,
+        "hoursAgo": 110,
+        "minutesAgo": 6599,
         "within24h": false,
         "postedAt": "2026-12-23T15:11:15.000Z",
         "certMatch": [
@@ -21494,8 +21756,8 @@
           "Paris, IDF, FR"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 109.2,
-        "minutesAgo": 6551,
+        "hoursAgo": 110.1,
+        "minutesAgo": 6603,
         "within24h": false,
         "postedAt": "2026-12-23T15:06:58.000Z",
         "certMatch": [
@@ -21516,8 +21778,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 109.4,
-        "minutesAgo": 6565,
+        "hoursAgo": 110.3,
+        "minutesAgo": 6618,
         "within24h": false,
         "postedAt": "2026-12-23T14:52:20.000Z",
         "certMatch": [
@@ -21530,6 +21792,6 @@
       }
     ],
     "last24hCount": 4,
-    "totalMicrosoftOpenings": 1888
+    "totalMicrosoftOpenings": 1885
   }
 }

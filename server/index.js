@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getSnapshotOrSeed, runAutopilotSync } from './crawler.js';
 import {
+  answerMicrosoftChatQuery,
   generateBandwidthPayloadBuffer,
   inspectClientAndPublicIp,
   inspectDomainDns,
@@ -278,6 +279,16 @@ app.post('/api/tools/bandwidth-sample', express.raw({ type: '*/*', limit: '4mb' 
   const receivedBytes = Buffer.isBuffer(req.body) ? req.body.byteLength : 0;
   res.setHeader('Cache-Control', 'no-store');
   res.json({ ok: true, receivedBytes, ts: Date.now() });
+});
+
+app.post('/api/chat', async (req, res) => {
+  try {
+    const snap = await getSnapshotOrSeed();
+    const reply = answerMicrosoftChatQuery(req.body?.query || '', snap);
+    res.json(reply);
+  } catch (err) {
+    res.status(500).json({ ok: false, error: err.message });
+  }
 });
 
 if (fs.existsSync(DIST_DIR)) {

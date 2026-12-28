@@ -1,5 +1,6 @@
 import { getSnapshotOrSeed, runAutopilotSync } from '../server/crawler.js';
 import {
+  answerMicrosoftChatQuery,
   generateBandwidthPayloadBuffer,
   inspectClientAndPublicIp,
   inspectDomainDns,
@@ -111,6 +112,19 @@ export default async function handler(req, res) {
     if (req.method === 'POST' && url.includes('/autopilot/sync')) {
       const snap = await runAutopilotSync('vercel-manual-sync');
       return res.status(200).json(snap);
+    }
+
+    if (req.method === 'POST' && url.includes('/api/chat')) {
+      const chunks = [];
+      for await (const chunk of req) chunks.push(chunk);
+      let body = {};
+      try {
+        body = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}');
+      } catch {
+        body = {};
+      }
+      const snap = await getSnapshotOrSeed();
+      return res.status(200).json(answerMicrosoftChatQuery(body.query || '', snap));
     }
 
     if (url.includes('/cron')) {

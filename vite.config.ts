@@ -15,12 +15,14 @@ export default defineConfig({
   },
   build: {
     outDir: 'dist',
+    chunkSizeWarningLimit: 550,
     rollupOptions: {
       output: {
         manualChunks: {
           three: ['three'],
           react: ['react', 'react-dom'],
           icons: ['lucide-react'],
+          curriculum: ['./src/data/academy3d.ts'],
         },
       },
     },

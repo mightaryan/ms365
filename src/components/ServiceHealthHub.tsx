@@ -100,15 +100,20 @@ export function ServiceHealthHub({ items, strings }: ServiceHealthHubProps) {
   const [filter, setFilter] = useState<'all' | 'incident' | 'advisory' | 'degradation'>('all');
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [errQuery, setErrQuery] = useState<string>('');
+  const [errProductFilter, setErrProductFilter] = useState<string>('All');
   const [selectedTriageId, setSelectedTriageId] = useState<string>(TRIAGE_FLOWS[0].id);
 
   const filtered = items.filter((item) => (filter === 'all' ? true : item.kind === filter));
   const activeTriage = TRIAGE_FLOWS.find((t) => t.id === selectedTriageId) || TRIAGE_FLOWS[0];
-  const filteredErrors = MS_ERROR_CODES.filter((e) =>
-    !errQuery.trim()
+  const errGroups = ['All', 'Entra ID', 'Intune', 'Exchange', 'Teams', 'Windows', 'Azure'];
+  const filteredErrors = MS_ERROR_CODES.filter((e) => {
+    if (errProductFilter !== 'All' && !`${e.product} ${e.title}`.toLowerCase().includes(errProductFilter.toLowerCase())) {
+      return false;
+    }
+    return !errQuery.trim()
       ? true
-      : `${e.code} ${e.product} ${e.title} ${e.plainMeaning}`.toLowerCase().includes(errQuery.trim().toLowerCase())
-  );
+      : `${e.code} ${e.product} ${e.title} ${e.plainMeaning}`.toLowerCase().includes(errQuery.trim().toLowerCase());
+  });
 
   const counts = {
     all: items.length,
@@ -348,10 +353,10 @@ export function ServiceHealthHub({ items, strings }: ServiceHealthHubProps) {
             </div>
             <div>
               <h2 className="font-display text-xl font-extrabold text-[var(--text-primary)]">
-                Microsoft Error Code &amp; Sign-In Troubleshooting Decoder
+                Microsoft Error Code &amp; Sign-In Troubleshooting Decoder ({MS_ERROR_CODES.length}+ Codes)
               </h2>
               <p className="text-xs text-[var(--text-secondary)]">
-                Paste an Entra ID (<code className="font-mono font-semibold text-emerald-700 dark:text-emerald-300">AADSTS</code>), Intune (<code className="font-mono font-semibold text-emerald-700 dark:text-emerald-300">0x8018*</code>), or Exchange bounce (<code className="font-mono font-semibold text-emerald-700 dark:text-emerald-300">550 5.7.1</code>) code for plain-English root cause &amp; fix.
+                Paste an Entra ID (<code className="font-mono font-semibold text-emerald-700 dark:text-emerald-300">AADSTS</code>), Intune (<code className="font-mono font-semibold text-emerald-700 dark:text-emerald-300">0x8018*</code> / <code className="font-mono font-semibold text-emerald-700 dark:text-emerald-300">0x87D1*</code>), Teams/OneDrive (<code className="font-mono font-semibold text-emerald-700 dark:text-emerald-300">CAA2000B</code>), or Exchange (<code className="font-mono font-semibold text-emerald-700 dark:text-emerald-300">550 5.7.*</code>) code.
               </p>
             </div>
           </div>
@@ -366,6 +371,21 @@ export function ServiceHealthHub({ items, strings }: ServiceHealthHubProps) {
               className="w-full rounded-2xl border border-emerald-500/25 bg-white/75 dark:bg-emerald-950/50 pl-10 pr-4 py-2 text-xs font-mono text-[var(--text-primary)]"
             />
           </div>
+        </div>
+
+        <div className="skeuo-well clay-rail rounded-2xl p-1.5 flex items-center gap-1.5 overflow-x-auto">
+          {errGroups.map((grp) => (
+            <button
+              key={grp}
+              type="button"
+              onClick={() => setErrProductFilter(grp)}
+              className={`shrink-0 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-bold cursor-pointer transition ${
+                errProductFilter === grp ? 'sky-pill-btn' : 'text-[var(--text-secondary)]'
+              }`}
+            >
+              {grp}
+            </button>
+          ))}
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4">

@@ -831,3 +831,132 @@ export function generateBandwidthPayloadBuffer(kbRaw = 512) {
   }
   return buf;
 }
+
+export function answerMicrosoftChatQuery(rawQuery = '', snapshot = {}) {
+  const q = String(rawQuery || '').trim();
+  const ql = q.toLowerCase();
+  if (!ql) {
+    return {
+      ok: true,
+      intent: 'greeting',
+      summary:
+        'Ask me any Microsoft 365, Azure, Entra ID, Intune, Teams, Copilot, error code (`AADSTS*`, `0x8018*`, `550*`), certification roadmap, network bandwidth, or LinkedIn news question.',
+      recommendedSection: 'overview',
+      matches: [],
+      commands: [],
+    };
+  }
+
+  const tokens = ql.split(/[^a-z0-9.\-_]+/).filter((t) => t.length >= 2);
+  const scoreText = (txt = '') => {
+    const lower = txt.toLowerCase();
+    return tokens.reduce((acc, tok) => acc + (lower.includes(tok) ? 1 : 0), 0);
+  };
+
+  // Match live snapshot records
+  const healthHits = (snapshot.health || [])
+    .map((h) => ({ item: h, s: scoreText(`${h.service} ${h.title} ${h.simpleExplanation} ${h.id}`) }))
+    .filter((x) => x.s > 0 || /outage|incident|health|down|eta|status|degrad/i.test(ql))
+    .sort((a, b) => b.s - a.s)
+    .slice(0, 3);
+
+  const deprecationHits = (snapshot.deprecations || [])
+    .map((d) => ({ item: d, s: scoreText(`${d.title} ${d.deprecatedCommand} ${d.replacementCommand} ${d.category}`) }))
+    .filter((x) => x.s > 0 || /deprecat|retir|msol|azuread|basic auth|webhook/i.test(ql))
+    .sort((a, b) => b.s - a.s)
+    .slice(0, 2);
+
+  const newsHits = (snapshot.news || [])
+    .map((n) => ({ item: n, s: scoreText(`${n.title} ${n.summary} ${n.category} ${n.source}`) }))
+    .filter((x) => x.s > 0 || /news|linkedin|copilot|blog/i.test(ql))
+    .sort((a, b) => b.s - a.s)
+    .slice(0, 4);
+
+  const articleHits = (snapshot.tenantArticles || snapshot.learn?.articles || [])
+    .map((a) => ({ item: a, s: scoreText(`${a.title} ${a.summary} ${a.category || ''} ${(a.products || []).join(' ')}`) }))
+    .filter((x) => x.s > 0)
+    .sort((a, b) => b.s - a.s)
+    .slice(0, 4);
+
+  const jobHits = (snapshot.jobs?.items || [])
+    .map((j) => ({ item: j, s: scoreText(`${j.title} ${j.department} ${j.location} ${(j.certMatch || []).join(' ')}`) }))
+    .filter((x) => x.s > 0 || /job|career|hiring|openings/i.test(ql))
+    .sort((a, b) => b.s - a.s)
+    .slice(0, 3);
+
+  const serviceHits = MS_APP_SERVICE_SPECS.map((app) => ({
+    item: app,
+    s: scoreText(`${app.name} ${app.suiteRole} ${(app.staticDomains || []).join(' ')} ${app.improveAdvice}`),
+  }))
+    .filter((x) => x.s > 0 || /bandwidth|network|port|domain|firewall|proxy|ssl|mbps|udp/i.test(ql))
+    .sort((a, b) => b.s - a.s)
+    .slice(0, 3);
+
+  let recommendedSection = 'overview';
+  if (/aadsts|0x8|550 |451 |554 |caa2|outage|incident|degrad|health|eta/i.test(ql)) recommendedSection = 'health';
+  else if (/bandwidth|network|port|domain|firewall|ssl|tenant id|myip|jwt|safelink|rbac|cidr/i.test(ql)) recommendedSection = 'tools';
+  else if (/cert|az-|ms-|sc-|ai-|dp-|pl-|academy|3d|study|exam|sla|practice/i.test(ql)) recommendedSection = 'academy';
+  else if (/tenant|dns|spf|dkim|dmarc|setup|wizard|hardening|onboard/i.test(ql)) recommendedSection = 'tenant';
+  else if (/deprecat|retir|msol|azuread|roadmap|guideline/i.test(ql)) recommendedSection = 'roadmap';
+  else if (/linkedin|news|blog|update/i.test(ql)) recommendedSection = 'news';
+  else if (/laptop|surface|license|e3|e5|price|store|seat/i.test(ql)) recommendedSection = 'store';
+  else if (/job|career|hiring|opening/i.test(ql)) recommendedSection = 'jobs';
+
+  const matches = [
+    ...healthHits.map(({ item }) => ({
+      type: 'Service Health',
+      title: `${item.id}: ${item.service} — ${item.title}`,
+      detail: `${item.simpleExplanation} (ETA: ${item.etaNextUpdate})`,
+      section: 'health',
+      url: item.url,
+    })),
+    ...serviceHits.map(({ item }) => ({
+      type: 'Network & Learn Bandwidth',
+      title: `${item.name} (${item.learnSpec.minMbps}–${item.learnSpec.recommendedMbps} Mbps/user, <${item.learnSpec.maxLatencyMs}ms)`,
+      detail: `${item.learnSpec.bandwidthBreakdown} • Domains: ${item.staticDomains.slice(0, 4).join(', ')} • ${item.improveAdvice}`,
+      section: 'tools',
+      url: item.learnSpec.learnDocUrl,
+    })),
+    ...deprecationHits.map(({ item }) => ({
+      type: 'Deprecated CLI Migration',
+      title: item.title,
+      detail: `${item.simpleExplanation} Replace with: ${item.replacementCommand}`,
+      section: 'roadmap',
+      url: item.learnUrl,
+    })),
+    ...articleHits.map(({ item }) => ({
+      type: 'Microsoft Learn Guide',
+      title: item.title,
+      detail: item.summary,
+      section: 'tenant',
+      url: item.url,
+    })),
+    ...newsHits.map(({ item }) => ({
+      type: item.category || 'Microsoft News',
+      title: item.title,
+      detail: `${item.source}: ${item.summary}`,
+      section: 'news',
+      url: item.url,
+    })),
+    ...jobHits.map(({ item }) => ({
+      type: '24h Microsoft Job',
+      title: `${item.title} (${item.location})`,
+      detail: `${item.department} • ${item.workMode} • ${item.hoursAgo < 1 ? `${item.minutesAgo}m ago` : `${item.hoursAgo}h ago`}`,
+      section: 'jobs',
+      url: item.url,
+    })),
+  ].slice(0, 6);
+
+  const commands = [
+    ...healthHits.map((h) => h.item.diagnosticCmd).filter(Boolean),
+    ...deprecationHits.map((d) => d.item.replacementCommand).filter(Boolean),
+  ].slice(0, 2);
+
+  return {
+    ok: true,
+    recommendedSection,
+    matches,
+    commands,
+    checkedAt: new Date().toISOString(),
+  };
+}

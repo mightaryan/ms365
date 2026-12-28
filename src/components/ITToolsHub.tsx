@@ -3,6 +3,7 @@ import {
   Activity,
   AlertTriangle,
   Ban,
+  CalendarClock,
   Check,
   CheckCircle2,
   Copy,
@@ -11,7 +12,10 @@ import {
   Fingerprint,
   Gauge,
   Globe,
+  Key,
   KeyRound,
+  Layers,
+  Link2,
   Lock,
   Network,
   RefreshCw,
@@ -25,7 +29,7 @@ import {
   Wifi,
   Wrench,
 } from 'lucide-react';
-import { AUTOMATION_VAULT, RBAC_LEAST_PRIVILEGE_MAP } from '../data/msArsenal';
+import { AUTOMATION_VAULT, LICENSE_MATRIX, RBAC_LEAST_PRIVILEGE_MAP } from '../data/msArsenal';
 import type { UIStrings } from '../i18n/translations';
 import { MsProductLogo, type MsProductKey } from './MicrosoftLogos';
 
@@ -193,8 +197,28 @@ function randomPassphrase(len = 28) {
 
 export function ITToolsHub({ strings }: { strings: UIStrings }) {
   const [activeTool, setActiveTool] = useState<
-    'tenantid' | 'myip' | 'network' | 'dns' | 'jwt' | 'vault' | 'rbac' | 'utilities'
+    | 'tenantid'
+    | 'myip'
+    | 'network'
+    | 'dns'
+    | 'jwt'
+    | 'safelinks'
+    | 'permissions'
+    | 'licensing'
+    | 'lifecycle'
+    | 'vault'
+    | 'rbac'
+    | 'utilities'
   >('tenantid');
+  const [safeLinkInput, setSafeLinkInput] = useState(
+    'https://nam12.safelinks.protection.outlook.com/?url=https%3A%2F%2Flearn.microsoft.com%2Fen-us%2Fentra%2Fidentity%2Fconditional-access%2F&data=05%7C02%7Cadmin%40ms365.help%7C&sdata=demo&reserved=0'
+  );
+  const [mailHeaderInput, setMailHeaderInput] = useState(
+    'Authentication-Results: spf=pass (sender IP is 40.107.22.51) smtp.mailfrom=microsoft.com; dkim=pass (signature was verified) header.d=microsoft.com; dmarc=pass action=none header.from=microsoft.com; compauth=pass reason=100\nX-Forefront-Antispam-Report: CIP:40.107.22.51;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;BCL:0;'
+  );
+  const [selectedGraphGoals, setSelectedGraphGoals] = useState<string[]>(['read-users', 'audit-signin']);
+  const [licenseNeeds, setLicenseNeeds] = useState<string[]>(['intune', 'ca', 'defender']);
+  const [lifecycleQuery, setLifecycleQuery] = useState('');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [vaultCategory, setVaultCategory] = useState<string>('All');
   const [vaultQuery, setVaultQuery] = useState<string>('');
@@ -452,6 +476,10 @@ export function ITToolsHub({ strings }: { strings: UIStrings }) {
     { id: 'network', label: 'M365 Network & Apps', sub: 'Bandwidth, Access & Domains', icon: Network },
     { id: 'dns', label: 'Live MX / SPF / DKIM', sub: 'Mail Health Audit', icon: Server },
     { id: 'jwt', label: 'Entra JWT Decoder', sub: 'Local Claims Reader', icon: KeyRound },
+    { id: 'safelinks', label: 'SafeLinks & Header', sub: 'URL + EOP SPF/SCL Parser', icon: Link2 },
+    { id: 'permissions', label: 'Graph Scope Builder', sub: 'Least-Privilege + CA JSON', icon: Key },
+    { id: 'licensing', label: 'M365 License Advisor', sub: 'SKU Matcher & Quotas', icon: Layers },
+    { id: 'lifecycle', label: 'Microsoft EOS Dates', sub: 'Win 11 / Server / M365 EOL', icon: CalendarClock },
     { id: 'vault', label: 'Scripts, KQL & Copilot', sub: '17 Ready Recipes', icon: Terminal },
     { id: 'rbac', label: 'Least-Privilege RBAC', sub: 'Zero Trust Role Guide', icon: ShieldCheck },
     { id: 'utilities', label: 'CIDR, GUID & Portals', sub: 'Subnet & Admin Links', icon: Wrench },
@@ -1767,6 +1795,370 @@ export function ITToolsHub({ strings }: { strings: UIStrings }) {
           </div>
         </div>
       )}
+
+      {/* TOOL 9: SAFELINKS UNWRAPPER & EXCHANGE HEADER PARSER */}
+      {activeTool === 'safelinks' && (() => {
+        let decodedUrl = '';
+        let safeHost = '';
+        try {
+          const parsed = new URL(safeLinkInput.trim());
+          const rawTarget = parsed.searchParams.get('url');
+          decodedUrl = rawTarget ? decodeURIComponent(rawTarget) : parsed.href;
+          safeHost = new URL(decodedUrl).hostname;
+        } catch {
+          decodedUrl = 'Paste a full https://*.safelinks.protection.outlook.com/?url=... link above to unwrap.';
+        }
+
+        const spfMatch = mailHeaderInput.match(/spf=(\w+)/i)?.[1] || 'not found';
+        const dkimMatch = mailHeaderInput.match(/dkim=(\w+)/i)?.[1] || 'not found';
+        const dmarcMatch = mailHeaderInput.match(/dmarc=(\w+)/i)?.[1] || 'not found';
+        const compAuth = mailHeaderInput.match(/compauth=(\w+)/i)?.[1] || 'not found';
+        const sclMatch = mailHeaderInput.match(/SCL:(-?\d+)/i)?.[1] || 'N/A';
+        const bclMatch = mailHeaderInput.match(/BCL:(\d+)/i)?.[1] || 'N/A';
+
+        return (
+          <section className="glass-card rounded-3xl p-5 sm:p-8 space-y-5">
+            <div className="flex items-center gap-3">
+              <MsProductLogo product="outlook" size={34} />
+              <div>
+                <h2 className="font-display text-lg sm:text-xl font-extrabold text-[var(--text-primary)]">
+                  Defender SafeLinks Unwrapper &amp; EOP Email Header Analyzer
+                </h2>
+                <p className="text-xs text-[var(--text-secondary)]">
+                  Instantly unwrap wrapped Outlook SafeLinks URLs and inspect SPF, DKIM, DMARC, CompAuth &amp; SCL spam scores locally in your browser.
+                </p>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-xs font-bold text-[var(--text-primary)]">Wrapped Defender SafeLink URL</label>
+              <input
+                type="text"
+                value={safeLinkInput}
+                onChange={(e) => setSafeLinkInput(e.target.value)}
+                className="code-glass w-full rounded-2xl px-4 py-2.5 font-mono text-xs text-[var(--text-primary)]"
+              />
+              <div className="skeuo-well rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+                <div className="min-w-0 flex-1">
+                  <div className="text-[10px] font-bold uppercase text-emerald-700 dark:text-emerald-300">
+                    Unwrapped Destination {safeHost ? `(${safeHost})` : ''}
+                  </div>
+                  <div className="font-mono text-xs text-[var(--text-primary)] break-all">{decodedUrl}</div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => copyVal('safelink', decodedUrl)}
+                  className="mint-pill-btn shrink-0 rounded-xl px-3.5 py-2 text-xs font-bold cursor-pointer"
+                >
+                  {copiedKey === 'safelink' ? strings.copied : 'Copy Target URL'}
+                </button>
+              </div>
+            </div>
+
+            <div className="space-y-3">
+              <label className="text-xs font-bold text-[var(--text-primary)]">
+                Raw Email Authentication-Results / Forefront Header
+              </label>
+              <textarea
+                rows={3}
+                value={mailHeaderInput}
+                onChange={(e) => setMailHeaderInput(e.target.value)}
+                className="code-glass w-full rounded-2xl p-3.5 font-mono text-[11px] text-[var(--text-primary)]"
+              />
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                {[
+                  ['SPF', spfMatch],
+                  ['DKIM', dkimMatch],
+                  ['DMARC', dmarcMatch],
+                  ['CompAuth', compAuth],
+                  ['SCL Score', sclMatch === 'N/A' ? 'N/A' : `SCL ${sclMatch}`],
+                  ['Bulk (BCL)', bclMatch === 'N/A' ? 'N/A' : `BCL ${bclMatch}`],
+                ].map(([label, val]) => {
+                  const good = /pass|scl [01-]|bcl [012]/i.test(`${label} ${val}`);
+                  return (
+                    <div key={label} className="skeuo-well rounded-2xl p-3">
+                      <div className="text-[10px] font-bold uppercase text-[var(--text-muted)]">{label}</div>
+                      <div className={`mt-0.5 font-mono text-sm font-extrabold uppercase ${good ? 'text-emerald-600 dark:text-emerald-300' : 'text-amber-600 dark:text-amber-300'}`}>
+                        {val}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+        );
+      })()}
+
+      {/* TOOL 10: GRAPH SCOPES & CONDITIONAL ACCESS GENERATOR */}
+      {activeTool === 'permissions' && (() => {
+        const GOAL_SCOPES: { id: string; label: string; scope: string; adminConsent: boolean }[] = [
+          { id: 'read-users', label: 'Read Users & Profiles', scope: 'User.Read.All', adminConsent: true },
+          { id: 'audit-signin', label: 'Read Entra Sign-In Logs', scope: 'AuditLog.Read.All', adminConsent: true },
+          { id: 'intune-read', label: 'Audit Intune Managed Devices', scope: 'DeviceManagementManagedDevices.Read.All', adminConsent: true },
+          { id: 'ca-read', label: 'Export Conditional Access Policies', scope: 'Policy.Read.All', adminConsent: true },
+          { id: 'mail-send', label: 'Send Mail as Signed-In User', scope: 'Mail.Send', adminConsent: false },
+          { id: 'sites-sel', label: 'Granular SharePoint Site Access', scope: 'Sites.Selected', adminConsent: true },
+        ];
+        const chosen = GOAL_SCOPES.filter((g) => selectedGraphGoals.includes(g.id));
+        const scopesStr = (chosen.length ? chosen : [GOAL_SCOPES[0]]).map((c) => `"${c.scope}"`).join(',');
+        const mgCmd = `Connect-MgGraph -Scopes ${scopesStr} -NoWelcome`;
+        const caJson = JSON.stringify(
+          {
+            displayName: 'ms365-help Zero Trust MFA Baseline',
+            state: 'enabledForReportingButNotYetEnabled',
+            conditions: {
+              users: { includeUsers: ['All'], excludeUsers: ['<BreakGlass-ObjectId-1>', '<BreakGlass-ObjectId-2>'] },
+              applications: { includeApplications: ['All'] },
+              clientAppTypes: ['browser', 'mobileAppsAndDesktopClients'],
+            },
+            grantControls: { operator: 'OR', builtInControls: ['mfa', 'compliantDevice'] },
+          },
+          null,
+          2
+        );
+
+        return (
+          <section className="glass-card rounded-3xl p-5 sm:p-8 space-y-5">
+            <div className="flex items-center gap-3">
+              <MsProductLogo product="graph" size={34} />
+              <div>
+                <h2 className="font-display text-lg sm:text-xl font-extrabold text-[var(--text-primary)]">
+                  Microsoft Graph Scope &amp; Conditional Access Baseline Generator
+                </h2>
+                <p className="text-xs text-[var(--text-secondary)]">
+                  Pick exact tasks to generate least-privilege Connect-MgGraph OAuth scopes plus a break-glass safe Conditional Access JSON template.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {GOAL_SCOPES.map((g) => {
+                const active = selectedGraphGoals.includes(g.id);
+                return (
+                  <button
+                    key={g.id}
+                    type="button"
+                    onClick={() =>
+                      setSelectedGraphGoals((prev) =>
+                        prev.includes(g.id) ? prev.filter((x) => x !== g.id) : [...prev, g.id]
+                      )
+                    }
+                    className={`rounded-2xl px-3.5 py-2 text-xs font-bold cursor-pointer transition ${
+                      active ? 'sky-pill-btn' : 'skeuo-well text-[var(--text-primary)]'
+                    }`}
+                  >
+                    {g.label} ({g.scope})
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div className="code-glass rounded-2xl p-4 space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-bold uppercase text-emerald-700 dark:text-emerald-300">
+                    Generated PowerShell Graph Connect
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => copyVal('mgcmd', mgCmd)}
+                    className="mint-pill-btn rounded-lg px-2.5 py-1 text-[10px] font-bold cursor-pointer"
+                  >
+                    {copiedKey === 'mgcmd' ? strings.copied : 'Copy'}
+                  </button>
+                </div>
+                <pre className="font-mono text-xs text-[var(--text-primary)] whitespace-pre-wrap break-words">{mgCmd}</pre>
+                <div className="text-[11px] text-[var(--text-muted)]">
+                  Admin Consent Required: {chosen.some((c) => c.adminConsent) ? 'Yes (Global/Cloud App Admin)' : 'User Consent Sufficient'}
+                </div>
+              </div>
+
+              <div className="code-glass rounded-2xl p-4 space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-bold uppercase text-amber-700 dark:text-amber-300">
+                    Report-Only Conditional Access JSON
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => copyVal('cajson', caJson)}
+                    className="gold-pill-btn rounded-lg px-2.5 py-1 text-[10px] font-bold cursor-pointer"
+                  >
+                    {copiedKey === 'cajson' ? strings.copied : 'Copy JSON'}
+                  </button>
+                </div>
+                <pre className="font-mono text-[10px] text-[var(--text-primary)] overflow-x-auto max-h-48">{caJson}</pre>
+              </div>
+            </div>
+          </section>
+        );
+      })()}
+
+      {/* TOOL 11: M365 LICENSE MATCHER & QUOTA MATRIX */}
+      {activeTool === 'licensing' && (() => {
+        const needsP2 = licenseNeeds.includes('p2') || licenseNeeds.includes('purview-auto') || licenseNeeds.includes('teams-phone');
+        const needsE3 = licenseNeeds.includes('100gb') || licenseNeeds.includes('over300');
+        const recommendedPlan = needsP2
+          ? { name: 'Microsoft 365 E5', price: '$57 / user / mo', badge: 'gold-accent-badge', why: 'Includes Entra ID P2 (Risk & PIM), Defender Plan 2 XDR, Auto-Labeling Purview & Full Teams Phone.' }
+          : needsE3
+          ? { name: 'Microsoft 365 E3', price: '$36 / user / mo', badge: 'sky-accent-badge', why: 'Supports >300 seats, 100 GB Exchange mailboxes, Unlimited Archive & Enterprise DLP.' }
+          : licenseNeeds.length > 0
+          ? { name: 'Microsoft 365 Business Premium', price: '$22 / user / mo', badge: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300', why: 'Best value for <=300 seats: bundles Intune MDM, Conditional Access P1 & Defender for Business.' }
+          : { name: 'Microsoft 365 Business Standard', price: '$12.50 / user / mo', badge: 'sky-accent-badge', why: 'Desktop Office apps + Teams + 50 GB Exchange + 1 TB OneDrive for SMBs.' };
+
+        return (
+          <section className="glass-card rounded-3xl p-5 sm:p-8 space-y-5">
+            <div className="flex items-center gap-3">
+              <MsProductLogo product="m365" size={34} />
+              <div>
+                <h2 className="font-display text-lg sm:text-xl font-extrabold text-[var(--text-primary)]">
+                  Microsoft 365 SKU Matcher &amp; Quota Comparator
+                </h2>
+                <p className="text-xs text-[var(--text-secondary)]">
+                  Select your mandatory tenant features below to compute the lowest-cost compliant Microsoft 365 license SKU.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {[
+                ['intune', 'Intune MDM & Autopilot'],
+                ['ca', 'Conditional Access MFA'],
+                ['defender', 'Defender EDR & SafeLinks'],
+                ['100gb', '100 GB Mailbox + Unlimited Archive'],
+                ['over300', 'More than 300 Total Users'],
+                ['p2', 'Entra ID P2 + PIM Just-in-Time'],
+                ['purview-auto', 'Purview Auto-Labeling'],
+                ['teams-phone', 'Full Teams Phone System'],
+              ].map(([id, label]) => {
+                const active = licenseNeeds.includes(id);
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() =>
+                      setLicenseNeeds((prev) =>
+                        prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+                      )
+                    }
+                    className={`rounded-2xl px-3.5 py-2 text-xs font-bold cursor-pointer transition ${
+                      active ? 'mint-pill-btn' : 'skeuo-well text-[var(--text-primary)]'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="skeuo-well rounded-3xl p-5 flex flex-wrap items-center justify-between gap-4 border-emerald-500/25">
+              <div className="space-y-1">
+                <span className={`inline-block rounded-full px-3 py-0.5 text-[10px] font-extrabold ${recommendedPlan.badge}`}>
+                  Best-Fit Microsoft 365 Plan
+                </span>
+                <div className="font-display text-xl sm:text-2xl font-extrabold text-[var(--text-primary)]">
+                  {recommendedPlan.name}
+                </div>
+                <p className="text-xs text-[var(--text-secondary)]">{recommendedPlan.why}</p>
+              </div>
+              <div className="font-display text-2xl font-extrabold text-emerald-600 dark:text-emerald-300">
+                {recommendedPlan.price}
+              </div>
+            </div>
+
+            <div className="overflow-x-auto skeuo-well rounded-2xl p-2">
+              <table className="w-full text-left text-xs min-w-[680px]">
+                <thead>
+                  <tr className="border-b border-emerald-500/20 text-[10px] font-extrabold uppercase text-[var(--text-muted)]">
+                    <th className="py-2 px-3">Feature</th>
+                    <th className="py-2 px-3">Basic</th>
+                    <th className="py-2 px-3">Standard</th>
+                    <th className="py-2 px-3 text-emerald-600 dark:text-emerald-300">Bus. Prem</th>
+                    <th className="py-2 px-3">E3</th>
+                    <th className="py-2 px-3 text-amber-600 dark:text-amber-300">E5</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {LICENSE_MATRIX.map((row) => (
+                    <tr key={row.feature} className="border-b border-emerald-500/10">
+                      <td className="py-2 px-3 font-bold text-[var(--text-primary)]">{row.feature}</td>
+                      <td className="py-2 px-3 text-[var(--text-secondary)]">{row.basic}</td>
+                      <td className="py-2 px-3 text-[var(--text-secondary)]">{row.standard}</td>
+                      <td className="py-2 px-3 font-bold text-emerald-700 dark:text-emerald-300">{row.premium}</td>
+                      <td className="py-2 px-3 text-[var(--text-secondary)]">{row.e3}</td>
+                      <td className="py-2 px-3 font-bold text-amber-700 dark:text-amber-300">{row.e5}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        );
+      })()}
+
+      {/* TOOL 12: MICROSOFT BUILD LIFECYCLE / END-OF-SUPPORT TRACKER */}
+      {activeTool === 'lifecycle' && (() => {
+        const LIFECYCLE_ITEMS = [
+          { product: 'Windows 11 Enterprise 24H2', logo: 'windows' as const, status: 'Supported (Active)', endDate: 'Oct 12, 2027', action: 'Recommended corporate baseline build (Copilot+ & Wi-Fi 7 ready).' },
+          { product: 'Windows 11 Enterprise 23H2', logo: 'windows' as const, status: 'Active → Migrate 24H2', endDate: 'Nov 10, 2026', action: 'Schedule Windows Update for Business feature rings toward 24H2/25H2.' },
+          { product: 'Windows 10 Enterprise / Pro 22H2', logo: 'windows' as const, status: 'End of Support (ESU Paid Only)', endDate: 'Oct 14, 2025', action: 'Upgrade eligible hardware via Intune Autopilot or enroll in ESU.' },
+          { product: 'Windows Server 2025 LTSC', logo: 'azure' as const, status: 'Mainstream Supported', endDate: 'Nov 14, 2034', action: 'Ideal for Hybrid Arc servers, SMB over QUIC & Delegated Managed Service Accounts.' },
+          { product: 'Windows Server 2016 LTSC', logo: 'azure' as const, status: 'Extended Support Ending Soon', endDate: 'Jan 12, 2027', action: 'In-place upgrade to Server 2022/2025 or lift to Azure with free ESU.' },
+          { product: 'Exchange Server Subscription Edition (SE)', logo: 'exchange' as const, status: 'Modern Lifecycle (Active)', endDate: 'Continuous Servicing', action: 'Mandatory in-place upgrade path from retiring Exchange 2016/2019 for hybrid recipients.' },
+          { product: '.NET 8 LTS / .NET 10 LTS', logo: 'visualstudio' as const, status: 'Long-Term Support', endDate: 'Nov 10, 2026 / Nov 2028', action: 'Upgrade older .NET Core 3.1 / .NET 6 apps immediately in Azure App Service & Functions.' },
+          { product: 'MSOnline & AzureAD PowerShell', logo: 'powershell' as const, status: 'Retired / Deprecated', endDate: 'Migrate Now', action: 'Replace scripts with Microsoft.Graph PowerShell SDK & Managed Identities.' },
+        ].filter((i) =>
+          !lifecycleQuery.trim()
+            ? true
+            : `${i.product} ${i.status} ${i.action}`.toLowerCase().includes(lifecycleQuery.trim().toLowerCase())
+        );
+
+        return (
+          <section className="glass-card rounded-3xl p-5 sm:p-8 space-y-5">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <MsProductLogo product="windows" size={34} />
+                <div>
+                  <h2 className="font-display text-lg sm:text-xl font-extrabold text-[var(--text-primary)]">
+                    Microsoft Windows, Server, Exchange &amp; SDK Lifecycle Tracker
+                  </h2>
+                  <p className="text-xs text-[var(--text-secondary)]">
+                    Check End-of-Support deadlines and recommended Microsoft upgrade paths before compliance audits hit.
+                  </p>
+                </div>
+              </div>
+              <input
+                type="text"
+                value={lifecycleQuery}
+                onChange={(e) => setLifecycleQuery(e.target.value)}
+                placeholder="Filter Windows, Server, .NET, Exchange..."
+                className="skeuo-well w-full md:w-72 rounded-2xl px-4 py-2 text-xs text-[var(--text-primary)]"
+              />
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {LIFECYCLE_ITEMS.map((item) => {
+                const urgent = /ending|retired|end of support/i.test(item.status);
+                return (
+                  <div key={item.product} className="skeuo-well rounded-2xl p-4 space-y-2">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
+                        <MsProductLogo product={item.logo} size={22} />
+                        <div className="font-bold text-sm text-[var(--text-primary)]">{item.product}</div>
+                      </div>
+                      <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold ${urgent ? 'bg-rose-500/15 text-rose-600 dark:text-rose-300' : 'sky-accent-badge'}`}>
+                        {item.endDate}
+                      </span>
+                    </div>
+                    <div className="text-[11px] font-bold text-amber-700 dark:text-amber-300">{item.status}</div>
+                    <p className="text-xs text-[var(--text-secondary)]">{item.action}</p>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })()}
 
       {/* TOOL 7: SCRIPT, KQL & COPILOT PROMPT VAULT */}
       {activeTool === 'vault' && (

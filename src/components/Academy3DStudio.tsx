@@ -5,6 +5,7 @@ import {
   Award,
   BookOpen,
   Box,
+  CalendarClock,
   Check,
   CheckCircle2,
   ChevronLeft,
@@ -15,18 +16,22 @@ import {
   ExternalLink,
   Eye,
   Flame,
+  GraduationCap,
   Layers,
   Play,
   RotateCcw,
   Search,
   ShieldAlert,
   Sparkles,
+  Terminal,
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
 import {
   ACADEMY_3D_LESSONS,
   CERT_BLUEPRINTS,
+  CERT_STUDY_TRACKS,
+  TECH_PRACTICE_DRILLS,
   type Academy3DLesson,
   type LessonNode3D,
 } from '../data/academy3d';
@@ -102,6 +107,44 @@ export function Academy3DStudio({
     correct: 0,
     answered: 0,
   });
+
+  // Hub Section Mode + Tech Practice + 1-Stop Planner state
+  const [academyMode, setAcademyMode] = useState<'certs' | 'practice' | 'planner'>('certs');
+  const [certQuery, setCertQuery] = useState<string>('');
+  const [activeDrillIdx, setActiveDrillIdx] = useState<number>(0);
+  const [drillInput, setDrillInput] = useState<string>(TECH_PRACTICE_DRILLS[0].starterCmd);
+  const [drillVerified, setDrillVerified] = useState<'idle' | 'pass' | 'retry'>('idle');
+  const [drillShowHint, setDrillShowHint] = useState<boolean>(false);
+  const [completedDrills, setCompletedDrills] = useState<string[]>([]);
+  const [selectedPlanTrackId, setSelectedPlanTrackId] = useState<string>(CERT_STUDY_TRACKS[0].id);
+  const [weeklyHours, setWeeklyHours] = useState<number>(10);
+  const [completedMilestones, setCompletedMilestones] = useState<string[]>(() => {
+    try {
+      const saved = localStorage.getItem('ms365_academy_plan_done');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    localStorage.setItem('ms365_academy_plan_done', JSON.stringify(completedMilestones));
+  }, [completedMilestones]);
+
+  const activeDrill = TECH_PRACTICE_DRILLS[activeDrillIdx] || TECH_PRACTICE_DRILLS[0];
+  const activePlanTrack =
+    CERT_STUDY_TRACKS.find((t) => t.id === selectedPlanTrackId) || CERT_STUDY_TRACKS[0];
+  const adjustedWeeks = Math.max(
+    4,
+    Math.round((activePlanTrack.weeksBaseAt10Hrs * 10) / Math.max(3, weeklyHours))
+  );
+  const filteredCerts = CERT_BLUEPRINTS.filter((c) =>
+    !certQuery.trim()
+      ? true
+      : `${c.code} ${c.title} ${c.roleFocus} ${c.level}`
+          .toLowerCase()
+          .includes(certQuery.trim().toLowerCase())
+  );
 
   const examPool = ACADEMY_3D_LESSONS;
   const activeExamLesson = examPool[examIdx % examPool.length];
@@ -957,45 +1000,99 @@ export function Academy3DStudio({
         </div>
       </section>
 
-      {/* Complete 12-Track Certification Roadmap */}
-      <section className="glass-card rounded-[2rem] p-6 sm:p-8 space-y-6">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      {/* 1-Stop Certification Directory, Tech Practice Labs & Study Planner */}
+      <section className="glass-card rounded-[2rem] p-5 sm:p-7 space-y-5">
+        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
           <div>
             <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[var(--text-primary)]">
-              Complete Microsoft Certification Mastery Roadmap (12 Tracks)
+              All Microsoft Certifications ({CERT_BLUEPRINTS.length}), Tech Practice &amp; 1-Stop Planner
             </h2>
             <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
-              Fundamentals (900) → Associate (104 / 102 / 300) → Expert (305 / 102 / 100 / 400). Select any badge to inspect exact prerequisites &amp; study weights.
+              Plan your Microsoft role roadmap, inspect every exam blueprint ({CERT_BLUEPRINTS.length} certs), practice hands-on CLI/KQL scenarios, and pass 3D exam checks in one workspace.
             </p>
+          </div>
+
+          <div className="skeuo-well clay-rail rounded-2xl p-1.5 flex items-center gap-1.5 overflow-x-auto shrink-0 max-w-full">
+            <button
+              type="button"
+              onClick={() => setAcademyMode('certs')}
+              className={`shrink-0 whitespace-nowrap flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold cursor-pointer transition ${
+                academyMode === 'certs' ? 'mint-pill-btn' : 'text-[var(--text-secondary)]'
+              }`}
+            >
+              <GraduationCap className="h-3.5 w-3.5" /> All Certifications ({CERT_BLUEPRINTS.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setAcademyMode('practice')}
+              className={`shrink-0 whitespace-nowrap flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold cursor-pointer transition ${
+                academyMode === 'practice' ? 'sky-pill-btn' : 'text-[var(--text-secondary)]'
+              }`}
+            >
+              <Terminal className="h-3.5 w-3.5" /> Tech Practice ({TECH_PRACTICE_DRILLS.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setAcademyMode('planner')}
+              className={`shrink-0 whitespace-nowrap flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold cursor-pointer transition ${
+                academyMode === 'planner' ? 'gold-pill-btn' : 'text-[var(--text-secondary)]'
+              }`}
+            >
+              <CalendarClock className="h-3.5 w-3.5" /> 1-Stop Study Planner + Exam Sim
+            </button>
           </div>
         </div>
 
-        <div className="skeuo-well clay-rail rounded-2xl p-2 flex items-center gap-1.5 overflow-x-auto">
-          {CERT_BLUEPRINTS.map((c) => {
-            const activeClass =
-              c.level === 'Expert'
-                ? 'gold-pill-btn'
-                : c.level === 'Associate'
-                ? 'violet-pill-btn'
-                : 'sky-pill-btn';
-            return (
-              <button
-                key={c.code}
-                type="button"
-                onClick={() => setSelectedCertCode(c.code)}
-                className={`shrink-0 whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-bold transition cursor-pointer ${
-                  c.code === selectedCertCode
-                    ? activeClass
-                    : 'bg-white/70 dark:bg-emerald-950/45 text-[var(--text-secondary)] hover:border-amber-500/45 border border-emerald-500/15'
-                }`}
-              >
-                {c.code} • {c.level}
-              </button>
-            );
-          })}
-        </div>
+        {academyMode === 'certs' && (
+          <div className="space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="relative w-full sm:w-80">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-emerald-500" />
+                <input
+                  type="text"
+                  value={certQuery}
+                  onChange={(e) => setCertQuery(e.target.value)}
+                  placeholder="Filter certs (AZ-305, Fabric, Sentinel, AI, PL-300)..."
+                  className="w-full rounded-2xl border border-emerald-500/20 bg-white/75 dark:bg-emerald-950/45 pl-9 pr-3.5 py-2 text-xs text-[var(--text-primary)]"
+                />
+              </div>
+              <span className="font-mono text-[11px] font-bold text-[var(--text-muted)]">
+                Showing {filteredCerts.length} / {CERT_BLUEPRINTS.length} Microsoft Certifications
+              </span>
+            </div>
 
-        <div className="rounded-3xl border border-emerald-500/20 bg-white/70 dark:bg-emerald-950/35 p-5 sm:p-6 space-y-5">
+            <div className="skeuo-well clay-rail rounded-2xl p-2 flex items-center gap-1.5 overflow-x-auto">
+              {filteredCerts.map((c) => {
+                const activeClass =
+                  c.level === 'Expert'
+                    ? 'gold-pill-btn'
+                    : c.level === 'Associate'
+                    ? 'violet-pill-btn'
+                    : 'sky-pill-btn';
+                return (
+                  <button
+                    key={c.code}
+                    type="button"
+                    onClick={() => setSelectedCertCode(c.code)}
+                    className={`shrink-0 whitespace-nowrap flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold transition cursor-pointer ${
+                      c.code === selectedCertCode
+                        ? activeClass
+                        : 'bg-white/70 dark:bg-emerald-950/45 text-[var(--text-secondary)] hover:border-amber-500/45 border border-emerald-500/15'
+                    }`}
+                  >
+                    <MsProductLogo product={inferProductLogo(`${c.code} ${c.title} ${c.roleFocus}`)} size={14} />
+                    <span>
+                      {c.code} • {c.level}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {academyMode === 'certs' && (
+          <div className="rounded-3xl border border-emerald-500/20 bg-white/70 dark:bg-emerald-950/35 p-5 sm:p-6 space-y-5">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <span className="rounded-full bg-emerald-500/15 px-3 py-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
@@ -1069,6 +1166,243 @@ export function Academy3DStudio({
             </div>
           </div>
         </div>
+        )}
+
+        {academyMode === 'practice' && (
+          <div className="space-y-5">
+            <div className="skeuo-well clay-rail rounded-2xl p-2 flex items-center gap-2 overflow-x-auto">
+              {TECH_PRACTICE_DRILLS.map((d, idx) => {
+                const done = completedDrills.includes(d.id);
+                return (
+                  <button
+                    key={d.id}
+                    type="button"
+                    onClick={() => {
+                      setActiveDrillIdx(idx);
+                      setDrillInput(d.starterCmd);
+                      setDrillVerified('idle');
+                      setDrillShowHint(false);
+                    }}
+                    className={`shrink-0 whitespace-nowrap flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold cursor-pointer transition ${
+                      idx === activeDrillIdx
+                        ? 'sky-pill-btn'
+                        : 'bg-white/75 dark:bg-emerald-950/50 text-[var(--text-secondary)] border border-emerald-500/15'
+                    }`}
+                  >
+                    <MsProductLogo product={inferProductLogo(d.productKey + ' ' + d.certCode)} size={14} />
+                    <span>{d.certCode} • {d.title.split(' ').slice(0, 3).join(' ')}</span>
+                    {done && <CheckCircle2 className="h-3.5 w-3.5 text-emerald-300" />}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="rounded-3xl border border-sky-500/25 bg-white/75 dark:bg-emerald-950/40 p-5 sm:p-6 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <span className="sky-accent-badge inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 text-[10px] font-extrabold">
+                    Hands-On CLI / PowerShell / KQL Drill ({activeDrillIdx + 1}/{TECH_PRACTICE_DRILLS.length})
+                  </span>
+                  <h3 className="mt-1.5 font-display text-lg font-extrabold text-[var(--text-primary)]">
+                    {activeDrill.title}
+                  </h3>
+                  <p className="text-xs text-[var(--text-secondary)]">{activeDrill.scenario}</p>
+                </div>
+                <span className="rounded-xl bg-emerald-500/15 px-3 py-1.5 font-mono text-xs font-bold text-emerald-700 dark:text-emerald-300">
+                  Solved: {completedDrills.length} / {TECH_PRACTICE_DRILLS.length}
+                </span>
+              </div>
+
+              <div className="rounded-2xl bg-sky-500/10 border border-sky-500/20 p-3.5 text-xs font-semibold text-[var(--text-primary)]">
+                <strong>Mission:</strong> {activeDrill.taskPrompt}
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                  Your Command / Query Input
+                </label>
+                <textarea
+                  rows={3}
+                  value={drillInput}
+                  onChange={(e) => setDrillInput(e.target.value)}
+                  className="code-glass w-full rounded-2xl p-3.5 font-mono text-xs text-[var(--text-primary)] focus:outline-none"
+                />
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const normalized = drillInput.toLowerCase();
+                    const passed = activeDrill.expectedKeywords.every((kw) =>
+                      normalized.includes(kw.toLowerCase())
+                    );
+                    if (passed) {
+                      setDrillVerified('pass');
+                      setCompletedDrills((prev) =>
+                        prev.includes(activeDrill.id) ? prev : [...prev, activeDrill.id]
+                      );
+                    } else {
+                      setDrillVerified('retry');
+                    }
+                  }}
+                  className="mint-pill-btn rounded-xl px-4 py-2 text-xs font-bold cursor-pointer"
+                >
+                  Verify Command
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setDrillShowHint((v) => !v)}
+                  className="sky-pill-btn rounded-xl px-4 py-2 text-xs font-bold cursor-pointer"
+                >
+                  {drillShowHint ? 'Hide Verified Solution' : 'Reveal Verified Solution'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDrillInput(activeDrill.solutionCmd);
+                    setDrillVerified('pass');
+                    setCompletedDrills((prev) =>
+                      prev.includes(activeDrill.id) ? prev : [...prev, activeDrill.id]
+                    );
+                  }}
+                  className="gold-pill-btn rounded-xl px-4 py-2 text-xs font-bold cursor-pointer"
+                >
+                  Auto-Fill &amp; Verify
+                </button>
+              </div>
+
+              {drillVerified === 'pass' && (
+                <div className="rounded-2xl bg-emerald-500/15 border border-emerald-500/30 p-3.5 text-xs text-emerald-800 dark:text-emerald-200 space-y-1">
+                  <div className="font-extrabold">Verified ✓ Production-safe command!</div>
+                  <p>{activeDrill.explanation}</p>
+                </div>
+              )}
+
+              {drillVerified === 'retry' && (
+                <div className="rounded-2xl bg-amber-500/15 border border-amber-500/30 p-3.5 text-xs text-amber-800 dark:text-amber-200">
+                  Missing expected keywords ({activeDrill.expectedKeywords.join(', ')}). Check flags or click Reveal Solution!
+                </div>
+              )}
+
+              {drillShowHint && (
+                <div className="code-glass rounded-2xl p-3.5 space-y-1.5">
+                  <div className="text-[10px] font-bold uppercase text-emerald-700 dark:text-emerald-300">
+                    Official Solution Command
+                  </div>
+                  <pre className="font-mono text-xs text-[var(--text-primary)] whitespace-pre-wrap break-words">
+                    {activeDrill.solutionCmd}
+                  </pre>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {academyMode === 'planner' && (
+          <div className="space-y-5">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center rounded-3xl border border-amber-500/25 bg-white/75 dark:bg-emerald-950/40 p-5">
+              <div className="lg:col-span-8 space-y-2.5">
+                <div className="text-xs font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-300">
+                  Choose Your Microsoft Career Track
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {CERT_STUDY_TRACKS.map((tr) => (
+                    <button
+                      key={tr.id}
+                      type="button"
+                      onClick={() => setSelectedPlanTrackId(tr.id)}
+                      className={`flex items-center gap-2 rounded-2xl px-3.5 py-2 text-xs font-bold cursor-pointer transition ${
+                        tr.id === activePlanTrack.id
+                          ? 'gold-pill-btn'
+                          : 'skeuo-well text-[var(--text-primary)]'
+                      }`}
+                    >
+                      <MsProductLogo product={inferProductLogo(tr.productKey)} size={16} />
+                      <span>{tr.roleTitle}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="lg:col-span-4 skeuo-well rounded-2xl p-4 space-y-2">
+                <div className="flex items-center justify-between text-xs font-bold text-[var(--text-primary)]">
+                  <span>Study Pace ({weeklyHours} hrs/wk)</span>
+                  <span className="font-mono text-emerald-600 dark:text-emerald-300">
+                    ~{adjustedWeeks} Weeks Total
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min={4}
+                  max={25}
+                  step={1}
+                  value={weeklyHours}
+                  onChange={(e) => setWeeklyHours(Number(e.target.value))}
+                  className="w-full accent-amber-500 cursor-pointer"
+                />
+                <div className="text-[11px] text-[var(--text-secondary)]">
+                  Path: <strong>{activePlanTrack.certSequence.join(' → ')}</strong>
+                </div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {activePlanTrack.milestones.map((ms) => (
+                <div key={ms.phase} className="skeuo-well rounded-3xl p-4 sm:p-5 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="sky-accent-badge rounded-full px-2.5 py-0.5 text-[10px] font-extrabold">
+                      {ms.focusCert}
+                    </span>
+                    <span className="text-[11px] font-bold text-[var(--text-muted)]">{ms.phase}</span>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    {ms.actionChecklist.map((task) => {
+                      const key = `${activePlanTrack.id}:${task}`;
+                      const checked = completedMilestones.includes(key);
+                      return (
+                        <label key={key} className="flex items-start gap-2 text-xs text-[var(--text-primary)] cursor-pointer">
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={() =>
+                              setCompletedMilestones((prev) =>
+                                prev.includes(key) ? prev.filter((x) => x !== key) : [...prev, key]
+                              )
+                            }
+                            className="mt-0.5 accent-emerald-500"
+                          />
+                          <span className={checked ? 'line-through opacity-60' : ''}>{task}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {ms.linkedLabIds.map((labId) => {
+                      const lab = ACADEMY_3D_LESSONS.find((l) => l.id === labId);
+                      if (!lab) return null;
+                      return (
+                        <button
+                          key={lab.id}
+                          type="button"
+                          onClick={() => {
+                            setSelectedLessonId(lab.id);
+                            window.scrollTo({ top: 140, behavior: 'smooth' });
+                          }}
+                          className="rounded-xl bg-emerald-500/15 px-2.5 py-1 text-[10px] font-bold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/25 cursor-pointer"
+                        >
+                          Launch 3D Lab: {lab.title.split(' ').slice(0, 3).join(' ')} ↑
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Azure Composite SLA Interactive Calculator */}
         <div className="rounded-3xl border border-emerald-500/20 bg-gradient-to-br from-emerald-500/10 via-white/75 to-sky-500/10 dark:from-emerald-950/55 dark:via-emerald-950/40 dark:to-sky-950/45 p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">

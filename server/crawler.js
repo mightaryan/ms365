@@ -100,16 +100,27 @@ function inferWorkload(text = '') {
 
 function inferProductKey(text = '') {
   const t = text.toLowerCase();
-  if (t.includes('copilot') || t.includes('openai') || t.includes('ai ') || t.includes('agent')) return 'copilot';
+  if (t.includes('linkedin')) return 'linkedin';
+  if (t.includes('copilot')) return 'copilot';
+  if (t.includes('openai') || t.includes('ai foundry')) return 'openai';
+  if (t.includes('fabric') || t.includes('onelake')) return 'fabric';
+  if (t.includes('sentinel')) return 'sentinel';
+  if (t.includes('kubernetes') || t.includes('aks')) return 'aks';
+  if (t.includes('azure arc')) return 'arc';
+  if (t.includes('github')) return 'github';
   if (t.includes('surface')) return 'surface';
   if (t.includes('windows')) return 'windows';
   if (t.includes('teams')) return 'teams';
-  if (t.includes('exchange') || t.includes('outlook')) return 'exchange';
+  if (t.includes('outlook')) return 'outlook';
+  if (t.includes('exchange') || t.includes('mail')) return 'exchange';
   if (t.includes('entra') || t.includes('identity') || t.includes('conditional access')) return 'entra';
   if (t.includes('intune') || t.includes('autopilot')) return 'intune';
-  if (t.includes('sharepoint') || t.includes('onedrive')) return 'sharepoint';
-  if (t.includes('defender') || t.includes('security') || t.includes('sentinel') || t.includes('threat')) return 'defender';
+  if (t.includes('sharepoint')) return 'sharepoint';
+  if (t.includes('onedrive')) return 'onedrive';
+  if (t.includes('defender') || t.includes('security') || t.includes('threat')) return 'defender';
   if (t.includes('purview') || t.includes('compliance')) return 'purview';
+  if (t.includes('power bi')) return 'powerbi';
+  if (t.includes('power automate') || t.includes('power platform') || t.includes('power apps')) return 'powerplatform';
   if (t.includes('powershell')) return 'powershell';
   if (t.includes('graph')) return 'graph';
   if (t.includes('azure')) return 'azure';
@@ -542,6 +553,18 @@ async function crawlMicrosoftNewsAndDeprecations(telemetry) {
       url: 'https://devblogs.microsoft.com/powershell/feed/',
       category: 'PowerShell & CLI',
     },
+    {
+      id: 'linkedin-ms-posts',
+      name: 'LinkedIn Microsoft AI & Azure Posts',
+      url: 'https://news.google.com/rss/search?q=site:linkedin.com/posts+Microsoft+Copilot+Azure+when:30d&hl=en-US&gl=US&ceid=US:en',
+      category: 'LinkedIn • Microsoft',
+    },
+    {
+      id: 'linkedin-ms-pulse',
+      name: 'LinkedIn Microsoft Briefings & Articles',
+      url: 'https://news.google.com/rss/search?q=site:linkedin.com/pulse+Microsoft+Azure+Copilot+when:60d&hl=en-US&gl=US&ceid=US:en',
+      category: 'LinkedIn • Microsoft',
+    },
   ];
 
   const liveNews = [];
@@ -557,7 +580,7 @@ async function crawlMicrosoftNewsAndDeprecations(telemetry) {
         const rssItems = normalizeRssItems(res.text).slice(0, 12);
         for (const it of rssItems) {
           const title = stripHtml(it.title || '');
-          if (!title) continue;
+          if (!title || /^(sign in|log in|join linkedin)/i.test(title)) continue;
           const desc = truncate(it.description || it['content:encoded'] || '', 220);
           const pub = it.pubDate || it.published ? new Date(it.pubDate || it.published).toISOString() : new Date().toISOString();
           const link = typeof it.link === 'string' ? it.link : it.link?.['@_href'] || f.url;
@@ -763,7 +786,7 @@ export async function runAutopilotSync(reason = 'scheduled-hourly') {
 
   const snapshot = {
     meta: {
-      domain: 'MS365.help',
+      domain: 'ms365.help',
       reason,
       lastSyncedAt: new Date().toISOString(),
       startedAt,
@@ -809,7 +832,7 @@ export async function getSnapshotOrSeed() {
   if (cached) return cached;
   return {
     meta: {
-      domain: 'MS365.help',
+      domain: 'ms365.help',
       reason: 'initial-baseline',
       lastSyncedAt: new Date().toISOString(),
       nextScheduledAt: new Date(Date.now() + 3600 * 1000).toISOString(),

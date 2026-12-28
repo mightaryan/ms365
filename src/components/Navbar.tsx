@@ -3,18 +3,16 @@ import {
   Activity,
   Briefcase,
   Box,
-  Cpu,
   Globe,
   Layers,
   Moon,
-  Newspaper,
-  RefreshCw,
   Search,
   Server,
   ShoppingBag,
   Sun,
   TerminalSquare,
   Wrench,
+  Newspaper,
 } from 'lucide-react';
 import { LANGUAGES, type UIStrings } from '../i18n/translations';
 import type { LanguageCode, SectionId } from '../types';
@@ -28,10 +26,6 @@ interface NavbarProps {
   onSelectLang: (lang: LanguageCode) => void;
   strings: UIStrings;
   onOpenSearch: () => void;
-  onOpenAutopilot: () => void;
-  liveFeedsCount: number;
-  totalFeedsCount: number;
-  isSyncing: boolean;
   cartCount: number;
   onOpenCart: () => void;
 }
@@ -45,10 +39,6 @@ export function Navbar({
   onSelectLang,
   strings,
   onOpenSearch,
-  onOpenAutopilot,
-  liveFeedsCount,
-  totalFeedsCount,
-  isSyncing,
   cartCount,
   onOpenCart,
 }: NavbarProps) {
@@ -118,12 +108,12 @@ export function Navbar({
             })}
           </nav>
 
-          {/* Right Action Cluster (Never wraps) */}
+          {/* Right Action Cluster (Never wraps; live feed pill removed for clean header) */}
           <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
             <button
               type="button"
               onClick={onOpenSearch}
-              className="skeuo-well flex items-center gap-1.5 rounded-xl px-2 sm:px-2.5 py-1.5 text-xs font-semibold text-[var(--text-secondary)] hover:border-emerald-500/45 transition cursor-pointer"
+              className="skeuo-well flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-[var(--text-secondary)] hover:border-emerald-500/45 transition cursor-pointer"
               title="Search Everything (Ctrl+K)"
               aria-label="Global Search"
             >
@@ -132,25 +122,6 @@ export function Navbar({
               <kbd className="hidden 2xl:inline-block rounded bg-emerald-500/12 px-1.5 py-0.5 font-mono text-[10px] text-emerald-700 dark:text-emerald-300">
                 ⌘K
               </kbd>
-            </button>
-
-            <button
-              type="button"
-              onClick={onOpenAutopilot}
-              className="flex items-center gap-1 sm:gap-1.5 rounded-xl border border-emerald-500/25 bg-emerald-500/12 px-2 sm:px-2.5 py-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 transition cursor-pointer"
-              title={strings.autopilotLabel}
-            >
-              {isSyncing ? (
-                <RefreshCw className="h-3.5 w-3.5 animate-spin text-emerald-500" />
-              ) : (
-                <span className="relative flex h-2 w-2 text-emerald-500 live-pulse-dot">
-                  <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                </span>
-              )}
-              <Cpu className="h-3.5 w-3.5 hidden sm:inline" />
-              <span className="font-mono text-[11px]">
-                {liveFeedsCount}/{totalFeedsCount}
-              </span>
             </button>
 
             {/* Language Selector */}

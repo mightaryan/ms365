@@ -3,9 +3,18 @@ import type { SectionId } from '../types';
 interface FooterProps {
   onNavigate: (section: SectionId) => void;
   lastSyncedAt: string;
+  onOpenAutopilot?: () => void;
+  liveFeedsCount?: number;
+  totalFeedsCount?: number;
 }
 
-export function Footer({ onNavigate, lastSyncedAt }: FooterProps) {
+export function Footer({
+  onNavigate,
+  lastSyncedAt,
+  onOpenAutopilot,
+  liveFeedsCount = 0,
+  totalFeedsCount = 16,
+}: FooterProps) {
   return (
     <footer className="mx-auto w-full max-w-[1680px] px-3 sm:px-5 lg:px-8 pb-8 pt-4">
       <div className="glass-card rounded-3xl px-6 py-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
@@ -43,9 +52,13 @@ export function Footer({ onNavigate, lastSyncedAt }: FooterProps) {
           <button type="button" onClick={() => onNavigate('jobs')} className="hover:text-emerald-500 cursor-pointer">
             24h Jobs
           </button>
-          <span className="font-mono text-[10px] text-[var(--text-muted)]">
-            Autopilot Sync: {new Date(lastSyncedAt).toLocaleTimeString()}
-          </span>
+          <button
+            type="button"
+            onClick={onOpenAutopilot}
+            className="rounded-xl border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 transition cursor-pointer"
+          >
+            Autopilot {liveFeedsCount}/{totalFeedsCount} • {new Date(lastSyncedAt).toLocaleTimeString()}
+          </button>
         </div>
       </div>
     </footer>

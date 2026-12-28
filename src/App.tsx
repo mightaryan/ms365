@@ -12,6 +12,9 @@ const Academy3DStudio = lazy(() =>
 const AutopilotDrawer = lazy(() =>
   import('./components/AutopilotDrawer').then((m) => ({ default: m.AutopilotDrawer }))
 );
+const Ms365Chatbot = lazy(() =>
+  import('./components/Ms365Chatbot').then((m) => ({ default: m.Ms365Chatbot }))
+);
 const JobsPortal24h = lazy(() =>
   import('./components/JobsPortal24h').then((m) => ({ default: m.JobsPortal24h }))
 );
@@ -128,6 +131,7 @@ export function App() {
   const [isSyncing, setIsSyncing] = useState<boolean>(false);
   const [searchOpen, setSearchOpen] = useState<boolean>(false);
   const [autopilotOpen, setAutopilotOpen] = useState<boolean>(false);
+  const [chatOpen, setChatOpen] = useState<boolean>(false);
   const [cartOpen, setCartOpen] = useState<boolean>(false);
   const [cart, setCart] = useState<{ item: StoreItem; qty: number }[]>([]);
 
@@ -228,10 +232,6 @@ export function App() {
         onSelectLang={setLang}
         strings={strings}
         onOpenSearch={() => setSearchOpen(true)}
-        onOpenAutopilot={() => setAutopilotOpen(true)}
-        liveFeedsCount={snapshot.meta.liveFeedsCount}
-        totalFeedsCount={snapshot.meta.totalFeedsCount}
-        isSyncing={isSyncing}
         cartCount={totalCartItems}
         onOpenCart={() => setCartOpen(true)}
       />
@@ -258,7 +258,7 @@ export function App() {
                 theme={theme}
                 strings={strings}
                 onNavigate={setSection}
-                onOpenAutopilot={() => setAutopilotOpen(true)}
+                onOpenChat={() => setChatOpen(true)}
               />
             )}
 
@@ -323,9 +323,24 @@ export function App() {
         )}
       </main>
 
-      <Footer onNavigate={setSection} lastSyncedAt={snapshot.meta.lastSyncedAt} />
+      <Footer
+        onNavigate={setSection}
+        lastSyncedAt={snapshot.meta.lastSyncedAt}
+        onOpenAutopilot={() => setAutopilotOpen(true)}
+        liveFeedsCount={snapshot.meta.liveFeedsCount}
+        totalFeedsCount={snapshot.meta.totalFeedsCount}
+      />
 
       <Suspense fallback={null}>
+        <Ms365Chatbot
+          open={chatOpen}
+          onToggle={setChatOpen}
+          snapshot={snapshot}
+          onJump={(target) => {
+            setSection(target);
+            if (window.innerWidth < 768) setChatOpen(false);
+          }}
+        />
         {searchOpen && (
           <SearchModal
             open={searchOpen}

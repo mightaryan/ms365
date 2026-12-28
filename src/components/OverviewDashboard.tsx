@@ -2,10 +2,12 @@ import {
   Activity,
   ArrowRight,
   BookOpen,
+  Bot,
   Box,
   Briefcase,
   Cpu,
   ExternalLink,
+  GraduationCap,
   MapPin,
   Newspaper,
   Server,
@@ -13,6 +15,8 @@ import {
   Sparkles,
   Wrench,
 } from 'lucide-react';
+import { ACADEMY_3D_LESSONS } from '../data/academy3d';
+import { MS_ERROR_CODES } from '../data/tenantSetupData';
 import type { UIStrings } from '../i18n/translations';
 import type { DashboardSnapshot, SectionId } from '../types';
 import { Hero3DConstellation } from './Hero3DConstellation';
@@ -23,7 +27,7 @@ interface OverviewDashboardProps {
   theme: 'light' | 'dark';
   strings: UIStrings;
   onNavigate: (section: SectionId) => void;
-  onOpenAutopilot: () => void;
+  onOpenChat: () => void;
 }
 
 export function OverviewDashboard({
@@ -31,11 +35,14 @@ export function OverviewDashboard({
   theme,
   strings,
   onNavigate,
-  onOpenAutopilot,
+  onOpenChat,
 }: OverviewDashboardProps) {
   const activeIncidents = snapshot.health.filter((h) => h.kind !== 'healthy');
   const freshJobs = snapshot.jobs.items.filter((j) => j.within24h).slice(0, 5);
   const topNews = snapshot.news.slice(0, 8);
+  const linkedinNews = snapshot.news
+    .filter((n) => /linkedin/i.test(`${n.source} ${n.category} ${n.title}`))
+    .slice(0, 4);
   const tenantCount = snapshot.tenantArticles?.length || 0;
   const totalIndexedItems =
     tenantCount +
@@ -44,6 +51,8 @@ export function OverviewDashboard({
     snapshot.jobs.items.length +
     snapshot.deprecations.length +
     snapshot.health.length +
+    ACADEMY_3D_LESSONS.length +
+    MS_ERROR_CODES.length +
     150;
 
   const kpis: {
@@ -63,25 +72,41 @@ export function OverviewDashboard({
       tone: 'from-emerald-400 to-teal-500',
     },
     {
-      label: 'Microsoft & AI News',
+      label: '3D Academy Labs',
+      value: ACADEMY_3D_LESSONS.length,
+      hint: '24 Certs + Tech Practice + Planner',
+      section: 'academy',
+      icon: GraduationCap,
+      tone: 'from-sky-400 to-indigo-500',
+    },
+    {
+      label: 'Microsoft Error Codes',
+      value: `${MS_ERROR_CODES.length}+`,
+      hint: 'AADSTS, Intune & Exchange fixes',
+      section: 'health',
+      icon: ShieldAlert,
+      tone: 'from-amber-400 to-orange-500',
+    },
+    {
+      label: 'Live IT & Network Tools',
+      value: '12',
+      hint: 'Bandwidth, Allowed Domains & SafeLinks',
+      section: 'tools',
+      icon: Wrench,
+      tone: 'from-teal-400 to-sky-500',
+    },
+    {
+      label: 'Microsoft & LinkedIn News',
       value: snapshot.news.length,
-      hint: 'Copilot, Windows, Security RSS',
+      hint: `${activeIncidents.length} health advisories • ${snapshot.roadmaps.length} roadmaps`,
       section: 'news',
       icon: Newspaper,
       tone: 'from-violet-500 to-sky-500',
     },
     {
-      label: strings.kpiIncidents,
-      value: activeIncidents.length,
-      hint: `${snapshot.roadmaps.length} live roadmaps • ${snapshot.deprecations.length} deprecated CLI`,
-      section: 'health',
-      icon: ShieldAlert,
-      tone: 'from-amber-400 to-emerald-500',
-    },
-    {
       label: strings.kpiJobs24h,
       value: snapshot.jobs.last24hCount,
-      hint: `${snapshot.jobs.totalMicrosoftOpenings.toLocaleString()} total global roles`,
+      hint: `${snapshot.jobs.totalMicrosoftOpenings.toLocaleString()} global roles`,
       section: 'jobs',
       icon: Briefcase,
       tone: 'from-sky-400 to-emerald-500',
@@ -159,8 +184,8 @@ export function OverviewDashboard({
               {strings.heroSubtitle}
             </p>
 
-            {/* Microsoft Ecosystem Emblem Row */}
-            <div className="flex flex-wrap items-center gap-2 pt-1">
+            {/* 24-Logo Microsoft Ecosystem App Launcher */}
+            <div className="flex flex-wrap items-center gap-1.5 pt-1">
               {(
                 [
                   ['m365', 'M365', 'tenant'],
@@ -170,11 +195,23 @@ export function OverviewDashboard({
                   ['intune', 'Intune', 'tenant'],
                   ['teams', 'Teams', 'health'],
                   ['exchange', 'Exchange', 'tools'],
-                  ['defender', 'Defender', 'health'],
+                  ['outlook', 'Outlook', 'store'],
+                  ['sharepoint', 'SharePoint', 'tenant'],
                   ['onedrive', 'OneDrive', 'store'],
+                  ['defender', 'Defender', 'health'],
+                  ['sentinel', 'Sentinel', 'academy'],
+                  ['purview', 'Purview', 'roadmap'],
+                  ['fabric', 'Fabric', 'academy'],
+                  ['openai', 'OpenAI AI', 'academy'],
+                  ['aks', 'AKS K8s', 'academy'],
                   ['powerbi', 'Power BI', 'store'],
-                  ['visualstudio', 'VS Code/VS', 'academy'],
+                  ['powerplatform', 'Power Apps', 'academy'],
+                  ['powershell', 'PowerShell', 'tools'],
+                  ['graph', 'Graph API', 'tools'],
+                  ['visualstudio', 'VS Code', 'academy'],
+                  ['github', 'GitHub OIDC', 'roadmap'],
                   ['surface', 'Surface', 'store'],
+                  ['linkedin', 'LinkedIn', 'news'],
                 ] as const
               ).map(([key, label, target]) => (
                 <button
@@ -183,7 +220,7 @@ export function OverviewDashboard({
                   onClick={() => onNavigate(target)}
                   className="skeuo-well inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1 text-[11px] font-bold text-[var(--text-primary)] hover:border-amber-500/50 transition cursor-pointer"
                 >
-                  <MsProductLogo product={key} size={16} />
+                  <MsProductLogo product={key} size={15} />
                   {label}
                 </button>
               ))}
@@ -220,10 +257,11 @@ export function OverviewDashboard({
 
               <button
                 type="button"
-                onClick={onOpenAutopilot}
-                className="violet-accent-badge rounded-2xl px-4 py-3 text-xs font-extrabold hover:brightness-95 transition cursor-pointer"
+                onClick={onOpenChat}
+                className="violet-pill-btn flex items-center gap-2 rounded-2xl px-4 py-3 text-xs sm:text-sm font-bold cursor-pointer"
               >
-                {snapshot.meta.liveFeedsCount}/{snapshot.meta.totalFeedsCount} Live Feeds
+                <Bot className="h-4 w-4" />
+                <span>Ask ms365 AI Advisor</span>
               </button>
             </div>
           </div>
@@ -272,8 +310,8 @@ export function OverviewDashboard({
         ))}
       </section>
 
-      {/* KPI 3D Glass Row */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {/* KPI 3D Glass Row (6 Pillars) */}
+      <section className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3.5">
         {kpis.map((k) => {
           const Icon = k.icon;
           return (
@@ -417,6 +455,127 @@ export function OverviewDashboard({
                   </span>
                 </div>
               </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Instant Error Codes + LinkedIn Microsoft Pulse + 3D Cert Fast-Track */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        {/* Top Error Codes Quick Decoder */}
+        <div className="lg:col-span-5 glass-card rounded-3xl p-5 space-y-3.5">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <MsProductLogo product="defender" size={20} />
+              <h2 className="font-display text-base font-extrabold text-[var(--text-primary)]">
+                Top Microsoft Error Codes &amp; Fixes
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('health')}
+              className="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer"
+            >
+              All {MS_ERROR_CODES.length}+ Codes →
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            {MS_ERROR_CODES.slice(0, 6).map((err) => (
+              <button
+                key={err.code}
+                type="button"
+                onClick={() => onNavigate('health')}
+                className="skeuo-well rounded-2xl p-3 text-left hover:border-amber-500/45 transition cursor-pointer space-y-1"
+              >
+                <div className="flex items-center justify-between gap-1">
+                  <span className="font-mono text-[11px] font-extrabold text-rose-600 dark:text-rose-300 truncate">
+                    {err.code}
+                  </span>
+                  <span className="text-[9px] font-bold text-[var(--text-muted)] truncate">{err.product}</span>
+                </div>
+                <div className="text-[11px] font-bold text-[var(--text-primary)] line-clamp-1">{err.title}</div>
+                <p className="text-[10px] text-[var(--text-secondary)] line-clamp-2">{err.plainMeaning}</p>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* LinkedIn & Microsoft Ecosystem Pulse */}
+        <div className="lg:col-span-4 glass-card rounded-3xl p-5 space-y-3.5">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <MsProductLogo product="linkedin" size={20} />
+              <h2 className="font-display text-base font-extrabold text-[var(--text-primary)]">
+                LinkedIn • Microsoft AI Pulse
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('news')}
+              className="text-xs font-bold text-sky-600 dark:text-sky-400 hover:underline cursor-pointer"
+            >
+              View Feed →
+            </button>
+          </div>
+
+          <div className="space-y-2.5">
+            {(linkedinNews.length > 0 ? linkedinNews : topNews.slice(0, 4)).map((item) => (
+              <a
+                key={item.id}
+                href={item.url}
+                target="_blank"
+                rel="noreferrer"
+                className="skeuo-well rounded-2xl p-3 flex items-start gap-2.5 hover:border-sky-500/45 transition"
+              >
+                <MsProductLogo product={item.productKey || inferProductLogo(item.title)} size={18} className="shrink-0 mt-0.5" />
+                <div className="min-w-0 flex-1">
+                  <div className="text-xs font-bold text-[var(--text-primary)] line-clamp-1">{item.title}</div>
+                  <div className="text-[10px] text-[var(--text-muted)] line-clamp-1 mt-0.5">{item.source}</div>
+                </div>
+                <ExternalLink className="h-3 w-3 text-sky-500 shrink-0 mt-1" />
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {/* 1-Stop 3D Certification Fast-Track */}
+        <div className="lg:col-span-3 glass-card rounded-3xl p-5 space-y-3.5">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <MsProductLogo product="azure" size={20} />
+              <h2 className="font-display text-base font-extrabold text-[var(--text-primary)]">
+                3D Cert Paths
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('academy')}
+              className="text-xs font-bold text-violet-600 dark:text-violet-300 hover:underline cursor-pointer"
+            >
+              Planner →
+            </button>
+          </div>
+
+          <div className="space-y-2">
+            {[
+              ['AZ-900 → AZ-104 → AZ-305', 'Azure Cloud Architect', 'azure'],
+              ['MS-900 → MD-102 → MS-102', 'M365 & Copilot Admin', 'm365'],
+              ['SC-900 → SC-300 → SC-100', 'Zero Trust Security', 'defender'],
+              ['AI-900 → DP-600 → AI-102', 'AI Foundry & Fabric', 'copilot'],
+            ].map(([path, title, logo]) => (
+              <button
+                key={path}
+                type="button"
+                onClick={() => onNavigate('academy')}
+                className="skeuo-well w-full rounded-2xl p-2.5 text-left flex items-center gap-2.5 hover:border-violet-500/45 transition cursor-pointer"
+              >
+                <MsProductLogo product={logo as 'azure'} size={18} />
+                <div className="min-w-0">
+                  <div className="text-[11px] font-extrabold text-[var(--text-primary)] truncate">{title}</div>
+                  <div className="font-mono text-[10px] text-emerald-600 dark:text-emerald-300 truncate">{path}</div>
+                </div>
+              </button>
             ))}
           </div>
         </div>

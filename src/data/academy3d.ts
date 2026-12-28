@@ -1,4 +1,15 @@
 import { FUNDAMENTAL_AND_ASSOCIATE_3D_LESSONS } from './academy3dExtended';
+import {
+  CERT_STUDY_TRACKS,
+  EXTRA_CERT_BLUEPRINTS,
+  MORE_3D_LESSONS,
+  TECH_PRACTICE_DRILLS,
+  type StudyRoadmapTrack,
+  type TechPracticeDrill,
+} from './academy3dMore';
+
+export { CERT_STUDY_TRACKS, TECH_PRACTICE_DRILLS };
+export type { StudyRoadmapTrack, TechPracticeDrill };
 
 export interface CertBlueprint {
   code: string;
@@ -299,6 +310,7 @@ export const CERT_BLUEPRINTS: CertBlueprint[] = [
     examDetails: { duration: '120 minutes', passingScore: '700 / 1000', cost: '$165 USD', renewal: 'Free annual renewal' },
     officialUrl: 'https://learn.microsoft.com/en-us/credentials/certifications/devops-engineer/',
   },
+  ...EXTRA_CERT_BLUEPRINTS,
 ];
 
 const EXPERT_AND_CORE_3D_LESSONS: Academy3DLesson[] = [
@@ -1035,4 +1047,5 @@ const EXPERT_AND_CORE_3D_LESSONS: Academy3DLesson[] = [
 export const ACADEMY_3D_LESSONS: Academy3DLesson[] = [
   ...FUNDAMENTAL_AND_ASSOCIATE_3D_LESSONS,
   ...EXPERT_AND_CORE_3D_LESSONS,
+  ...MORE_3D_LESSONS,
 ];
