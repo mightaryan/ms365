@@ -1,12 +1,12 @@
 {
   "meta": {
     "domain": "ms365.help",
-    "reason": "manual-refresh",
-    "lastSyncedAt": "2026-12-28T08:36:42.435Z",
-    "startedAt": "2026-12-28T08:36:33.589Z",
-    "nextScheduledAt": "2026-12-28T09:36:42.435Z",
+    "reason": "hourly-autopilot",
+    "lastSyncedAt": "2026-12-28T09:34:59.089Z",
+    "startedAt": "2026-12-28T09:34:49.318Z",
+    "nextScheduledAt": "2026-12-28T10:34:59.089Z",
     "intervalMinutes": 60,
-    "liveFeedsCount": 15,
+    "liveFeedsCount": 16,
     "totalFeedsCount": 16
   },
   "telemetry": [
@@ -17,8 +17,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 10,
-      "latencyMs": 332,
-      "fetchedAt": "2026-12-28T08:36:33.938Z",
+      "latencyMs": 339,
+      "fetchedAt": "2026-12-28T09:34:49.709Z",
       "note": "10 recent dispatches synced"
     },
     {
@@ -28,8 +28,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 10,
-      "latencyMs": 348,
-      "fetchedAt": "2026-12-28T08:36:33.953Z",
+      "latencyMs": 365,
+      "fetchedAt": "2026-12-28T09:34:49.730Z",
       "note": "10 recent dispatches synced"
     },
     {
@@ -39,8 +39,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 0,
-      "latencyMs": 393,
-      "fetchedAt": "2026-12-28T08:36:33.993Z",
+      "latencyMs": 405,
+      "fetchedAt": "2026-12-28T09:34:49.732Z",
       "note": "200 OK — 0 active Azure outages reported globally"
     },
     {
@@ -50,8 +50,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 10,
-      "latencyMs": 443,
-      "fetchedAt": "2026-12-28T08:36:34.050Z",
+      "latencyMs": 373,
+      "fetchedAt": "2026-12-28T09:34:49.740Z",
       "note": "10 recent dispatches synced"
     },
     {
@@ -61,8 +61,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 10,
-      "latencyMs": 893,
-      "fetchedAt": "2026-12-28T08:36:34.502Z",
+      "latencyMs": 963,
+      "fetchedAt": "2026-12-28T09:34:50.333Z",
       "note": "10 recent dispatches synced"
     },
     {
@@ -72,8 +72,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 10,
-      "latencyMs": 1012,
-      "fetchedAt": "2026-12-28T08:36:34.622Z",
+      "latencyMs": 1068,
+      "fetchedAt": "2026-12-28T09:34:50.439Z",
       "note": "10 recent dispatches synced"
     },
     {
@@ -83,19 +83,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 12,
-      "latencyMs": 1127,
-      "fetchedAt": "2026-12-28T08:36:34.769Z",
-      "note": "12 recent dispatches synced"
-    },
-    {
-      "id": "linkedin-ms-posts",
-      "name": "LinkedIn Microsoft AI & Azure Posts",
-      "url": "https://news.google.com/rss/search?q=site:linkedin.com/posts+Microsoft+Copilot+Azure+when:30d&hl=en-US&gl=US&ceid=US:en",
-      "status": "live",
-      "httpStatus": 200,
-      "count": 12,
-      "latencyMs": 1296,
-      "fetchedAt": "2026-12-28T08:36:34.915Z",
+      "latencyMs": 1178,
+      "fetchedAt": "2026-12-28T09:34:50.582Z",
       "note": "12 recent dispatches synced"
     },
     {
@@ -105,9 +94,20 @@
       "status": "live",
       "httpStatus": 200,
       "count": 10,
-      "latencyMs": 1414,
-      "fetchedAt": "2026-12-28T08:36:35.022Z",
+      "latencyMs": 1585,
+      "fetchedAt": "2026-12-28T09:34:50.953Z",
       "note": "10 recent dispatches synced"
+    },
+    {
+      "id": "linkedin-ms-posts",
+      "name": "LinkedIn Microsoft AI & Azure Posts",
+      "url": "https://news.google.com/rss/search?q=site:linkedin.com/posts+Microsoft+Copilot+Azure+when:30d&hl=en-US&gl=US&ceid=US:en",
+      "status": "live",
+      "httpStatus": 200,
+      "count": 12,
+      "latencyMs": 1627,
+      "fetchedAt": "2026-12-28T09:34:51.008Z",
+      "note": "12 recent dispatches synced"
     },
     {
       "id": "linkedin-ms-pulse",
@@ -116,20 +116,9 @@
       "status": "live",
       "httpStatus": 200,
       "count": 12,
-      "latencyMs": 1427,
-      "fetchedAt": "2026-12-28T08:36:35.044Z",
+      "latencyMs": 1723,
+      "fetchedAt": "2026-12-28T09:34:51.102Z",
       "note": "12 recent dispatches synced"
-    },
-    {
-      "id": "ms-careers-24h",
-      "name": "Microsoft Careers 24h Portal API",
-      "url": "https://apply.careers.microsoft.com/api/pcsx/search?domain=microsoft.com&query=&sort_by=timestamp&start=0",
-      "status": "fallback",
-      "httpStatus": 429,
-      "count": 60,
-      "latencyMs": 1544,
-      "fetchedAt": "2026-12-28T08:36:35.153Z",
-      "note": "Cached snapshot preserved (HTTP 429)"
     },
     {
       "id": "m365-blog",
@@ -138,20 +127,9 @@
       "status": "live",
       "httpStatus": 200,
       "count": 10,
-      "latencyMs": 1833,
-      "fetchedAt": "2026-12-28T08:36:35.440Z",
+      "latencyMs": 2048,
+      "fetchedAt": "2026-12-28T09:34:51.415Z",
       "note": "10 recent dispatches synced"
-    },
-    {
-      "id": "graph-changelog",
-      "name": "Microsoft Graph Changelog RSS",
-      "url": "https://developer.microsoft.com/en-us/graph/changelog/rss",
-      "status": "live",
-      "httpStatus": 200,
-      "count": 12,
-      "latencyMs": 2497,
-      "fetchedAt": "2026-12-28T08:36:36.408Z",
-      "note": "12 recent dispatches synced"
     },
     {
       "id": "ms-learn-catalog",
@@ -160,9 +138,31 @@
       "status": "live",
       "httpStatus": 200,
       "count": 500,
-      "latencyMs": 2824,
-      "fetchedAt": "2026-12-28T08:36:36.583Z",
+      "latencyMs": 2516,
+      "fetchedAt": "2026-12-28T09:34:52.039Z",
       "note": "500 curated tenant/admin articles crawled from 3551 modules & 848 paths"
+    },
+    {
+      "id": "ms-careers-24h",
+      "name": "Microsoft Careers 24h Portal API",
+      "url": "https://apply.careers.microsoft.com/api/pcsx/search?domain=microsoft.com&query=&sort_by=timestamp&start=0",
+      "status": "live",
+      "httpStatus": 200,
+      "count": 60,
+      "latencyMs": 2194,
+      "fetchedAt": "2026-12-28T09:34:52.972Z",
+      "note": "10 live openings fetched now • 10 within 24h (1868 active global roles)"
+    },
+    {
+      "id": "graph-changelog",
+      "name": "Microsoft Graph Changelog RSS",
+      "url": "https://developer.microsoft.com/en-us/graph/changelog/rss",
+      "status": "live",
+      "httpStatus": 200,
+      "count": 12,
+      "latencyMs": 3961,
+      "fetchedAt": "2026-12-28T09:34:53.632Z",
+      "note": "12 recent dispatches synced"
     },
     {
       "id": "m365-roadmap-api",
@@ -171,8 +171,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 350,
-      "latencyMs": 6487,
-      "fetchedAt": "2026-12-28T08:36:40.120Z",
+      "latencyMs": 7289,
+      "fetchedAt": "2026-12-28T09:34:56.678Z",
       "note": "2410 total official M365 items indexed; top 350 newest active"
     },
     {
@@ -182,8 +182,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 100,
-      "latencyMs": 2307,
-      "fetchedAt": "2026-12-28T08:36:42.434Z",
+      "latencyMs": 2403,
+      "fetchedAt": "2026-12-28T09:34:59.089Z",
       "note": "100 newest Azure roadmap & GA updates synced"
     }
   ],
@@ -19601,16 +19601,6 @@
       "url": "https://devblogs.microsoft.com/microsoft365dev/upcoming-security-change-to-microsoft-graph-powershell-interactive-sign-in/"
     },
     {
-      "id": "linkedin-ms-posts-e7d1881ae3bf0e",
-      "source": "LinkedIn Microsoft AI & Azure Posts",
-      "category": "LinkedIn • Microsoft",
-      "productKey": "linkedin",
-      "title": "For Microsoft ISV Partners, SaaS isn’t disappearing, it’s just moving into a new Frontier customer workflow powered by Copilot. Check out Satya Nadella’s deeper read on this topic in his Infinite SaaS Factory article (https://lnkd.in/eR4iYQNh). The exciting growt - LinkedIn",
-      "summary": "For Microsoft ISV Partners, SaaS isn’t disappearing, it’s just moving into a new Frontier customer workflow powered by Copilot. Check out Satya Nadella’s deeper read on this topic in his Infinite SaaS Factory article (h…",
-      "publishedAt": "2026-12-17T14:40:06.000Z",
-      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQcXRkNFgwcmFJUWY2c1RYYjhsM1RGZkR0T19YSFpueXh1azl0ajNQdVQ4cS1OYTdxRERObEdKNVFiQUlCSjdGWkZXMnhzVkZsZjRscHVQYmVtTUlfRUxUYjZCd2xOZUthWHpwaEc2cnk5TXNlaWxxT2tYSllnazFRMlpoeEtwcDJlLU9FWHVWVnZoTWVwVGZ0ZS1UTXN6TEs1OUlfV1dQLWRwcFlLQ2ItUTZvODFKNnFXQ0pJc3NDaVg1Z2s?oc=5"
-    },
-    {
       "id": "ms-news-center-ebd9fc0a8c861d",
       "source": "Microsoft News Center RSS",
       "category": "Microsoft AI & Innovation",
@@ -19669,6 +19659,16 @@
       "summary": "The Microsoft Store Awards celebrate the apps and games that set a high bar for experiences on Windows. This year’s winners show that great Windows experiences can take many forms, from tools that help people create and…",
       "publishedAt": "2026-12-16T17:00:50.000Z",
       "url": "https://blogs.windows.com/windowsdeveloper/2026/12/16/announcing-the-microsoft-store-awards-2026-winners/"
+    },
+    {
+      "id": "linkedin-ms-posts-8401eb41d09e91",
+      "source": "LinkedIn Microsoft AI & Azure Posts",
+      "category": "LinkedIn • Microsoft",
+      "productKey": "linkedin",
+      "title": "Sciensus increased prescription transcription throughput by 13.5% with Azure AI, combining AI and human expertise to support 300,000 patients annually. Find out how: http://msft.it/6046xwZzk - LinkedIn",
+      "summary": "Sciensus increased prescription transcription throughput by 13.5% with Azure AI, combining AI and human expertise to support 300,000 patients annually. Find out how: http://msft.it/6046xwZzk LinkedIn",
+      "publishedAt": "2026-12-16T11:00:39.000Z",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNa0V5b0FqX2Izdi1kR0tXenRwM1gzU0pWOWZPajNnQ09oM255S25tZ3BKVDc2UU9PMTRiRXdCSk9PeUk3bGZCWmhHUHJzOFJMWkpIckh2UVVJZ3JTZXd6Rkc0dGxUaXR3SEdXN04xaVRDSnNZQmh5U2Q4bFZRbFZJbzF2a1NJazFKNlhHdWJYU1NNdjk0R0JzdF9ZaEtQSjI3SEdNbGlsVjREUTlLUkpjamdSWW1fTUNlMFp3Rw?oc=5"
     },
     {
       "id": "ms-news-center-58ea12f27dae23",
@@ -19791,16 +19791,6 @@
       "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/"
     },
     {
-      "id": "linkedin-ms-posts-912ab01de4f695",
-      "source": "LinkedIn Microsoft AI & Azure Posts",
-      "category": "LinkedIn • Microsoft",
-      "productKey": "linkedin",
-      "title": "Microsoft Copilot Connectors Update: November 2026. Your organization's most important work runs across CRM, IT service management, project tools, research databases and line-of-business systems. Microsoft Copilot Connectors bring that knowledge into - LinkedIn",
-      "summary": "Microsoft Copilot Connectors Update: November 2026. Your organization's most important work runs across CRM, IT service management, project tools, research databases and line-of-business systems. Microsoft Copilot Conne…",
-      "publishedAt": "2026-12-11T08:00:00.000Z",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOeUVPcDU5NjBySDU3QmhNVHltRnpIVkJpcTJCYzRvWW85dy1NQnFVUFBDWmpIc01RUURHdXU0U1ZQb1pIZVFXTFRMUDNNbEdHZEs5X05IejZwSl9wZi1CM1NqVU5LRWVSYTBsWlFLbTgzd2dCcGVRTTkxX3QtZjdKci0tWjIwdW0tQ01IX1BMczlleWJQUGU3UVMtUl9xSnBMY0lpM2pnVkFfNkFRVGYzYTJ0dVpndlk?oc=5"
-    },
-    {
       "id": "ms-security-blog-ebacd221211217",
       "source": "Microsoft Security & Defender RSS",
       "category": "Security & Zero Trust",
@@ -19889,6 +19879,16 @@
       "summary": "This month’s In the Loop focuses on their practical implications for security, endpoint, and identity teams. The post What’s new in Microsoft Security: December 2026 appeared first on Microsoft Security Blog .",
       "publishedAt": "2026-12-03T17:00:00.000Z",
       "url": "https://www.microsoft.com/en-us/security/blog/2026/12/03/whats-new-in-microsoft-security-december-2026/"
+    },
+    {
+      "id": "linkedin-ms-posts-a158dc4734ad7a",
+      "source": "LinkedIn Microsoft AI & Azure Posts",
+      "category": "LinkedIn • Microsoft",
+      "productKey": "linkedin",
+      "title": "Microsoft's Executive Vice President of Copilot, Agents and Platform, Charles Lamanna, believes artificial intelligence is fundamentally changing how software is developed, with natural language emerging as a new way to write code. In a recent interview, Lam - LinkedIn",
+      "summary": "Microsoft's Executive Vice President of Copilot, Agents and Platform, Charles Lamanna, believes artificial intelligence is fundamentally changing how software is developed, with natural language emerging as a new way to…",
+      "publishedAt": "2026-12-03T08:00:00.000Z",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNN0taVGg0em1sZkkzSFRaX1A4Z181bEpiakxwVG56eEN6NVJNZ0gzSWxhWVl4LWstc3FPb0w0eThzYjdqLWpKODdYbnJhaE9PZzdoQU90QWpWWFJ4NVhNbURBUGdxak4tMlRUOHhyNDVXaGp1SVdycWdXdlNLUlZMNTlGYWZQdEZGYlpBaGY4cG1BZWlKbEMtNjFmOHpBc2xZZ3JnWFp4WDBMUzIwQzVJT2hNbWk5UUFjY2VuT0RnZkpQNnAyWDFDYg?oc=5"
     },
     {
       "id": "ms-security-blog-02d8206e425111",
@@ -20364,16 +20364,126 @@
   "jobs": {
     "items": [
       {
+        "id": "200068061",
+        "title": "Senior Software Engineer - Backend",
+        "department": "Software Engineering",
+        "location": "Hyderabad, TS, IN",
+        "allLocations": [
+          "Hyderabad, TS, IN"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 1.4,
+        "minutesAgo": 81,
+        "within24h": true,
+        "postedAt": "2026-12-28T08:13:38.000Z",
+        "certMatch": [
+          "AZ-104"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Software Engineering opening in Hyderabad, TS, IN (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557075823",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200066110",
+        "title": "Delivery Manager",
+        "department": "Consulting Project Management",
+        "location": "Hyderabad, TS, IN",
+        "allLocations": [
+          "Hyderabad, TS, IN",
+          "Bengaluru, KA, IN",
+          "Noida, UP, IN"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 1.9,
+        "minutesAgo": 113,
+        "within24h": true,
+        "postedAt": "2026-12-28T07:41:48.000Z",
+        "certMatch": [
+          "AZ-104"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Consulting Project Management opening in Hyderabad, TS, IN (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557055635",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200071627",
+        "title": "Software Engineer 2 - Cloud Service",
+        "department": "Software Engineering",
+        "location": "Shanghai, Shanghai, CN",
+        "allLocations": [
+          "Shanghai, Shanghai, CN"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 2.4,
+        "minutesAgo": 142,
+        "within24h": true,
+        "postedAt": "2026-12-28T07:13:17.000Z",
+        "certMatch": [
+          "AZ-305"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Software Engineering opening in Shanghai, Shanghai, CN (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557139577",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200044143",
+        "title": "Principal Architect - Apps & AI",
+        "department": "Solution Architecture",
+        "location": "Hyderabad, TS, IN",
+        "allLocations": [
+          "Hyderabad, TS, IN",
+          "Bengaluru, KA, IN",
+          "Noida, UP, IN"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 2.6,
+        "minutesAgo": 156,
+        "within24h": true,
+        "postedAt": "2026-12-28T06:59:18.000Z",
+        "certMatch": [
+          "AZ-305",
+          "AI-102"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Solution Architecture opening in Hyderabad, TS, IN (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393556939266",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200058602",
+        "title": "Data Center Critical Environment Technician Manager - Melbourne",
+        "department": "Critical Environment Ops",
+        "location": "Melbourne, VIC, AU",
+        "allLocations": [
+          "Melbourne, VIC, AU"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 3.4,
+        "minutesAgo": 202,
+        "within24h": true,
+        "postedAt": "2026-12-28T06:12:25.000Z",
+        "certMatch": [
+          "DP-700"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Critical Environment Ops opening in Melbourne, VIC, AU (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557016427",
+        "source": "Live Microsoft Careers API"
+      },
+      {
         "id": "200072022",
-        "title": "Software Engineering IC5",
+        "title": "Principal Software Engineer",
         "department": "Software Engineering",
         "location": "Bengaluru, KA, IN",
         "allLocations": [
           "Bengaluru, KA, IN"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 0.3,
-        "minutesAgo": 19,
+        "hoursAgo": 4.4,
+        "minutesAgo": 266,
         "within24h": true,
         "postedAt": "2026-12-28T05:08:37.000Z",
         "certMatch": [
@@ -20393,8 +20503,8 @@
           "Sydney, NSW, AU"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 13.5,
-        "minutesAgo": 808,
+        "hoursAgo": 17.6,
+        "minutesAgo": 1055,
         "within24h": true,
         "postedAt": "2026-12-27T16:00:00.000Z",
         "certMatch": [
@@ -20415,8 +20525,8 @@
           "Melbourne, VIC, AU"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 13.5,
-        "minutesAgo": 808,
+        "hoursAgo": 17.6,
+        "minutesAgo": 1055,
         "within24h": true,
         "postedAt": "2026-12-27T16:00:00.000Z",
         "certMatch": [
@@ -20437,8 +20547,8 @@
           "Melbourne, VIC, AU"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 13.5,
-        "minutesAgo": 808,
+        "hoursAgo": 17.6,
+        "minutesAgo": 1055,
         "within24h": true,
         "postedAt": "2026-12-27T16:00:00.000Z",
         "certMatch": [
@@ -20459,8 +20569,8 @@
           "Melbourne, VIC, AU"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 13.5,
-        "minutesAgo": 808,
+        "hoursAgo": 17.6,
+        "minutesAgo": 1055,
         "within24h": true,
         "postedAt": "2026-12-27T16:00:00.000Z",
         "certMatch": [
@@ -20480,8 +20590,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 26.9,
-        "minutesAgo": 1614,
+        "hoursAgo": 31,
+        "minutesAgo": 1861,
         "within24h": false,
         "postedAt": "2026-12-27T02:34:13.000Z",
         "certMatch": [
@@ -20501,8 +20611,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 26.9,
-        "minutesAgo": 1615,
+        "hoursAgo": 31,
+        "minutesAgo": 1862,
         "within24h": false,
         "postedAt": "2026-12-27T02:33:18.000Z",
         "certMatch": [
@@ -20522,8 +20632,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 26.9,
-        "minutesAgo": 1616,
+        "hoursAgo": 31.1,
+        "minutesAgo": 1863,
         "within24h": false,
         "postedAt": "2026-12-27T02:31:49.000Z",
         "certMatch": [
@@ -20543,8 +20653,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 27,
-        "minutesAgo": 1619,
+        "hoursAgo": 31.1,
+        "minutesAgo": 1866,
         "within24h": false,
         "postedAt": "2026-12-27T02:29:08.000Z",
         "certMatch": [
@@ -20564,8 +20674,8 @@
           "Tokyo, Tokyo, JP"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 71.9,
-        "minutesAgo": 4315,
+        "hoursAgo": 76,
+        "minutesAgo": 4562,
         "within24h": false,
         "postedAt": "2026-12-25T05:32:27.000Z",
         "certMatch": [
@@ -20585,8 +20695,8 @@
           "US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 82,
-        "minutesAgo": 4917,
+        "hoursAgo": 86.1,
+        "minutesAgo": 5164,
         "within24h": false,
         "postedAt": "2026-12-24T19:30:33.000Z",
         "certMatch": [
@@ -20606,8 +20716,8 @@
           "México D.F., CDMX, MX"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 84.5,
-        "minutesAgo": 5068,
+        "hoursAgo": 88.6,
+        "minutesAgo": 5315,
         "within24h": false,
         "postedAt": "2026-12-24T16:59:56.000Z",
         "certMatch": [
@@ -20627,8 +20737,8 @@
           "México D.F., CDMX, MX"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 84.5,
-        "minutesAgo": 5069,
+        "hoursAgo": 88.6,
+        "minutesAgo": 5316,
         "within24h": false,
         "postedAt": "2026-12-24T16:59:12.000Z",
         "certMatch": [
@@ -20649,8 +20759,8 @@
           "México D.F., CDMX, MX"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 84.5,
-        "minutesAgo": 5070,
+        "hoursAgo": 88.6,
+        "minutesAgo": 5317,
         "within24h": false,
         "postedAt": "2026-12-24T16:58:14.000Z",
         "certMatch": [
@@ -20672,8 +20782,8 @@
           "Durban, KZN, ZA"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 90.3,
-        "minutesAgo": 5418,
+        "hoursAgo": 94.4,
+        "minutesAgo": 5665,
         "within24h": false,
         "postedAt": "2026-12-24T11:10:14.000Z",
         "certMatch": [
@@ -20694,8 +20804,8 @@
           "Cambridge, England, GB"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 91.1,
-        "minutesAgo": 5465,
+        "hoursAgo": 95.2,
+        "minutesAgo": 5712,
         "within24h": false,
         "postedAt": "2026-12-24T10:23:14.000Z",
         "certMatch": [
@@ -20715,8 +20825,8 @@
           "Les Ulis, IDF, FR"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 92,
-        "minutesAgo": 5521,
+        "hoursAgo": 96.1,
+        "minutesAgo": 5768,
         "within24h": false,
         "postedAt": "2026-12-24T09:26:36.000Z",
         "certMatch": [
@@ -20736,8 +20846,8 @@
           "Osaka, Osaka, JP"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 93,
-        "minutesAgo": 5582,
+        "hoursAgo": 97.1,
+        "minutesAgo": 5829,
         "within24h": false,
         "postedAt": "2026-12-24T08:26:09.000Z",
         "certMatch": [
@@ -20757,8 +20867,8 @@
           "Bengaluru, KA, IN"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 94.6,
-        "minutesAgo": 5677,
+        "hoursAgo": 98.7,
+        "minutesAgo": 5924,
         "within24h": false,
         "postedAt": "2026-12-24T06:50:37.000Z",
         "certMatch": [
@@ -20778,8 +20888,8 @@
           "Hyderabad, TS, IN"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 95.6,
-        "minutesAgo": 5737,
+        "hoursAgo": 99.7,
+        "minutesAgo": 5984,
         "within24h": false,
         "postedAt": "2026-12-24T05:50:33.000Z",
         "certMatch": [
@@ -20799,8 +20909,8 @@
           "Ahmedabad, GJ, IN"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 95.7,
-        "minutesAgo": 5739,
+        "hoursAgo": 99.8,
+        "minutesAgo": 5986,
         "within24h": false,
         "postedAt": "2026-12-24T05:48:53.000Z",
         "certMatch": [
@@ -20821,8 +20931,8 @@
           "Bengaluru, KA, IN"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 95.8,
-        "minutesAgo": 5746,
+        "hoursAgo": 99.9,
+        "minutesAgo": 5993,
         "within24h": false,
         "postedAt": "2026-12-24T05:41:34.000Z",
         "certMatch": [
@@ -20842,8 +20952,8 @@
           "Pune, MH, IN"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 95.8,
-        "minutesAgo": 5749,
+        "hoursAgo": 99.9,
+        "minutesAgo": 5996,
         "within24h": false,
         "postedAt": "2026-12-24T05:39:06.000Z",
         "certMatch": [
@@ -20863,8 +20973,8 @@
           "Hyderabad, TS, IN"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 96.2,
-        "minutesAgo": 5775,
+        "hoursAgo": 100.4,
+        "minutesAgo": 6021,
         "within24h": false,
         "postedAt": "2026-12-24T05:13:23.000Z",
         "certMatch": [
@@ -20884,8 +20994,8 @@
           "Bengaluru, KA, IN"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 96.3,
-        "minutesAgo": 5781,
+        "hoursAgo": 100.5,
+        "minutesAgo": 6028,
         "within24h": false,
         "postedAt": "2026-12-24T05:06:58.000Z",
         "certMatch": [
@@ -20905,8 +21015,8 @@
           "Bengaluru, KA, IN"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 96.4,
-        "minutesAgo": 5784,
+        "hoursAgo": 100.5,
+        "minutesAgo": 6031,
         "within24h": false,
         "postedAt": "2026-12-24T05:03:48.000Z",
         "certMatch": [
@@ -20928,8 +21038,8 @@
           "US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 99.5,
-        "minutesAgo": 5970,
+        "hoursAgo": 103.6,
+        "minutesAgo": 6217,
         "within24h": false,
         "postedAt": "2026-12-24T01:57:30.000Z",
         "certMatch": [
@@ -20949,8 +21059,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 101.9,
-        "minutesAgo": 6111,
+        "hoursAgo": 106,
+        "minutesAgo": 6358,
         "within24h": false,
         "postedAt": "2026-12-23T23:36:50.000Z",
         "certMatch": [
@@ -20970,8 +21080,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 102.7,
-        "minutesAgo": 6165,
+        "hoursAgo": 106.9,
+        "minutesAgo": 6412,
         "within24h": false,
         "postedAt": "2026-12-23T22:43:11.000Z",
         "certMatch": [
@@ -20991,8 +21101,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 102.9,
-        "minutesAgo": 6174,
+        "hoursAgo": 107,
+        "minutesAgo": 6421,
         "within24h": false,
         "postedAt": "2026-12-23T22:33:49.000Z",
         "certMatch": [
@@ -21015,8 +21125,8 @@
           "New York, NY, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 104.2,
-        "minutesAgo": 6253,
+        "hoursAgo": 108.3,
+        "minutesAgo": 6500,
         "within24h": false,
         "postedAt": "2026-12-23T21:14:27.000Z",
         "certMatch": [
@@ -21039,8 +21149,8 @@
           "New York, NY, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 104.2,
-        "minutesAgo": 6254,
+        "hoursAgo": 108.4,
+        "minutesAgo": 6501,
         "within24h": false,
         "postedAt": "2026-12-23T21:13:33.000Z",
         "certMatch": [
@@ -21061,8 +21171,8 @@
           "US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 105.2,
-        "minutesAgo": 6312,
+        "hoursAgo": 109.3,
+        "minutesAgo": 6559,
         "within24h": false,
         "postedAt": "2026-12-23T20:15:43.000Z",
         "certMatch": [
@@ -21085,8 +21195,8 @@
           "MD,US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 105.2,
-        "minutesAgo": 6315,
+        "hoursAgo": 109.4,
+        "minutesAgo": 6562,
         "within24h": false,
         "postedAt": "2026-12-23T20:13:14.000Z",
         "certMatch": [
@@ -21106,8 +21216,8 @@
           "US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 105.4,
-        "minutesAgo": 6327,
+        "hoursAgo": 109.6,
+        "minutesAgo": 6574,
         "within24h": false,
         "postedAt": "2026-12-23T20:01:16.000Z",
         "certMatch": [
@@ -21127,8 +21237,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 106,
-        "minutesAgo": 6362,
+        "hoursAgo": 110.1,
+        "minutesAgo": 6609,
         "within24h": false,
         "postedAt": "2026-12-23T19:26:02.000Z",
         "certMatch": [
@@ -21148,8 +21258,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 106.1,
-        "minutesAgo": 6365,
+        "hoursAgo": 110.2,
+        "minutesAgo": 6612,
         "within24h": false,
         "postedAt": "2026-12-23T19:22:36.000Z",
         "certMatch": [
@@ -21170,8 +21280,8 @@
           "Mountain View, CA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 106.4,
-        "minutesAgo": 6386,
+        "hoursAgo": 110.6,
+        "minutesAgo": 6633,
         "within24h": false,
         "postedAt": "2026-12-23T19:01:47.000Z",
         "certMatch": [
@@ -21191,8 +21301,8 @@
           "Bengaluru, KA, IN"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 107,
-        "minutesAgo": 6418,
+        "hoursAgo": 111.1,
+        "minutesAgo": 6665,
         "within24h": false,
         "postedAt": "2026-12-23T18:30:00.000Z",
         "certMatch": [
@@ -21212,8 +21322,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 107.3,
-        "minutesAgo": 6441,
+        "hoursAgo": 111.5,
+        "minutesAgo": 6688,
         "within24h": false,
         "postedAt": "2026-12-23T18:06:58.000Z",
         "certMatch": [
@@ -21233,8 +21343,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 107.4,
-        "minutesAgo": 6447,
+        "hoursAgo": 111.6,
+        "minutesAgo": 6694,
         "within24h": false,
         "postedAt": "2026-12-23T18:01:21.000Z",
         "certMatch": [
@@ -21256,8 +21366,8 @@
           "Mountain View, CA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 107.5,
-        "minutesAgo": 6452,
+        "hoursAgo": 111.7,
+        "minutesAgo": 6699,
         "within24h": false,
         "postedAt": "2026-12-23T17:55:31.000Z",
         "certMatch": [
@@ -21278,8 +21388,8 @@
           "Mountain View, CA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 107.5,
-        "minutesAgo": 6453,
+        "hoursAgo": 111.7,
+        "minutesAgo": 6700,
         "within24h": false,
         "postedAt": "2026-12-23T17:55:16.000Z",
         "certMatch": [
@@ -21299,8 +21409,8 @@
           "São Paulo, SP, BR"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 107.6,
-        "minutesAgo": 6454,
+        "hoursAgo": 111.7,
+        "minutesAgo": 6701,
         "within24h": false,
         "postedAt": "2026-12-23T17:53:55.000Z",
         "certMatch": [
@@ -21320,8 +21430,8 @@
           "Dublin, D, IE"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 107.6,
-        "minutesAgo": 6459,
+        "hoursAgo": 111.8,
+        "minutesAgo": 6706,
         "within24h": false,
         "postedAt": "2026-12-23T17:48:58.000Z",
         "certMatch": [
@@ -21341,8 +21451,8 @@
           "US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 107.7,
-        "minutesAgo": 6460,
+        "hoursAgo": 111.8,
+        "minutesAgo": 6707,
         "within24h": false,
         "postedAt": "2026-12-23T17:48:18.000Z",
         "certMatch": [
@@ -21363,8 +21473,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 107.9,
-        "minutesAgo": 6477,
+        "hoursAgo": 112.1,
+        "minutesAgo": 6724,
         "within24h": false,
         "postedAt": "2026-12-23T17:31:03.000Z",
         "certMatch": [
@@ -21390,8 +21500,8 @@
           "Austin, TX, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 108.3,
-        "minutesAgo": 6498,
+        "hoursAgo": 112.4,
+        "minutesAgo": 6745,
         "within24h": false,
         "postedAt": "2026-12-23T17:09:52.000Z",
         "certMatch": [
@@ -21414,8 +21524,8 @@
           "New York, NY, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 108.4,
-        "minutesAgo": 6502,
+        "hoursAgo": 112.5,
+        "minutesAgo": 6749,
         "within24h": false,
         "postedAt": "2026-12-23T17:05:57.000Z",
         "certMatch": [
@@ -21436,8 +21546,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 108.4,
-        "minutesAgo": 6506,
+        "hoursAgo": 112.5,
+        "minutesAgo": 6753,
         "within24h": false,
         "postedAt": "2026-12-23T17:02:01.000Z",
         "certMatch": [
@@ -21457,8 +21567,8 @@
           "CA"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 108.5,
-        "minutesAgo": 6509,
+        "hoursAgo": 112.6,
+        "minutesAgo": 6756,
         "within24h": false,
         "postedAt": "2026-12-23T16:58:37.000Z",
         "certMatch": [
@@ -21478,8 +21588,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 108.7,
-        "minutesAgo": 6523,
+        "hoursAgo": 112.8,
+        "minutesAgo": 6770,
         "within24h": false,
         "postedAt": "2026-12-23T16:45:07.000Z",
         "certMatch": [
@@ -21499,8 +21609,8 @@
           "México D.F., CDMX, MX"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 109.1,
-        "minutesAgo": 6546,
+        "hoursAgo": 113.2,
+        "minutesAgo": 6793,
         "within24h": false,
         "postedAt": "2026-12-23T16:21:58.000Z",
         "certMatch": [
@@ -21520,8 +21630,8 @@
           "México D.F., CDMX, MX"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 109.2,
-        "minutesAgo": 6550,
+        "hoursAgo": 113.3,
+        "minutesAgo": 6797,
         "within24h": false,
         "postedAt": "2026-12-23T16:17:29.000Z",
         "certMatch": [
@@ -21541,8 +21651,8 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 109.2,
-        "minutesAgo": 6552,
+        "hoursAgo": 113.3,
+        "minutesAgo": 6799,
         "within24h": false,
         "postedAt": "2026-12-23T16:15:28.000Z",
         "certMatch": [
@@ -21552,115 +21662,9 @@
         "summary": "Cloud Network Engineering opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
         "url": "https://apply.careers.microsoft.com/careers/job/1970393557025705",
         "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200071969",
-        "title": "Electrical Engineer",
-        "department": "Electrical Engineering",
-        "location": "Busan, Busan, KR",
-        "allLocations": [
-          "Busan, Busan, KR"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 109.5,
-        "minutesAgo": 6568,
-        "within24h": false,
-        "postedAt": "2026-12-23T16:00:00.000Z",
-        "certMatch": [
-          "AZ-104"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Electrical Engineering opening in Busan, Busan, KR (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557140632",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200070944",
-        "title": "Principal Software Engineer",
-        "department": "Software Engineering",
-        "location": "US",
-        "allLocations": [
-          "US"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 109.5,
-        "minutesAgo": 6569,
-        "within24h": false,
-        "postedAt": "2026-12-23T15:58:33.000Z",
-        "certMatch": [
-          "AZ-104"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Software Engineering opening in US (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557136334",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200070999",
-        "title": "Land Development Easements Manager South Europe",
-        "department": "Real Estate Portfolio Management",
-        "location": "IT",
-        "allLocations": [
-          "IT",
-          "ES"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 110,
-        "minutesAgo": 6600,
-        "within24h": false,
-        "postedAt": "2026-12-23T15:28:18.000Z",
-        "certMatch": [
-          "AZ-104"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Real Estate Portfolio Management opening in IT (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557136812",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200072161",
-        "title": "Business Program Manager, Microsoft AI HR Operations",
-        "department": "Business Program Management",
-        "location": "Redmond, WA, US",
-        "allLocations": [
-          "Redmond, WA, US"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 110.3,
-        "minutesAgo": 6617,
-        "within24h": false,
-        "postedAt": "2026-12-23T15:11:15.000Z",
-        "certMatch": [
-          "AI-102"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Business Program Management opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557150457",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200068635",
-        "title": "Senior Consulting Project Manager - Frontier Company",
-        "department": "Consulting Project Management",
-        "location": "Paris, IDF, FR",
-        "allLocations": [
-          "Paris, IDF, FR"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 110.3,
-        "minutesAgo": 6621,
-        "within24h": false,
-        "postedAt": "2026-12-23T15:06:58.000Z",
-        "certMatch": [
-          "AZ-104"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Consulting Project Management opening in Paris, IDF, FR (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557079148",
-        "source": "Live Microsoft Careers API"
       }
     ],
-    "last24hCount": 5,
-    "totalMicrosoftOpenings": 1886
+    "last24hCount": 10,
+    "totalMicrosoftOpenings": 1868
   }
 }
