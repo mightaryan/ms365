@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ms365.help/sitemap.xml

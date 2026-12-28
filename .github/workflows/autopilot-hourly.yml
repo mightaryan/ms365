@@ -1,0 +1,33 @@
+name: MS365.help Hourly Autopilot Sync
+
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+jobs:
+  autopilot-crawl:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run hourly Microsoft live feed crawler
+        run: npm run autopilot
+
+      - name: Commit updated autopilot snapshot
+        run: |
+          git config user.name "ms365-autopilot[bot]"
+          git config user.email "autopilot@ms365.help"
+          git add data/autopilot-cache.json
+          git diff --staged --quiet || git commit -m "chore(autopilot): hourly Microsoft feed snapshot"
+          git push

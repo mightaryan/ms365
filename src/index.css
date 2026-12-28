@@ -1,0 +1,316 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #edf9f4;
+  --bg-gradient-1: rgba(52, 211, 153, 0.22);
+  --bg-gradient-2: rgba(251, 191, 36, 0.16);
+  --bg-gradient-3: rgba(56, 189, 248, 0.16);
+
+  /* Signature Light Claymorphism Tokens */
+  --clay-bg: linear-gradient(150deg, #ffffff 0%, #f1fdf8 58%, #e4f9f0 100%);
+  --clay-bg-strong: linear-gradient(150deg, #ffffff 0%, #f4fef9 65%, #eafbf3 100%);
+  --clay-border: rgba(255, 255, 255, 0.94);
+  --clay-shadow:
+    0 20px 38px -14px rgba(12, 108, 78, 0.16),
+    0 8px 18px -6px rgba(15, 23, 42, 0.06),
+    inset 6px 6px 14px rgba(255, 255, 255, 0.98),
+    inset -6px -8px 16px rgba(16, 185, 129, 0.14);
+
+  --clay-well-bg: linear-gradient(145deg, #e5f6ee 0%, #f7fdfa 100%);
+  --clay-well-shadow:
+    inset 5px 5px 11px rgba(16, 118, 86, 0.11),
+    inset -5px -5px 11px rgba(255, 255, 255, 0.95),
+    0 1px 0 rgba(255, 255, 255, 0.85);
+
+  --text-primary: #0b251e;
+  --text-secondary: #34544c;
+  --text-muted: #5b7d74;
+  --mint-primary: #059669;
+  --mint-bright: #10b981;
+  --mint-soft: rgba(16, 185, 129, 0.14);
+  --gold-primary: #f59e0b;
+  --orange-accent: #ea580c;
+  --code-bg: #e9f9f2;
+  --code-border: rgba(255, 255, 255, 0.92);
+}
+
+html.dark {
+  --bg-canvas: #081512;
+  --bg-gradient-1: rgba(16, 185, 129, 0.22);
+  --bg-gradient-2: rgba(245, 158, 11, 0.13);
+  --bg-gradient-3: rgba(56, 189, 248, 0.14);
+
+  /* Signature Dark Matte Claymorphism Tokens */
+  --clay-bg: linear-gradient(145deg, #132d25 0%, #0d211b 65%, #0a1b16 100%);
+  --clay-bg-strong: linear-gradient(145deg, #16332a 0%, #0f251e 100%);
+  --clay-border: rgba(110, 231, 183, 0.16);
+  --clay-shadow:
+    0 22px 44px -12px rgba(0, 0, 0, 0.72),
+    0 8px 18px -6px rgba(16, 185, 129, 0.12),
+    inset 4px 5px 12px rgba(167, 243, 208, 0.11),
+    inset -6px -8px 16px rgba(0, 0, 0, 0.56);
+
+  --clay-well-bg: linear-gradient(145deg, #071410 0%, #0c1f19 100%);
+  --clay-well-shadow:
+    inset 5px 5px 12px rgba(0, 0, 0, 0.65),
+    inset -4px -4px 10px rgba(52, 211, 153, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.05);
+
+  --text-primary: #ecfdf5;
+  --text-secondary: #b7ded0;
+  --text-muted: #7aa79a;
+  --mint-primary: #34d399;
+  --mint-bright: #10b981;
+  --mint-soft: rgba(52, 211, 153, 0.15);
+  --gold-primary: #fbbf24;
+  --orange-accent: #fb923c;
+  --code-bg: #081814;
+  --code-border: rgba(52, 211, 153, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+h1, h2, h3, .font-display {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+code, pre, .font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Soft Clay Pastel Mint + Amber-Gold Backdrop */
+.mint-aurora-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(54rem 38rem at 10% -4%, var(--bg-gradient-1), transparent 65%),
+    radial-gradient(44rem 34rem at 92% 6%, var(--bg-gradient-2), transparent 60%),
+    radial-gradient(48rem 34rem at 52% 96%, var(--bg-gradient-3), transparent 65%),
+    var(--bg-canvas);
+}
+
+.mint-grid-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(16, 185, 129, 0.13) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), transparent 88%);
+}
+
+/* Core Puffy Claymorphic Panels */
+.glass-card {
+  background: var(--clay-bg);
+  border: 2px solid var(--clay-border);
+  box-shadow: var(--clay-shadow);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.glass-card-strong {
+  background: var(--clay-bg-strong);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 2px solid var(--clay-border);
+  box-shadow: var(--clay-shadow);
+}
+
+.glass-3d-hover {
+  will-change: transform;
+}
+
+.glass-3d-hover:hover {
+  transform: translateY(-5px) scale(1.006);
+  border-color: rgba(251, 191, 36, 0.55);
+  box-shadow:
+    0 28px 50px -16px rgba(12, 108, 78, 0.22),
+    0 12px 24px -10px rgba(245, 158, 11, 0.18),
+    inset 6px 6px 16px rgba(255, 255, 255, 0.96),
+    inset -6px -8px 16px rgba(16, 185, 129, 0.18);
+}
+
+html.dark .glass-3d-hover:hover {
+  border-color: rgba(251, 191, 36, 0.42);
+  box-shadow:
+    0 28px 52px -14px rgba(0, 0, 0, 0.8),
+    0 10px 24px -10px rgba(245, 158, 11, 0.18),
+    inset 4px 5px 12px rgba(167, 243, 208, 0.16),
+    inset -6px -8px 16px rgba(0, 0, 0, 0.6);
+}
+
+/* Soft Pressed Clay Wells (inputs, tables, checklists) */
+.skeuo-well {
+  background: var(--clay-well-bg);
+  box-shadow: var(--clay-well-shadow);
+  border: 1.5px solid var(--clay-border);
+}
+
+/* Puffy Tactile Clay Mint Action Button */
+.mint-pill-btn {
+  background: linear-gradient(155deg, #34d399 0%, #10b981 55%, #059669 100%);
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 12px 22px -8px rgba(16, 185, 129, 0.55),
+    inset 3px 4px 8px rgba(255, 255, 255, 0.45),
+    inset -3px -5px 9px rgba(4, 120, 87, 0.55);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.mint-pill-btn:hover {
+  transform: translateY(-2px) scale(1.015);
+  filter: brightness(1.04);
+  box-shadow:
+    0 16px 26px -8px rgba(16, 185, 129, 0.62),
+    inset 3px 4px 9px rgba(255, 255, 255, 0.55),
+    inset -3px -5px 9px rgba(4, 120, 87, 0.55);
+}
+
+.mint-pill-btn:active {
+  transform: translateY(1px) scale(0.985);
+  box-shadow:
+    0 4px 10px -4px rgba(16, 185, 129, 0.45),
+    inset 4px 5px 10px rgba(4, 120, 87, 0.55),
+    inset -2px -2px 6px rgba(255, 255, 255, 0.25);
+}
+
+/* Puffy Tactile Clay Amber-Gold Action Button */
+.gold-pill-btn {
+  background: linear-gradient(155deg, #fbbf24 0%, #f59e0b 55%, #ea580c 100%);
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.52);
+  box-shadow:
+    0 12px 22px -8px rgba(245, 158, 11, 0.52),
+    inset 3px 4px 8px rgba(255, 255, 255, 0.52),
+    inset -3px -5px 9px rgba(194, 65, 12, 0.52);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.gold-pill-btn:hover {
+  transform: translateY(-2px) scale(1.015);
+  filter: brightness(1.04);
+  box-shadow:
+    0 16px 26px -8px rgba(245, 158, 11, 0.62),
+    inset 3px 4px 9px rgba(255, 255, 255, 0.6),
+    inset -3px -5px 9px rgba(194, 65, 12, 0.52);
+}
+
+.gold-pill-btn:active {
+  transform: translateY(1px) scale(0.985);
+  box-shadow:
+    0 4px 10px -4px rgba(234, 88, 12, 0.45),
+    inset 4px 5px 10px rgba(194, 65, 12, 0.52),
+    inset -2px -2px 6px rgba(255, 255, 255, 0.28);
+}
+
+/* Soft Clay Orange-Gold Badge */
+.gold-accent-badge {
+  background: linear-gradient(145deg, #fef3c7 0%, #fde68a 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  color: #b45309;
+  box-shadow:
+    0 6px 14px -6px rgba(245, 158, 11, 0.35),
+    inset 2px 2px 5px rgba(255, 255, 255, 0.9),
+    inset -2px -3px 6px rgba(245, 158, 11, 0.22);
+}
+
+html.dark .gold-accent-badge {
+  background: linear-gradient(145deg, rgba(245, 158, 11, 0.28) 0%, rgba(234, 88, 12, 0.22) 100%);
+  border: 1.5px solid rgba(251, 191, 36, 0.35);
+  color: #fcd34d;
+  box-shadow:
+    0 8px 16px -6px rgba(0, 0, 0, 0.55),
+    inset 2px 2px 6px rgba(253, 224, 71, 0.16),
+    inset -2px -3px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Soft Clay Pressed Code Console */
+.code-glass {
+  background: var(--code-bg);
+  border: 1.5px solid var(--code-border);
+  box-shadow: var(--clay-well-shadow);
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(16, 185, 129, 0.35);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 158, 11, 0.55);
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.78;
+  }
+  70% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.live-pulse-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: currentColor;
+  animation: pulse-ring 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-float-gentle {
+  animation: float-gentle 4.5s ease-in-out infinite;
+}
+
+@keyframes panel-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-panel-reveal {
+  animation: panel-reveal 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
