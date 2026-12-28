@@ -21,14 +21,34 @@ const ORBIT_APPS: OrbitAppNode[] = [
     id: 'teams',
     label: 'Microsoft Teams',
     target: 'health',
-    gradient: 'linear-gradient(145deg, #8b80fc 0%, #5b4ce2 100%)',
-    shadow: '0 14px 26px -8px rgba(91, 76, 226, 0.55), inset 2px 3px 6px rgba(255,255,255,0.45), inset -2px -4px 8px rgba(49, 46, 129, 0.45)',
+    gradient: 'linear-gradient(145deg, #8e85f2 0%, #685cd9 55%, #5548c7 100%)',
+    shadow:
+      '0 14px 26px -8px rgba(85, 72, 199, 0.52), inset 2px 3px 6px rgba(255,255,255,0.48), inset -3px -5px 9px rgba(42, 34, 128, 0.45)',
     icon: (s) => (
-      <svg width={s} height={s} viewBox="0 0 32 32" fill="none">
-        <circle cx="22.2" cy="10.2" r="3" fill="#E0E7FF" />
-        <rect x="16.8" y="14.2" width="9.8" height="9.4" rx="3.5" fill="#C7D2FE" />
-        <rect x="5" y="9" width="14.2" height="14.2" rx="4" fill="#FFFFFF" />
-        <path d="M9.6 13.2H14.6M12.1 13.2V19.6" stroke="#5B4CE2" strokeWidth="2.4" strokeLinecap="round" />
+      <svg width={s} height={s} viewBox="0 0 36 36" fill="none">
+        <defs>
+          <linearGradient id="hero-tm-badge" x1="5" y1="9" x2="21" y2="26" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#5D50D6" />
+            <stop offset="100%" stopColor="#3B2FA8" />
+          </linearGradient>
+        </defs>
+        {/* Back team silhouettes */}
+        <circle cx="26.5" cy="11.5" r="2.7" fill="#5D51D4" />
+        <rect x="22.5" y="15.2" width="7.5" height="9" rx="3.5" fill="#5D51D4" />
+        <circle cx="19.5" cy="9.8" r="3.6" fill="#4B3EC4" />
+        <rect x="13.5" y="14.2" width="11.5" height="12.5" rx="4.5" fill="#4B3EC4" />
+        {/* Front Teams T square */}
+        <rect
+          x="5.5"
+          y="10.2"
+          width="15.2"
+          height="15.2"
+          rx="4"
+          fill="url(#hero-tm-badge)"
+          stroke="rgba(255,255,255,0.28)"
+          strokeWidth="0.9"
+        />
+        <path d="M10.1 14.5H16.1M13.1 14.5V21.5" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" />
       </svg>
     ),
   },
@@ -36,14 +56,33 @@ const ORBIT_APPS: OrbitAppNode[] = [
     id: 'windows',
     label: 'Windows 11 / CSP',
     target: 'store',
-    gradient: 'linear-gradient(145deg, #60b8ff 0%, #1d7de8 100%)',
-    shadow: '0 14px 26px -8px rgba(29, 125, 232, 0.55), inset 2px 3px 6px rgba(255,255,255,0.5), inset -2px -4px 8px rgba(12, 74, 158, 0.45)',
+    gradient: 'linear-gradient(145deg, #529ef8 0%, #2f7ae5 55%, #1d5fd0 100%)',
+    shadow:
+      '0 14px 26px -8px rgba(29, 95, 208, 0.52), inset 2px 3px 6px rgba(255,255,255,0.5), inset -3px -5px 9px rgba(15, 52, 130, 0.45)',
     icon: (s) => (
-      <svg width={s} height={s} viewBox="0 0 32 32" fill="none">
-        <rect x="5.5" y="5.5" width="9.5" height="9.5" rx="2.2" fill="#FFFFFF" />
-        <rect x="17" y="5.5" width="9.5" height="9.5" rx="2.2" fill="#E0F2FE" />
-        <rect x="5.5" y="17" width="9.5" height="9.5" rx="2.2" fill="#E0F2FE" />
-        <rect x="17" y="17" width="9.5" height="9.5" rx="2.2" fill="#FFFFFF" />
+      <svg width={s} height={s} viewBox="0 0 36 36" fill="none">
+        <defs>
+          <linearGradient id="hero-win-tl" x1="7" y1="7" x2="17" y2="17" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#B8E9FF" />
+            <stop offset="100%" stopColor="#6ECBFF" />
+          </linearGradient>
+          <linearGradient id="hero-win-tr" x1="19" y1="7" x2="29" y2="17" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#94DEFF" />
+            <stop offset="100%" stopColor="#4BB7FA" />
+          </linearGradient>
+          <linearGradient id="hero-win-bl" x1="7" y1="19" x2="17" y2="29" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#7FD3FF" />
+            <stop offset="100%" stopColor="#3DA4F2" />
+          </linearGradient>
+          <linearGradient id="hero-win-br" x1="19" y1="19" x2="29" y2="29" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#63C2FF" />
+            <stop offset="100%" stopColor="#268DE6" />
+          </linearGradient>
+        </defs>
+        <rect x="7" y="7" width="10" height="10" rx="2" fill="url(#hero-win-tl)" />
+        <rect x="19" y="7" width="10" height="10" rx="2" fill="url(#hero-win-tr)" />
+        <rect x="7" y="19" width="10" height="10" rx="2" fill="url(#hero-win-bl)" />
+        <rect x="19" y="19" width="10" height="10" rx="2" fill="url(#hero-win-br)" />
       </svg>
     ),
   },
@@ -51,14 +90,45 @@ const ORBIT_APPS: OrbitAppNode[] = [
     id: 'sharepoint',
     label: 'SharePoint & Tenant',
     target: 'tenant',
-    gradient: 'linear-gradient(145deg, #2dd4bf 0%, #0f766e 100%)',
-    shadow: '0 14px 26px -8px rgba(15, 118, 110, 0.55), inset 2px 3px 6px rgba(255,255,255,0.45), inset -2px -4px 8px rgba(17, 94, 89, 0.45)',
+    gradient: 'linear-gradient(145deg, #2cbcb0 0%, #128e8f 55%, #0c6c70 100%)',
+    shadow:
+      '0 14px 26px -8px rgba(12, 108, 112, 0.52), inset 2px 3px 6px rgba(255,255,255,0.45), inset -3px -5px 9px rgba(7, 66, 70, 0.48)',
     icon: (s) => (
-      <svg width={s} height={s} viewBox="0 0 32 32" fill="none">
-        <circle cx="15.5" cy="11.5" r="6.5" fill="#99F6E4" fillOpacity="0.85" />
-        <circle cx="21.8" cy="17.5" r="5" fill="#CCFBF1" fillOpacity="0.85" />
-        <rect x="5.5" y="11" width="12.5" height="12.5" rx="3.4" fill="#FFFFFF" />
-        <text x="11.75" y="20.4" textAnchor="middle" fill="#0F766E" fontSize="10" fontWeight="900">S</text>
+      <svg width={s} height={s} viewBox="0 0 36 36" fill="none">
+        <defs>
+          <linearGradient id="hero-sp-a" x1="11" y1="5" x2="24" y2="18" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#2CE0D2" />
+            <stop offset="100%" stopColor="#0C8B8C" />
+          </linearGradient>
+          <linearGradient id="hero-sp-b" x1="18" y1="13" x2="31" y2="25" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#5CF0E4" />
+            <stop offset="100%" stopColor="#14A8A6" />
+          </linearGradient>
+          <linearGradient id="hero-sp-c" x1="11" y1="19" x2="23" y2="30" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#7DF5EB" />
+            <stop offset="100%" stopColor="#21BBAE" />
+          </linearGradient>
+          <linearGradient id="hero-sp-front" x1="5" y1="11" x2="19" y2="25" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#0D757D" />
+            <stop offset="100%" stopColor="#074B53" />
+          </linearGradient>
+        </defs>
+        <circle cx="17.5" cy="12" r="7" fill="url(#hero-sp-a)" />
+        <circle cx="24" cy="19" r="5.8" fill="url(#hero-sp-b)" />
+        <circle cx="16.8" cy="24.5" r="4.8" fill="url(#hero-sp-c)" />
+        <rect
+          x="5.5"
+          y="11"
+          width="14.2"
+          height="14.2"
+          rx="3.6"
+          fill="url(#hero-sp-front)"
+          stroke="rgba(255,255,255,0.28)"
+          strokeWidth="0.9"
+        />
+        <text x="12.6" y="21.4" textAnchor="middle" fill="#FFFFFF" fontSize="10.2" fontWeight="800" fontFamily="sans-serif">
+          S
+        </text>
       </svg>
     ),
   },
@@ -66,20 +136,83 @@ const ORBIT_APPS: OrbitAppNode[] = [
     id: 'copilot',
     label: 'Copilot AI & News',
     target: 'news',
-    gradient: 'linear-gradient(145deg, #ffffff 0%, #e5f5f0 100%)',
-    shadow: '0 14px 26px -8px rgba(16, 185, 129, 0.35), inset 2px 3px 6px rgba(255,255,255,0.95), inset -2px -4px 8px rgba(148, 163, 184, 0.35)',
-    icon: (s) => <MsProductLogo product="copilot" size={s} />,
+    gradient: 'linear-gradient(145deg, #ffffff 0%, #eff8f5 60%, #deeee8 100%)',
+    shadow:
+      '0 14px 26px -8px rgba(15, 118, 110, 0.28), inset 2px 3px 6px rgba(255,255,255,0.95), inset -3px -5px 9px rgba(148, 163, 184, 0.34)',
+    icon: (s) => (
+      <svg width={Math.round(s * 1.12)} height={Math.round(s * 1.12)} viewBox="0 0 36 36" fill="none">
+        <defs>
+          <linearGradient id="hero-cop-blue" x1="6" y1="6" x2="22" y2="20" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#38BDF8" />
+            <stop offset="100%" stopColor="#2563EB" />
+          </linearGradient>
+          <linearGradient id="hero-cop-mint" x1="16" y1="6" x2="31" y2="22" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#2DD4BF" />
+            <stop offset="55%" stopColor="#10B981" />
+            <stop offset="100%" stopColor="#3B82F6" />
+          </linearGradient>
+          <linearGradient id="hero-cop-warm" x1="6" y1="17" x2="23" y2="30" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#FB923C" />
+            <stop offset="55%" stopColor="#FBBF24" />
+            <stop offset="100%" stopColor="#F43F5E" />
+          </linearGradient>
+          <linearGradient id="hero-cop-pink" x1="14" y1="16" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#EC4899" />
+            <stop offset="55%" stopColor="#A855F7" />
+            <stop offset="100%" stopColor="#6366F1" />
+          </linearGradient>
+        </defs>
+        {/* Top-right emerald/sky wing */}
+        <path
+          d="M21.8 7.6C25.8 7.6 29.4 10.6 29.4 15C29.4 18.8 26.8 21.8 23.2 21.8C19.6 21.8 18 18.2 18 14.2C18 10.4 19.6 7.6 21.8 7.6Z"
+          fill="url(#hero-cop-mint)"
+        />
+        {/* Bottom-left amber/coral fold */}
+        <path
+          d="M6.8 21.2C6.8 17.2 9.8 14.4 13.6 14.4C17.2 14.4 18.8 17.8 18.8 21.8C18.8 25.8 16.4 28.4 13 28.4C9.2 28.4 6.8 25.2 6.8 21.2Z"
+          fill="url(#hero-cop-warm)"
+        />
+        {/* Top-left cobalt ribbon crossing over */}
+        <path
+          d="M12.2 7.6C8.6 7.6 6.4 10.6 6.4 14.2C6.4 16.8 8.2 19.2 11.4 19.2H18.4C21.2 19.2 22.8 17.4 22.8 14.8C22.8 11 19 7.6 12.2 7.6Z"
+          fill="url(#hero-cop-blue)"
+        />
+        {/* Bottom-right magenta/violet ribbon crossing front */}
+        <path
+          d="M24 28.4C27.6 28.4 29.6 25.4 29.6 21.8C29.6 19.2 27.8 16.8 24.6 16.8H17.6C14.8 16.8 13.2 18.6 13.2 21.2C13.2 25 17 28.4 24 28.4Z"
+          fill="url(#hero-cop-pink)"
+        />
+        {/* Inner glowing crease highlights */}
+        <path d="M12 10.5C15.5 10.5 18 12 19.2 14.4" stroke="rgba(255,255,255,0.65)" strokeWidth="1.6" strokeLinecap="round" />
+        <path d="M24 25.5C20.5 25.5 18 24 16.8 21.6" stroke="rgba(255,255,255,0.55)" strokeWidth="1.6" strokeLinecap="round" />
+      </svg>
+    ),
   },
   {
     id: 'azure',
     label: 'Azure 3D Academy',
     target: 'academy',
-    gradient: 'linear-gradient(145deg, #62c5ff 0%, #0284c7 100%)',
-    shadow: '0 14px 26px -8px rgba(2, 132, 199, 0.55), inset 2px 3px 6px rgba(255,255,255,0.5), inset -2px -4px 8px rgba(7, 89, 133, 0.45)',
+    gradient: 'linear-gradient(145deg, #74ccfa 0%, #48a7e8 55%, #2b88d0 100%)',
+    shadow:
+      '0 14px 26px -8px rgba(43, 136, 208, 0.52), inset 2px 3px 6px rgba(255,255,255,0.55), inset -3px -5px 9px rgba(12, 74, 130, 0.42)',
     icon: (s) => (
-      <svg width={s} height={s} viewBox="0 0 32 32" fill="none">
-        <path d="M14.5 5.5L5.5 24.5H12L17.8 11.8L14.5 5.5Z" fill="#E0F2FE" />
-        <path d="M16.2 8.4L12.3 18.8H20.8L14.2 26.2H26.6L16.2 8.4Z" fill="#FFFFFF" />
+      <svg width={s} height={s} viewBox="0 0 36 36" fill="none">
+        <defs>
+          <linearGradient id="hero-az-l" x1="14" y1="6" x2="7" y2="27" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#1D9BF0" />
+            <stop offset="100%" stopColor="#0369A1" />
+          </linearGradient>
+          <linearGradient id="hero-az-r" x1="18" y1="8" x2="29" y2="28" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#0284C7" />
+            <stop offset="100%" stopColor="#0C4A82" />
+          </linearGradient>
+        </defs>
+        {/* Left leg of Azure A */}
+        <path d="M16.2 6.5L6.5 27.5H13.6L19.5 13.8L16.2 6.5Z" fill="url(#hero-az-l)" />
+        {/* Deep prism fold + right leg */}
+        <path d="M17.8 9.2L13.5 20.6H21.2L14 28.5H29.5L17.8 9.2Z" fill="url(#hero-az-r)" />
+        {/* Glossy ridge */}
+        <path d="M16.2 6.5L10.8 18.8" stroke="rgba(255,255,255,0.45)" strokeWidth="1.2" strokeLinecap="round" />
       </svg>
     ),
   },
@@ -87,17 +220,36 @@ const ORBIT_APPS: OrbitAppNode[] = [
     id: 'onedrive',
     label: 'OneDrive & Cloud',
     target: 'roadmap',
-    gradient: 'linear-gradient(145deg, #4f9cff 0%, #1d4ed8 100%)',
-    shadow: '0 14px 26px -8px rgba(29, 78, 216, 0.55), inset 2px 3px 6px rgba(255,255,255,0.45), inset -2px -4px 8px rgba(30, 58, 138, 0.48)',
+    gradient: 'linear-gradient(145deg, #4b94f6 0%, #266cd9 55%, #1851b8 100%)',
+    shadow:
+      '0 14px 26px -8px rgba(24, 81, 184, 0.55), inset 2px 3px 6px rgba(255,255,255,0.48), inset -3px -5px 9px rgba(15, 38, 102, 0.5)',
     icon: (s) => (
-      <svg width={s} height={s} viewBox="0 0 32 32" fill="none">
+      <svg width={s} height={s} viewBox="0 0 36 36" fill="none">
+        <defs>
+          <linearGradient id="hero-od-back" x1="9" y1="11" x2="26" y2="25" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#5BB8FF" />
+            <stop offset="100%" stopColor="#2A7CEB" />
+          </linearGradient>
+          <linearGradient id="hero-od-left" x1="6" y1="15" x2="19" y2="26" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#3B9EF9" />
+            <stop offset="100%" stopColor="#1D67D6" />
+          </linearGradient>
+          <linearGradient id="hero-od-front" x1="14" y1="15" x2="30" y2="27" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#B8EAFF" />
+            <stop offset="100%" stopColor="#66C7FF" />
+          </linearGradient>
+        </defs>
         <path
-          d="M12.2 12.2C8.8 12.2 6 14.9 6 18.2C6 21.4 8.6 24 11.9 24H21.6C24.6 24 27 21.7 27 18.8C27 16.2 25.1 14.1 22.6 13.8C21.3 10.9 18.4 9 15.1 9C12.5 9 10.1 10.3 8.8 12.4"
-          fill="#DBEAFE"
+          d="M17.2 10.2C13.6 10.2 10.5 12.6 9.5 16L22.5 22.5H25.2C28 22.5 30 20.2 30 17.5C30 14.8 27.9 12.6 25.1 12.5C23.5 11.1 20.6 10.2 17.2 10.2Z"
+          fill="url(#hero-od-back)"
         />
         <path
-          d="M12.8 15.6C10.3 15.6 8.3 17.5 8.3 19.9C8.3 22.2 10.2 24 12.6 24H22C24.3 24 26.1 22.3 26.1 20.2C26.1 18.3 24.6 16.8 22.7 16.7C21.6 14.8 19.6 13.5 17.2 13.5C15.3 13.5 13.7 14.3 12.8 15.6Z"
-          fill="#FFFFFF"
+          d="M12.2 14.8C8.6 14.8 5.8 17.5 5.8 20.9C5.8 24.3 8.5 26.8 12 26.8H19.6L16.5 16.5C15.3 15.4 13.8 14.8 12.2 14.8Z"
+          fill="url(#hero-od-left)"
+        />
+        <path
+          d="M19.8 15.6C17.2 15.6 14.9 17.1 13.8 19.3C12 19.6 10.6 21.1 10.6 23C10.6 25.1 12.3 26.8 14.4 26.8H25.4C28.1 26.8 30.2 24.7 30.2 22C30.2 19.4 28.1 17.3 25.5 17.2C24.2 16.2 22.1 15.6 19.8 15.6Z"
+          fill="url(#hero-od-front)"
         />
       </svg>
     ),
@@ -106,14 +258,39 @@ const ORBIT_APPS: OrbitAppNode[] = [
     id: 'outlook',
     label: 'Exchange & Tools',
     target: 'tools',
-    gradient: 'linear-gradient(145deg, #38bdf8 0%, #0369a1 100%)',
-    shadow: '0 14px 26px -8px rgba(3, 105, 161, 0.55), inset 2px 3px 6px rgba(255,255,255,0.48), inset -2px -4px 8px rgba(12, 74, 110, 0.45)',
+    gradient: 'linear-gradient(145deg, #3c98ed 0%, #1c6ec8 55%, #1252a3 100%)',
+    shadow:
+      '0 14px 26px -8px rgba(18, 82, 163, 0.55), inset 2px 3px 6px rgba(255,255,255,0.48), inset -3px -5px 9px rgba(10, 42, 92, 0.5)',
     icon: (s) => (
-      <svg width={s} height={s} viewBox="0 0 32 32" fill="none">
-        <rect x="10" y="6.2" width="16.5" height="19.6" rx="3.4" fill="#E0F2FE" />
-        <path d="M10.5 12L18.2 17.8L26 12" stroke="#0284C7" strokeWidth="2.1" strokeLinecap="round" />
-        <rect x="4.5" y="10" width="13" height="13" rx="3.2" fill="#FFFFFF" />
-        <circle cx="11" cy="16.5" r="3.2" stroke="#0369A1" strokeWidth="2.2" />
+      <svg width={s} height={s} viewBox="0 0 36 36" fill="none">
+        <defs>
+          <linearGradient id="hero-ol-card" x1="12" y1="6" x2="29" y2="26" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#9EE0FF" />
+            <stop offset="100%" stopColor="#38A1F3" />
+          </linearGradient>
+          <linearGradient id="hero-ol-o" x1="5" y1="12" x2="18" y2="26" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#0D5CB6" />
+            <stop offset="100%" stopColor="#083A7A" />
+          </linearGradient>
+        </defs>
+        {/* Top white paper / calendar card */}
+        <rect x="13" y="6.5" width="14.5" height="12" rx="2.2" fill="#E0F2FE" />
+        <path d="M16 10H24.5M16 13H22" stroke="#60A5FA" strokeWidth="1.5" strokeLinecap="round" />
+        {/* Open envelope front */}
+        <rect x="11" y="12.5" width="19" height="15.5" rx="3.4" fill="url(#hero-ol-card)" />
+        <path d="M11.6 14L20.5 20.5L29.4 14" stroke="#E0F2FE" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        {/* Dark cobalt Outlook O badge */}
+        <rect
+          x="5.5"
+          y="12"
+          width="13.5"
+          height="13.5"
+          rx="3.4"
+          fill="url(#hero-ol-o)"
+          stroke="rgba(255,255,255,0.3)"
+          strokeWidth="0.9"
+        />
+        <circle cx="12.25" cy="18.75" r="3.4" stroke="#FFFFFF" strokeWidth="2.1" />
       </svg>
     ),
   },
@@ -128,34 +305,132 @@ const PILLAR_NODES: { label: string; sub: string; section: SectionId; logo: MsPr
   { label: 'Roadmaps', sub: 'Deprecations & CLI', section: 'roadmap', logo: 'teams' },
 ];
 
-const TILT_DEG = -10;
-const TILT_RAD = (TILT_DEG * Math.PI) / 180;
+const PRIMARY_TILT_DEG = -11;
+const PRIMARY_TILT_RAD = (PRIMARY_TILT_DEG * Math.PI) / 180;
+
+const SECONDARY_TILT_DEG = 16;
+const SECONDARY_TILT_RAD = (SECONDARY_TILT_DEG * Math.PI) / 180;
 
 function computeOrbitPosition(
   angleRad: number,
   cx: number,
   cy: number,
   rx: number,
-  ry: number
+  ry: number,
+  tiltRad = PRIMARY_TILT_RAD
 ) {
-  const cosT = Math.cos(TILT_RAD);
-  const sinT = Math.sin(TILT_RAD);
+  const cosT = Math.cos(tiltRad);
+  const sinT = Math.sin(tiltRad);
   const u = rx * Math.cos(angleRad);
   const v = ry * Math.sin(angleRad);
   const x = cx + u * cosT - v * sinT;
   const y = cy + u * sinT + v * cosT;
-  const depth = Math.sin(angleRad); // -1 = top/back, +1 = bottom/front
+  const depth = Math.sin(angleRad);
   return { x, y, depth };
 }
+
+interface FloatingBubbleSpec {
+  left: string;
+  top: string;
+  size: number;
+  zIndex: number;
+  bg: string;
+  kind: 'sphere' | 'star';
+  delay: string;
+}
+
+const DECOR_BUBBLES: FloatingBubbleSpec[] = [
+  {
+    left: '28%',
+    top: '13%',
+    size: 16,
+    zIndex: 7,
+    bg: 'radial-gradient(circle at 32% 30%, #ffffff 0%, #86d6b5 48%, #4da885 100%)',
+    kind: 'sphere',
+    delay: '0s',
+  },
+  {
+    left: '36%',
+    top: '17%',
+    size: 8,
+    zIndex: 7,
+    bg: 'radial-gradient(circle at 32% 30%, #ffffff 0%, #f5c36b 55%, #d69324 100%)',
+    kind: 'sphere',
+    delay: '0.6s',
+  },
+  {
+    left: '74%',
+    top: '30%',
+    size: 12,
+    zIndex: 7,
+    bg: '#f5cc6c',
+    kind: 'star',
+    delay: '0.3s',
+  },
+  {
+    left: '84%',
+    top: '56%',
+    size: 13,
+    zIndex: 27,
+    bg: 'radial-gradient(circle at 32% 30%, #ffffff 0%, #98ddc2 52%, #55b08f 100%)',
+    kind: 'sphere',
+    delay: '1.1s',
+  },
+  {
+    left: '79%',
+    top: '62%',
+    size: 7,
+    zIndex: 27,
+    bg: 'radial-gradient(circle at 32% 30%, #ffffff 0%, #f7cf86 58%, #db9b2f 100%)',
+    kind: 'sphere',
+    delay: '1.4s',
+  },
+  {
+    left: '72%',
+    top: '83%',
+    size: 14,
+    zIndex: 27,
+    bg: '#f5cc6c',
+    kind: 'star',
+    delay: '0.9s',
+  },
+  {
+    left: '44%',
+    top: '82%',
+    size: 14,
+    zIndex: 27,
+    bg: 'radial-gradient(circle at 32% 30%, #ffffff 0%, #f4c16a 52%, #cc891f 100%)',
+    kind: 'sphere',
+    delay: '1.7s',
+  },
+  {
+    left: '21%',
+    top: '76%',
+    size: 11,
+    zIndex: 7,
+    bg: 'radial-gradient(circle at 32% 30%, #ffffff 0%, #d2efe4 55%, #8ec7b1 100%)',
+    kind: 'sphere',
+    delay: '0.4s',
+  },
+  {
+    left: '16%',
+    top: '39%',
+    size: 12,
+    zIndex: 7,
+    bg: '#f5cc6c',
+    kind: 'star',
+    delay: '1.2s',
+  },
+];
 
 export function Hero3DConstellation({ theme = 'dark', onNavigate }: Hero3DConstellationProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   const nodeRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const pausedRef = useRef(false);
-  const angleOffsetRef = useRef(0.35);
+  const angleOffsetRef = useRef(0.32);
 
   const [hoveredApp, setHoveredApp] = useState<string | null>(null);
-  const [stageSize, setStageSize] = useState({ w: 480, h: 350 });
+  const [stageSize, setStageSize] = useState({ w: 480, h: 356 });
 
   useEffect(() => {
     const el = stageRef.current;
@@ -177,13 +452,25 @@ export function Hero3DConstellation({ theme = 'dark', onNavigate }: Hero3DConste
     const cy = stageSize.h / 2 - 2;
     const rx = Math.min(Math.max(stageSize.w * 0.385, 108), 210);
     const ry = Math.min(Math.max(stageSize.h * 0.25, 62), 88);
-    const leftPt = computeOrbitPosition(Math.PI, cx, cy, rx, ry);
-    const rightPt = computeOrbitPosition(0, cx, cy, rx, ry);
 
-    // Upper/back half (theta: PI -> 2*PI) and lower/front half (theta: 0 -> PI)
-    const backArcPath = `M ${leftPt.x.toFixed(2)} ${leftPt.y.toFixed(2)} A ${rx.toFixed(2)} ${ry.toFixed(2)} ${TILT_DEG} 0 1 ${rightPt.x.toFixed(2)} ${rightPt.y.toFixed(2)}`;
-    const frontArcPath = `M ${rightPt.x.toFixed(2)} ${rightPt.y.toFixed(2)} A ${rx.toFixed(2)} ${ry.toFixed(2)} ${TILT_DEG} 0 1 ${leftPt.x.toFixed(2)} ${leftPt.y.toFixed(2)}`;
-    return { cx, cy, rx, ry, backArcPath, frontArcPath };
+    const leftPt = computeOrbitPosition(Math.PI, cx, cy, rx, ry, PRIMARY_TILT_RAD);
+    const rightPt = computeOrbitPosition(0, cx, cy, rx, ry, PRIMARY_TILT_RAD);
+
+    const rx2 = rx * 0.94;
+    const ry2 = ry * 1.06;
+    const leftPt2 = computeOrbitPosition(Math.PI, cx, cy, rx2, ry2, SECONDARY_TILT_RAD);
+    const rightPt2 = computeOrbitPosition(0, cx, cy, rx2, ry2, SECONDARY_TILT_RAD);
+
+    return {
+      cx,
+      cy,
+      rx,
+      ry,
+      backArcPath: `M ${leftPt.x.toFixed(2)} ${leftPt.y.toFixed(2)} A ${rx.toFixed(2)} ${ry.toFixed(2)} ${PRIMARY_TILT_DEG} 0 1 ${rightPt.x.toFixed(2)} ${rightPt.y.toFixed(2)}`,
+      frontArcPath: `M ${rightPt.x.toFixed(2)} ${rightPt.y.toFixed(2)} A ${rx.toFixed(2)} ${ry.toFixed(2)} ${PRIMARY_TILT_DEG} 0 1 ${leftPt.x.toFixed(2)} ${leftPt.y.toFixed(2)}`,
+      secBackArcPath: `M ${leftPt2.x.toFixed(2)} ${leftPt2.y.toFixed(2)} A ${rx2.toFixed(2)} ${ry2.toFixed(2)} ${SECONDARY_TILT_DEG} 0 1 ${rightPt2.x.toFixed(2)} ${rightPt2.y.toFixed(2)}`,
+      secFrontArcPath: `M ${rightPt2.x.toFixed(2)} ${rightPt2.y.toFixed(2)} A ${rx2.toFixed(2)} ${ry2.toFixed(2)} ${SECONDARY_TILT_DEG} 0 1 ${leftPt2.x.toFixed(2)} ${leftPt2.y.toFixed(2)}`,
+    };
   }, [stageSize]);
 
   useEffect(() => {
@@ -193,10 +480,10 @@ export function Hero3DConstellation({ theme = 'dark', onNavigate }: Hero3DConste
         const el = nodeRefs.current[idx];
         if (!el) return;
         const theta = baseAngle + (idx * Math.PI * 2) / ORBIT_APPS.length;
-        const { x, y, depth } = computeOrbitPosition(theta, cx, cy, rx, ry);
-        const norm = (depth + 1) / 2; // 0 (back) .. 1 (front)
-        const scale = 0.82 + norm * 0.28;
-        const opacity = 0.78 + norm * 0.22;
+        const { x, y, depth } = computeOrbitPosition(theta, cx, cy, rx, ry, PRIMARY_TILT_RAD);
+        const norm = (depth + 1) / 2;
+        const scale = 0.84 + norm * 0.27;
+        const opacity = 0.82 + norm * 0.18;
         const zIndex = depth >= 0 ? Math.round(30 + depth * 12) : Math.round(8 + (depth + 1) * 7);
 
         el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) scale(${scale.toFixed(3)})`;
@@ -213,7 +500,7 @@ export function Hero3DConstellation({ theme = 'dark', onNavigate }: Hero3DConste
       const dt = Math.min((now - lastTs) / 1000, 0.06);
       lastTs = now;
       if (!pausedRef.current) {
-        angleOffsetRef.current = (angleOffsetRef.current + dt * 0.36) % (Math.PI * 2);
+        angleOffsetRef.current = (angleOffsetRef.current + dt * 0.34) % (Math.PI * 2);
       }
       applyPositions(angleOffsetRef.current);
       rafId = requestAnimationFrame(tick);
@@ -223,30 +510,30 @@ export function Hero3DConstellation({ theme = 'dark', onNavigate }: Hero3DConste
   }, [orbitGeo]);
 
   const isDark = theme === 'dark';
-  const tilePx = stageSize.w < 400 ? 44 : 52;
-  const iconPx = stageSize.w < 400 ? 24 : 28;
+  const tilePx = stageSize.w < 400 ? 45 : 54;
+  const iconPx = stageSize.w < 400 ? 28 : 34;
 
   return (
     <div className="relative flex flex-col">
-      {/* Transparent 3D Frosted Microsoft Cloud + Orbiting App Ring (Zero Box Background) */}
+      {/* Transparent 3D Volumetric Frosted Cloud + Twin 3D Rings + 7 Orbiting Accurate Clay Apps */}
       <div
         ref={stageRef}
         aria-label="Interactive 3D Microsoft Cloud surrounded by rotating Microsoft apps"
-        className="relative h-[290px] sm:h-[356px] w-full flex items-center justify-center select-none overflow-visible bg-transparent"
+        className="relative h-[296px] sm:h-[360px] w-full flex items-center justify-center select-none overflow-visible bg-transparent"
       >
-        {/* Subtle ambient radial aura behind cloud (no rectangular card) */}
+        {/* Soft Ambient Glow behind Cloud */}
         <div
           className="pointer-events-none absolute rounded-full blur-3xl"
           style={{
-            width: Math.min(stageSize.w * 0.56, 270),
-            height: 170,
+            width: Math.min(stageSize.w * 0.58, 280),
+            height: 175,
             background: isDark
-              ? 'radial-gradient(circle, rgba(16,185,129,0.24) 0%, rgba(56,189,248,0.14) 55%, transparent 78%)'
-              : 'radial-gradient(circle, rgba(16,185,129,0.22) 0%, rgba(251,191,36,0.14) 55%, transparent 78%)',
+              ? 'radial-gradient(circle, rgba(16,185,129,0.22) 0%, rgba(251,191,36,0.12) 55%, transparent 78%)'
+              : 'radial-gradient(circle, rgba(16,185,129,0.18) 0%, rgba(251,191,36,0.16) 55%, transparent 78%)',
           }}
         />
 
-        {/* Back Half of Same Orbital Ring (behind cloud top) */}
+        {/* Back Half of Both 3D Tubular Orbital Rings (behind cloud) */}
         <svg
           width={stageSize.w}
           height={stageSize.h}
@@ -255,98 +542,120 @@ export function Hero3DConstellation({ theme = 'dark', onNavigate }: Hero3DConste
           style={{ zIndex: 5 }}
         >
           <defs>
-            <linearGradient id="ms-ring-back" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor={isDark ? '#6ee7b7' : '#10b981'} stopOpacity="0.22" />
-              <stop offset="50%" stopColor={isDark ? '#fde68a' : '#f59e0b'} stopOpacity="0.45" />
-              <stop offset="100%" stopColor={isDark ? '#7dd3fc' : '#0ea5e9'} stopOpacity="0.22" />
+            <linearGradient id="hero-tube-back" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor={isDark ? '#86efac' : '#9edec1'} stopOpacity="0.45" />
+              <stop offset="50%" stopColor={isDark ? '#f5dca4' : '#e6cf99'} stopOpacity="0.62" />
+              <stop offset="100%" stopColor={isDark ? '#93c5fd' : '#a2dcbe'} stopOpacity="0.45" />
+            </linearGradient>
+            <linearGradient id="hero-tube-sec-back" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor={isDark ? '#a7f3d0' : '#c6ebd8'} stopOpacity="0.35" />
+              <stop offset="50%" stopColor={isDark ? '#fde68a' : '#edd9a6'} stopOpacity="0.48" />
+              <stop offset="100%" stopColor={isDark ? '#a5f3fc' : '#bce8d7'} stopOpacity="0.35" />
             </linearGradient>
           </defs>
-          <path
-            d={orbitGeo.backArcPath}
-            fill="none"
-            stroke="url(#ms-ring-back)"
-            strokeWidth="3.5"
-            strokeLinecap="round"
-          />
+          {/* Secondary back tube */}
+          <path d={orbitGeo.secBackArcPath} fill="none" stroke="rgba(10, 40, 30, 0.14)" strokeWidth="6" strokeLinecap="round" />
+          <path d={orbitGeo.secBackArcPath} fill="none" stroke="url(#hero-tube-sec-back)" strokeWidth="4" strokeLinecap="round" />
+          <path d={orbitGeo.secBackArcPath} fill="none" stroke="rgba(255,255,255,0.45)" strokeWidth="1.1" strokeLinecap="round" />
+          {/* Primary back tube */}
+          <path d={orbitGeo.backArcPath} fill="none" stroke="rgba(10, 40, 30, 0.16)" strokeWidth="7" strokeLinecap="round" />
+          <path d={orbitGeo.backArcPath} fill="none" stroke="url(#hero-tube-back)" strokeWidth="4.5" strokeLinecap="round" />
+          <path d={orbitGeo.backArcPath} fill="none" stroke="rgba(255,255,255,0.52)" strokeWidth="1.2" strokeLinecap="round" />
         </svg>
 
-        {/* Centerpiece: Cute Floating Frosted 3D Cloud + 4-Color Microsoft Logo */}
+        {/* Centerpiece: Lush Puffy Volumetric 3D Frosted Cloud + Cushion-Domed 4 Microsoft Squares */}
         <div
           className="pointer-events-none relative flex items-center justify-center animate-float-gentle"
           style={{ zIndex: 20 }}
         >
           <svg
-            width={stageSize.w < 400 ? 190 : 228}
-            height={stageSize.w < 400 ? 132 : 156}
-            viewBox="0 0 240 164"
+            width={stageSize.w < 400 ? 202 : 244}
+            height={stageSize.w < 400 ? 142 : 170}
+            viewBox="0 0 260 180"
             fill="none"
             className="overflow-visible"
             style={{
               filter: isDark
-                ? 'drop-shadow(0 22px 34px rgba(0, 0, 0, 0.55))'
-                : 'drop-shadow(0 20px 30px rgba(10, 74, 54, 0.16))',
+                ? 'drop-shadow(0 24px 36px rgba(0, 0, 0, 0.58))'
+                : 'drop-shadow(0 22px 32px rgba(16, 74, 54, 0.18))',
             }}
           >
             <defs>
-              <linearGradient id="ms-cloud-body" x1="30" y1="20" x2="210" y2="152" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor={isDark ? 'rgba(236, 253, 245, 0.34)' : 'rgba(255, 255, 255, 0.96)'} />
-                <stop offset="55%" stopColor={isDark ? 'rgba(209, 250, 229, 0.22)' : 'rgba(236, 253, 245, 0.92)'} />
-                <stop offset="100%" stopColor={isDark ? 'rgba(110, 231, 183, 0.16)' : 'rgba(209, 245, 231, 0.88)'} />
+              <radialGradient id="hero-cloud-main" cx="46%" cy="35%" r="64%">
+                <stop offset="0%" stopColor={isDark ? 'rgba(240, 253, 249, 0.44)' : 'rgba(255, 255, 255, 0.96)'} />
+                <stop offset="62%" stopColor={isDark ? 'rgba(209, 247, 232, 0.30)' : 'rgba(229, 246, 239, 0.92)'} />
+                <stop offset="100%" stopColor={isDark ? 'rgba(134, 219, 187, 0.22)' : 'rgba(195, 231, 217, 0.88)'} />
+              </radialGradient>
+              <radialGradient id="hero-cloud-puff-left" cx="42%" cy="36%" r="58%">
+                <stop offset="0%" stopColor={isDark ? 'rgba(255, 255, 255, 0.38)' : 'rgba(255, 255, 255, 0.96)'} />
+                <stop offset="70%" stopColor={isDark ? 'rgba(209, 247, 232, 0.20)' : 'rgba(218, 241, 232, 0.86)'} />
+                <stop offset="100%" stopColor={isDark ? 'rgba(134, 219, 187, 0.08)' : 'rgba(190, 226, 212, 0.55)'} />
+              </radialGradient>
+              <linearGradient id="hero-cloud-rim" x1="130" y1="20" x2="130" y2="156" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor={isDark ? 'rgba(255, 255, 255, 0.62)' : 'rgba(255, 255, 255, 0.98)'} />
+                <stop offset="100%" stopColor={isDark ? 'rgba(110, 231, 183, 0.28)' : 'rgba(167, 218, 198, 0.5)'} />
               </linearGradient>
-              <linearGradient id="ms-cloud-rim" x1="120" y1="16" x2="120" y2="148" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor={isDark ? 'rgba(255, 255, 255, 0.58)' : 'rgba(255, 255, 255, 0.98)'} />
-                <stop offset="100%" stopColor={isDark ? 'rgba(52, 211, 153, 0.24)' : 'rgba(16, 185, 129, 0.28)'} />
+              <linearGradient id="hero-ms-red" x1="92" y1="54" x2="124" y2="86" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#FF7152" />
+                <stop offset="100%" stopColor="#DF3B19" />
               </linearGradient>
-              <linearGradient id="ms-tile-red" x1="88" y1="54" x2="116" y2="82" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#FF6B4A" />
-                <stop offset="100%" stopColor="#E13E18" />
+              <linearGradient id="hero-ms-green" x1="134" y1="54" x2="166" y2="86" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#9FE028" />
+                <stop offset="100%" stopColor="#65A100" />
               </linearGradient>
-              <linearGradient id="ms-tile-green" x1="124" y1="54" x2="152" y2="82" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#99D624" />
-                <stop offset="100%" stopColor="#6AA400" />
+              <linearGradient id="hero-ms-blue" x1="92" y1="96" x2="124" y2="128" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#43C4FF" />
+                <stop offset="100%" stopColor="#0083CF" />
               </linearGradient>
-              <linearGradient id="ms-tile-blue" x1="88" y1="90" x2="116" y2="118" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#3BC1FF" />
-                <stop offset="100%" stopColor="#008AD6" />
-              </linearGradient>
-              <linearGradient id="ms-tile-yellow" x1="124" y1="90" x2="152" y2="118" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#FFD23F" />
+              <linearGradient id="hero-ms-yellow" x1="134" y1="96" x2="166" y2="128" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#FFD647" />
                 <stop offset="100%" stopColor="#EE9B00" />
               </linearGradient>
             </defs>
 
-            {/* Translucent Puffy Frosted Cloud Silhouette */}
+            {/* Outer Fluffy 3D Frosted Cloud Base */}
             <path
-              d="M62 140C39.9 140 22 122.4 22 100.7C22 81.9 35.4 66.2 53.3 62.4C58.6 38.7 79.8 21 105.2 21C124.2 21 140.9 30.9 150.4 45.9C155.3 44 160.7 43 166.3 43C190.5 43 210 61.9 211.2 85.8C215.5 91.5 218 98.7 218 106.5C218 125 203 140 184.5 140H62Z"
-              fill="url(#ms-cloud-body)"
-              stroke="url(#ms-cloud-rim)"
-              strokeWidth="2.4"
+              d="M68 154C42.6 154 22 133.6 22 108.5C22 87 37.2 69 57.6 64.5C64.2 37.8 88.2 18 117 18C138.8 18 158 29.4 168.8 46.5C174.4 44.3 180.6 43 187.2 43C214.6 43 237 64.8 238.4 92C243.4 98.4 246.4 106.5 246.4 115.2C246.4 136.6 229 154 207.6 154H68Z"
+              fill="url(#hero-cloud-main)"
+              stroke="url(#hero-cloud-rim)"
+              strokeWidth="2.2"
             />
-            {/* Top specular puff sheen */}
+            {/* Volumetric inner 3D puff spheres giving plush clay softness */}
+            <circle cx="68" cy="112" r="35" fill="url(#hero-cloud-puff-left)" />
+            <circle cx="118" cy="64" r="42" fill="url(#hero-cloud-puff-left)" />
+            <circle cx="188" cy="96" r="38" fill="url(#hero-cloud-puff-left)" />
             <ellipse
-              cx="106"
-              cy="46"
+              cx="116"
+              cy="44"
               rx="42"
-              ry="14"
-              fill={isDark ? 'rgba(255,255,255,0.22)' : 'rgba(255,255,255,0.85)'}
+              ry="13"
+              fill={isDark ? 'rgba(255,255,255,0.24)' : 'rgba(255,255,255,0.88)'}
             />
 
-            {/* 4-Color 3D Microsoft Clay Squares inside Cloud */}
-            <g style={{ filter: 'drop-shadow(0 6px 10px rgba(0, 0, 0, 0.22))' }}>
-              <rect x="86" y="54" width="30" height="30" rx="6.5" fill="url(#ms-tile-red)" />
-              <rect x="124" y="54" width="30" height="30" rx="6.5" fill="url(#ms-tile-green)" />
-              <rect x="86" y="92" width="30" height="30" rx="6.5" fill="url(#ms-tile-blue)" />
-              <rect x="124" y="92" width="30" height="30" rx="6.5" fill="url(#ms-tile-yellow)" />
-              {/* Glossy top-left highlights on each square */}
-              <rect x="89" y="56.5" width="24" height="5" rx="2.5" fill="rgba(255,255,255,0.28)" />
-              <rect x="127" y="56.5" width="24" height="5" rx="2.5" fill="rgba(255,255,255,0.28)" />
-              <rect x="89" y="94.5" width="24" height="5" rx="2.5" fill="rgba(255,255,255,0.28)" />
-              <rect x="127" y="94.5" width="24" height="5" rx="2.5" fill="rgba(255,255,255,0.28)" />
+            {/* Soft inset shadow beneath the 4 Microsoft tiles onto the cloud */}
+            <g opacity="0.22" transform="translate(0, 5)">
+              <rect x="92" y="55" width="33" height="33" rx="7.5" fill="#0B3B2E" />
+              <rect x="134" y="55" width="33" height="33" rx="7.5" fill="#0B3B2E" />
+              <rect x="92" y="97" width="33" height="33" rx="7.5" fill="#0B3B2E" />
+              <rect x="134" y="97" width="33" height="33" rx="7.5" fill="#0B3B2E" />
+            </g>
+
+            {/* 4-Color Glossy Cushion-Beveled 3D Microsoft Clay Squares */}
+            <g>
+              <rect x="92" y="54" width="33" height="33" rx="7.5" fill="url(#hero-ms-red)" stroke="rgba(255,255,255,0.35)" strokeWidth="1" />
+              <rect x="134" y="54" width="33" height="33" rx="7.5" fill="url(#hero-ms-green)" stroke="rgba(255,255,255,0.35)" strokeWidth="1" />
+              <rect x="92" y="96" width="33" height="33" rx="7.5" fill="url(#hero-ms-blue)" stroke="rgba(255,255,255,0.35)" strokeWidth="1" />
+              <rect x="134" y="96" width="33" height="33" rx="7.5" fill="url(#hero-ms-yellow)" stroke="rgba(255,255,255,0.35)" strokeWidth="1" />
+              {/* Glossy pill highlights */}
+              <rect x="96" y="57" width="25" height="5.5" rx="2.75" fill="rgba(255,255,255,0.34)" />
+              <rect x="138" y="57" width="25" height="5.5" rx="2.75" fill="rgba(255,255,255,0.34)" />
+              <rect x="96" y="99" width="25" height="5.5" rx="2.75" fill="rgba(255,255,255,0.34)" />
+              <rect x="138" y="99" width="25" height="5.5" rx="2.75" fill="rgba(255,255,255,0.34)" />
             </g>
           </svg>
         </div>
 
-        {/* Front Half of Same Orbital Ring (sweeps cleanly across cloud bottom) */}
+        {/* Front Half of Both 3D Tubular Orbital Rings (sweeps across cloud front) */}
         <svg
           width={stageSize.w}
           height={stageSize.h}
@@ -355,35 +664,78 @@ export function Hero3DConstellation({ theme = 'dark', onNavigate }: Hero3DConste
           style={{ zIndex: 25 }}
         >
           <defs>
-            <linearGradient id="ms-ring-front" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor={isDark ? '#6ee7b7' : '#059669'} stopOpacity="0.65" />
-              <stop offset="50%" stopColor={isDark ? '#fde68a' : '#f59e0b'} stopOpacity="0.88" />
-              <stop offset="100%" stopColor={isDark ? '#7dd3fc' : '#0284c7'} stopOpacity="0.65" />
+            <linearGradient id="hero-tube-front" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor={isDark ? '#86efac' : '#7dd3a8'} stopOpacity="0.82" />
+              <stop offset="50%" stopColor={isDark ? '#f8dfa0' : '#ead092'} stopOpacity="0.95" />
+              <stop offset="100%" stopColor={isDark ? '#7dd3fc' : '#85d2be'} stopOpacity="0.82" />
+            </linearGradient>
+            <linearGradient id="hero-tube-sec-front" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor={isDark ? '#a7f3d0' : '#b2e3ca'} stopOpacity="0.58" />
+              <stop offset="50%" stopColor={isDark ? '#fde68a' : '#ecd9a2'} stopOpacity="0.72" />
+              <stop offset="100%" stopColor={isDark ? '#bae6fd' : '#a8e1d0'} stopOpacity="0.58" />
             </linearGradient>
           </defs>
+          {/* Secondary front 3D tube */}
+          <path d={orbitGeo.secFrontArcPath} fill="none" stroke="rgba(10, 40, 30, 0.16)" strokeWidth="6.5" strokeLinecap="round" />
+          <path d={orbitGeo.secFrontArcPath} fill="none" stroke="url(#hero-tube-sec-front)" strokeWidth="4.2" strokeLinecap="round" />
+          <path d={orbitGeo.secFrontArcPath} fill="none" stroke="rgba(255,255,255,0.62)" strokeWidth="1.2" strokeLinecap="round" />
+          {/* Primary front 3D tube */}
+          <path d={orbitGeo.frontArcPath} fill="none" stroke="rgba(10, 40, 30, 0.2)" strokeWidth="8" strokeLinecap="round" />
           <path
             d={orbitGeo.frontArcPath}
             fill="none"
-            stroke="url(#ms-ring-front)"
-            strokeWidth="4"
+            stroke="url(#hero-tube-front)"
+            strokeWidth="5"
             strokeLinecap="round"
             style={{
               filter: isDark
-                ? 'drop-shadow(0 0 8px rgba(110, 231, 183, 0.35))'
-                : 'drop-shadow(0 2px 6px rgba(16, 185, 129, 0.25))',
+                ? 'drop-shadow(0 0 8px rgba(248, 223, 160, 0.3))'
+                : 'drop-shadow(0 3px 6px rgba(16, 118, 86, 0.22))',
             }}
           />
+          <path d={orbitGeo.frontArcPath} fill="none" stroke="rgba(255,255,255,0.75)" strokeWidth="1.4" strokeLinecap="round" />
         </svg>
 
-        {/* Orbiting Subtle Decorative Pearls */}
-        <span
-          className="pointer-events-none absolute h-2.5 w-2.5 rounded-full bg-amber-300/80 shadow-sm animate-pulse"
-          style={{ top: '16%', left: '24%', zIndex: 6 }}
-        />
-        <span
-          className="pointer-events-none absolute h-2 w-2 rounded-full bg-emerald-300/80 shadow-sm animate-pulse"
-          style={{ bottom: '18%', right: '20%', zIndex: 26 }}
-        />
+        {/* Decorative 3D Glossy Clay/Glass Bubbles & Puffy Golden 4-Point Sparkles */}
+        {DECOR_BUBBLES.map((b, i) =>
+          b.kind === 'sphere' ? (
+            <span
+              key={i}
+              className="pointer-events-none absolute rounded-full animate-float-gentle"
+              style={{
+                left: b.left,
+                top: b.top,
+                width: b.size,
+                height: b.size,
+                zIndex: b.zIndex,
+                background: b.bg,
+                animationDelay: b.delay,
+                boxShadow: '0 4px 10px rgba(0,0,0,0.16), inset -2px -2px 4px rgba(0,0,0,0.12)',
+              }}
+            />
+          ) : (
+            <svg
+              key={i}
+              width={b.size}
+              height={b.size}
+              viewBox="0 0 24 24"
+              fill="none"
+              className="pointer-events-none absolute animate-pulse"
+              style={{
+                left: b.left,
+                top: b.top,
+                zIndex: b.zIndex,
+                animationDelay: b.delay,
+                filter: 'drop-shadow(0 2px 6px rgba(245, 198, 92, 0.55))',
+              }}
+            >
+              <path
+                d="M12 1.5C13.3 7.4 16.6 10.7 22.5 12C16.6 13.3 13.3 16.6 12 22.5C10.7 16.6 7.4 13.3 1.5 12C7.4 10.7 10.7 7.4 12 1.5Z"
+                fill={b.bg}
+              />
+            </svg>
+          )
+        )}
 
         {/* 7 Microsoft App Clay Tiles Continuously Orbiting in the Same 3D Ring */}
         {ORBIT_APPS.map((app, idx) => {
@@ -393,10 +745,11 @@ export function Hero3DConstellation({ theme = 'dark', onNavigate }: Hero3DConste
             orbitGeo.cx,
             orbitGeo.cy,
             orbitGeo.rx,
-            orbitGeo.ry
+            orbitGeo.ry,
+            PRIMARY_TILT_RAD
           );
           const norm = (initPos.depth + 1) / 2;
-          const initScale = 0.82 + norm * 0.28;
+          const initScale = 0.84 + norm * 0.27;
 
           return (
             <button
@@ -416,7 +769,7 @@ export function Hero3DConstellation({ theme = 'dark', onNavigate }: Hero3DConste
               }}
               title={`${app.label} — click to open`}
               aria-label={`Open ${app.label}`}
-              className="group absolute top-0 left-0 flex items-center justify-center rounded-2xl cursor-pointer transition-shadow hover:ring-2 hover:ring-amber-300/80"
+              className="group absolute top-0 left-0 flex items-center justify-center rounded-[16px] border border-white/40 cursor-pointer transition-shadow hover:ring-2 hover:ring-amber-300/80"
               style={{
                 width: tilePx,
                 height: tilePx,
