@@ -166,9 +166,9 @@ export function TenantSetupStudio({ articles, strings, initialAdminCenter }: Ten
   });
 
   return (
-    <div className="space-y-6 animate-panel-reveal">
-      {/* Compact Balanced Studio Banner — Zero Dead Space */}
-      <section className="glass-card rounded-3xl p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+    <div className="space-y-4 sm:space-y-6 animate-panel-reveal">
+      {/* Compact Balanced Studio Banner — Minimal on Mobile */}
+      <section className="glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-center">
         <div className="lg:col-span-7 space-y-4">
           <div className="flex flex-wrap items-center gap-2">
             <span className="sky-accent-badge inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold">
@@ -229,7 +229,7 @@ export function TenantSetupStudio({ articles, strings, initialAdminCenter }: Ten
           </div>
         </div>
 
-        <div className="lg:col-span-5 skeuo-well rounded-3xl p-4 flex flex-col sm:flex-row items-center gap-4">
+        <div className="hidden lg:flex lg:col-span-5 skeuo-well rounded-3xl p-4 flex-col sm:flex-row items-center gap-4">
           <img
             src="/images/tenant-shield.jpg"
             alt="3D Microsoft 365 Tenant Setup Shield & Cloud Infrastructure"

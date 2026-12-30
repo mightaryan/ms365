@@ -242,7 +242,7 @@ export function App() {
         onOpenCart={() => setCartOpen(true)}
       />
 
-      <main className="flex-1 mx-auto w-full max-w-[1680px] px-3 sm:px-5 lg:px-8 pt-5 pb-10">
+      <main className="flex-1 mx-auto w-full max-w-[1680px] px-3 sm:px-5 lg:px-8 pt-3 sm:pt-5 pb-8 sm:pb-10">
         {loading && snapshot.health.length === 0 ? (
           <div className="glass-card rounded-3xl p-12 text-center space-y-3">
             <div className="mx-auto h-10 w-10 rounded-2xl bg-emerald-500 animate-pulse" />

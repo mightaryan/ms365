@@ -400,7 +400,7 @@ const DECOR_BUBBLES: FloatingBubbleSpec[] = [
     top: '11%',
     size: 15,
     zIndex: 7,
-    bg: 'radial-gradient(circle at 32% 30%, #ffffff 0%, #86d6b5 48%, #4da885 100%)',
+    bg: 'radial-gradient(circle at 32% 30%, #ffffff 0%, #93c5fd 52%, #2f64c8 100%)',
     kind: 'sphere',
     delay: '0s',
   },
@@ -409,7 +409,7 @@ const DECOR_BUBBLES: FloatingBubbleSpec[] = [
     top: '15%',
     size: 8,
     zIndex: 7,
-    bg: 'radial-gradient(circle at 32% 30%, #ffffff 0%, #f5c36b 55%, #d69324 100%)',
+    bg: 'radial-gradient(circle at 32% 30%, #ffffff 0%, #e2e8f0 55%, #64748b 100%)',
     kind: 'sphere',
     delay: '0.6s',
   },
@@ -418,7 +418,7 @@ const DECOR_BUBBLES: FloatingBubbleSpec[] = [
     top: '28%',
     size: 12,
     zIndex: 7,
-    bg: '#f5cc6c',
+    bg: '#e0b45c',
     kind: 'star',
     delay: '0.3s',
   },
@@ -427,7 +427,7 @@ const DECOR_BUBBLES: FloatingBubbleSpec[] = [
     top: '56%',
     size: 13,
     zIndex: 27,
-    bg: 'radial-gradient(circle at 32% 30%, #ffffff 0%, #98ddc2 52%, #55b08f 100%)',
+    bg: 'radial-gradient(circle at 32% 30%, #ffffff 0%, #cbd5e1 52%, #334155 100%)',
     kind: 'sphere',
     delay: '1.1s',
   },
@@ -436,7 +436,7 @@ const DECOR_BUBBLES: FloatingBubbleSpec[] = [
     top: '62%',
     size: 7,
     zIndex: 27,
-    bg: 'radial-gradient(circle at 32% 30%, #ffffff 0%, #f7cf86 58%, #db9b2f 100%)',
+    bg: 'radial-gradient(circle at 32% 30%, #ffffff 0%, #93c5fd 58%, #1e4596 100%)',
     kind: 'sphere',
     delay: '1.4s',
   },
@@ -445,7 +445,7 @@ const DECOR_BUBBLES: FloatingBubbleSpec[] = [
     top: '86%',
     size: 13,
     zIndex: 27,
-    bg: '#f5cc6c',
+    bg: '#93c5fd',
     kind: 'star',
     delay: '0.9s',
   },
@@ -454,7 +454,7 @@ const DECOR_BUBBLES: FloatingBubbleSpec[] = [
     top: '85%',
     size: 14,
     zIndex: 27,
-    bg: 'radial-gradient(circle at 32% 30%, #ffffff 0%, #f4c16a 52%, #cc891f 100%)',
+    bg: 'radial-gradient(circle at 32% 30%, #ffffff 0%, #f1f5f9 52%, #1e293b 100%)',
     kind: 'sphere',
     delay: '1.7s',
   },
@@ -463,7 +463,7 @@ const DECOR_BUBBLES: FloatingBubbleSpec[] = [
     top: '77%',
     size: 11,
     zIndex: 7,
-    bg: 'radial-gradient(circle at 32% 30%, #ffffff 0%, #d2efe4 55%, #8ec7b1 100%)',
+    bg: 'radial-gradient(circle at 32% 30%, #ffffff 0%, #dbeafe 55%, #475569 100%)',
     kind: 'sphere',
     delay: '0.4s',
   },
@@ -472,7 +472,7 @@ const DECOR_BUBBLES: FloatingBubbleSpec[] = [
     top: '39%',
     size: 12,
     zIndex: 7,
-    bg: '#f5cc6c',
+    bg: '#e0b45c',
     kind: 'star',
     delay: '1.2s',
   },
@@ -597,8 +597,8 @@ export function Hero3DConstellation({ theme = 'dark', onNavigate }: Hero3DConste
             width: Math.min(stageSize.w * 0.58, 280),
             height: 175,
             background: isDark
-              ? 'radial-gradient(circle, rgba(16,185,129,0.22) 0%, rgba(251,191,36,0.12) 55%, transparent 78%)'
-              : 'radial-gradient(circle, rgba(16,185,129,0.18) 0%, rgba(251,191,36,0.16) 55%, transparent 78%)',
+              ? 'radial-gradient(circle, rgba(59,130,246,0.22) 0%, rgba(148,197,255,0.1) 55%, transparent 78%)'
+              : 'radial-gradient(circle, rgba(47,100,200,0.14) 0%, rgba(148,163,184,0.14) 55%, transparent 78%)',
           }}
         />
 
@@ -612,14 +612,14 @@ export function Hero3DConstellation({ theme = 'dark', onNavigate }: Hero3DConste
         >
           <defs>
             <linearGradient id="hero-tube-back" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor={isDark ? '#86efac' : '#9edec1'} stopOpacity="0.48" />
-              <stop offset="50%" stopColor={isDark ? '#f5dca4' : '#e6cf99'} stopOpacity="0.65" />
-              <stop offset="100%" stopColor={isDark ? '#93c5fd' : '#a2dcbe'} stopOpacity="0.48" />
+              <stop offset="0%" stopColor={isDark ? '#93c5fd' : '#94a3b8'} stopOpacity="0.45" />
+              <stop offset="50%" stopColor={isDark ? '#e2e8f0' : '#cbd5e1'} stopOpacity="0.65" />
+              <stop offset="100%" stopColor={isDark ? '#60a5fa' : '#93b4e8'} stopOpacity="0.45" />
             </linearGradient>
             <linearGradient id="hero-tube-sec-back" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor={isDark ? '#a7f3d0' : '#bae8d1'} stopOpacity="0.45" />
-              <stop offset="50%" stopColor={isDark ? '#fde68a' : '#edd9a6'} stopOpacity="0.58" />
-              <stop offset="100%" stopColor={isDark ? '#a5f3fc' : '#b2e3d5'} stopOpacity="0.45" />
+              <stop offset="0%" stopColor={isDark ? '#cbd5e1' : '#b8c7dc'} stopOpacity="0.38" />
+              <stop offset="50%" stopColor={isDark ? '#f1f5f9' : '#d8e2f0'} stopOpacity="0.54" />
+              <stop offset="100%" stopColor={isDark ? '#93c5fd' : '#a9c0e0'} stopOpacity="0.38" />
             </linearGradient>
           </defs>
           <path d={orbitGeo.secBackArcPath} fill="none" stroke="rgba(10, 40, 30, 0.14)" strokeWidth="6.5" strokeLinecap="round" />
@@ -650,22 +650,22 @@ export function Hero3DConstellation({ theme = 'dark', onNavigate }: Hero3DConste
           >
             <defs>
               <radialGradient id="hero-cloud-main" cx="46%" cy="35%" r="64%">
-                <stop offset="0%" stopColor={isDark ? 'rgba(240, 253, 249, 0.44)' : 'rgba(255, 255, 255, 0.96)'} />
-                <stop offset="62%" stopColor={isDark ? 'rgba(209, 247, 232, 0.30)' : 'rgba(229, 246, 239, 0.92)'} />
-                <stop offset="100%" stopColor={isDark ? 'rgba(134, 219, 187, 0.22)' : 'rgba(195, 231, 217, 0.88)'} />
+                <stop offset="0%" stopColor={isDark ? 'rgba(245, 248, 255, 0.44)' : 'rgba(255, 255, 255, 0.98)'} />
+                <stop offset="62%" stopColor={isDark ? 'rgba(203, 219, 242, 0.28)' : 'rgba(235, 241, 250, 0.94)'} />
+                <stop offset="100%" stopColor={isDark ? 'rgba(130, 165, 219, 0.20)' : 'rgba(208, 220, 238, 0.88)'} />
               </radialGradient>
               <radialGradient id="hero-cloud-puff-left" cx="42%" cy="36%" r="58%">
-                <stop offset="0%" stopColor={isDark ? 'rgba(255, 255, 255, 0.34)' : 'rgba(255, 255, 255, 0.94)'} />
-                <stop offset="70%" stopColor={isDark ? 'rgba(209, 247, 232, 0.18)' : 'rgba(218, 241, 232, 0.8)'} />
-                <stop offset="100%" stopColor="rgba(190, 226, 212, 0)" />
+                <stop offset="0%" stopColor={isDark ? 'rgba(255, 255, 255, 0.34)' : 'rgba(255, 255, 255, 0.96)'} />
+                <stop offset="70%" stopColor={isDark ? 'rgba(203, 219, 242, 0.16)' : 'rgba(226, 234, 246, 0.82)'} />
+                <stop offset="100%" stopColor="rgba(200, 214, 235, 0)" />
               </radialGradient>
               <radialGradient id="hero-cloud-sheen" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor={isDark ? 'rgba(255, 255, 255, 0.36)' : 'rgba(255, 255, 255, 0.9)'} />
+                <stop offset="0%" stopColor={isDark ? 'rgba(255, 255, 255, 0.36)' : 'rgba(255, 255, 255, 0.92)'} />
                 <stop offset="100%" stopColor="rgba(255, 255, 255, 0)" />
               </radialGradient>
               <linearGradient id="hero-cloud-rim" x1="130" y1="20" x2="130" y2="156" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stopColor={isDark ? 'rgba(255, 255, 255, 0.62)' : 'rgba(255, 255, 255, 0.98)'} />
-                <stop offset="100%" stopColor={isDark ? 'rgba(110, 231, 183, 0.28)' : 'rgba(167, 218, 198, 0.5)'} />
+                <stop offset="100%" stopColor={isDark ? 'rgba(147, 197, 253, 0.28)' : 'rgba(148, 163, 184, 0.42)'} />
               </linearGradient>
               <linearGradient id="hero-ms-red" x1="92" y1="54" x2="124" y2="86" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stopColor="#FF7152" />
@@ -726,21 +726,21 @@ export function Hero3DConstellation({ theme = 'dark', onNavigate }: Hero3DConste
         >
           <defs>
             <linearGradient id="hero-tube-front" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor={isDark ? '#86efac' : '#7dd3a8'} stopOpacity="0.82" />
-              <stop offset="50%" stopColor={isDark ? '#f8dfa0' : '#ead092'} stopOpacity="0.95" />
-              <stop offset="100%" stopColor={isDark ? '#7dd3fc' : '#85d2be'} stopOpacity="0.82" />
+              <stop offset="0%" stopColor={isDark ? '#60a5fa' : '#94a3b8'} stopOpacity="0.82" />
+              <stop offset="50%" stopColor={isDark ? '#f1f5f9' : '#cbd5e1'} stopOpacity="0.95" />
+              <stop offset="100%" stopColor={isDark ? '#93c5fd' : '#64748b'} stopOpacity="0.82" />
             </linearGradient>
             <linearGradient id="hero-tube-sec-front" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor={isDark ? '#a7f3d0' : '#a8dfc4'} stopOpacity="0.72" />
-              <stop offset="50%" stopColor={isDark ? '#fde68a' : '#ecd69b'} stopOpacity="0.86" />
-              <stop offset="100%" stopColor={isDark ? '#bae6fd' : '#9edec8'} stopOpacity="0.72" />
+              <stop offset="0%" stopColor={isDark ? '#94a3b8' : '#b8c7dc'} stopOpacity="0.72" />
+              <stop offset="50%" stopColor={isDark ? '#e2e8f0' : '#dbe5f2'} stopOpacity="0.88" />
+              <stop offset="100%" stopColor={isDark ? '#60a5fa' : '#93b4e8'} stopOpacity="0.72" />
             </linearGradient>
           </defs>
-          <path d={orbitGeo.secFrontArcPath} fill="none" stroke="rgba(10, 40, 30, 0.16)" strokeWidth="6.8" strokeLinecap="round" />
+          <path d={orbitGeo.secFrontArcPath} fill="none" stroke="rgba(10, 22, 46, 0.16)" strokeWidth="6.8" strokeLinecap="round" />
           <path d={orbitGeo.secFrontArcPath} fill="none" stroke="url(#hero-tube-sec-front)" strokeWidth="4.4" strokeLinecap="round" />
           <path d={orbitGeo.secFrontArcPath} fill="none" stroke="rgba(255,255,255,0.68)" strokeWidth="1.2" strokeLinecap="round" />
 
-          <path d={orbitGeo.frontArcPath} fill="none" stroke="rgba(10, 40, 30, 0.2)" strokeWidth="8" strokeLinecap="round" />
+          <path d={orbitGeo.frontArcPath} fill="none" stroke="rgba(10, 22, 46, 0.2)" strokeWidth="8" strokeLinecap="round" />
           <path
             d={orbitGeo.frontArcPath}
             fill="none"
@@ -749,8 +749,8 @@ export function Hero3DConstellation({ theme = 'dark', onNavigate }: Hero3DConste
             strokeLinecap="round"
             style={{
               filter: isDark
-                ? 'drop-shadow(0 0 8px rgba(248, 223, 160, 0.3))'
-                : 'drop-shadow(0 3px 6px rgba(16, 118, 86, 0.22))',
+                ? 'drop-shadow(0 0 8px rgba(147, 197, 253, 0.34))'
+                : 'drop-shadow(0 3px 6px rgba(10, 22, 46, 0.16))',
             }}
           />
           <path d={orbitGeo.frontArcPath} fill="none" stroke="rgba(255,255,255,0.75)" strokeWidth="1.4" strokeLinecap="round" />

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   Activity,
   ArrowRight,
@@ -36,6 +37,7 @@ export function OverviewDashboard({
   onNavigate,
   onOpenAdminCenter,
 }: OverviewDashboardProps) {
+  const [showAllAppsMobile, setShowAllAppsMobile] = useState(false);
   const activeIncidents = snapshot.health.filter((h) => h.kind !== 'healthy');
   const seenNewsKeys = new Set<string>();
   const topNews = snapshot.news
@@ -170,31 +172,43 @@ export function OverviewDashboard({
   ];
 
   return (
-    <div className="space-y-6 animate-panel-reveal">
-      {/* 3D Minty Clay + Multi-Hue Hero */}
-      <section className="glass-card rounded-[2rem] p-5 sm:p-7 lg:p-8 relative overflow-hidden">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div className="lg:col-span-6 space-y-4">
+    <div className="space-y-4 sm:space-y-6 animate-panel-reveal">
+      {/* Executive Ink Navy • Pearl White • Electric Coal Hero */}
+      <section className="glass-card rounded-2xl sm:rounded-[2rem] p-4 sm:p-7 lg:p-8 relative overflow-hidden">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center">
+          <div className="lg:col-span-6 space-y-3 sm:space-y-4">
             <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/12 px-3.5 py-1.5 text-[11px] font-bold tracking-wider text-emerald-700 dark:text-emerald-300">
-                <Cpu className="h-3.5 w-3.5 text-emerald-500" />
+              <div className="mint-accent-badge inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] sm:text-[11px] font-bold tracking-wider">
+                <Cpu className="h-3.5 w-3.5 opacity-80" />
                 <span>{strings.heroBadge}</span>
               </div>
-              <span className="gold-accent-badge inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-extrabold">
+              <span className="gold-accent-badge hidden sm:inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-extrabold">
                 <Sparkles className="h-3 w-3" /> {totalIndexedItems.toLocaleString()}+ Live Resources &amp; Tools
               </span>
             </div>
 
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold leading-[1.12] text-[var(--text-primary)]">
+            <h1 className="font-display text-[1.65rem] sm:text-4xl lg:text-[2.65rem] font-extrabold leading-[1.12] text-[var(--text-primary)]">
               {strings.heroTitle}
             </h1>
 
-            <p className="text-sm sm:text-base leading-relaxed text-[var(--text-secondary)]">
+            <p className="text-[13px] sm:text-base leading-relaxed text-[var(--text-secondary)] line-clamp-3 sm:line-clamp-none">
               {strings.heroSubtitle}
             </p>
 
-            {/* 24-Logo Microsoft Ecosystem App Launcher */}
-            <div className="flex flex-wrap items-center gap-1.5 pt-1">
+            {/* Mobile Minimal Toggle for the 24-Logo App Launcher */}
+            <div className="sm:hidden">
+              <button
+                type="button"
+                onClick={() => setShowAllAppsMobile((v) => !v)}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--clay-border)] bg-white/75 dark:bg-[#121a28]/75 px-3 py-1 text-[11px] font-bold text-[var(--text-secondary)] cursor-pointer"
+              >
+                <Sparkles className="h-3 w-3 text-[#2f64c8] dark:text-[#89b4fa]" />
+                <span>{showAllAppsMobile ? 'Hide quick apps' : 'Browse 24 Microsoft apps'}</span>
+              </button>
+            </div>
+
+            {/* 24-Logo Microsoft Ecosystem App Launcher (Hidden on mobile by default for minimalism) */}
+            <div className={`${showAllAppsMobile ? 'flex' : 'hidden sm:flex'} flex-wrap items-center gap-1.5 pt-0.5`}>
               {(
                 [
                   ['m365', 'M365', 'tenant'],
@@ -235,11 +249,11 @@ export function OverviewDashboard({
               ))}
             </div>
 
-            <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 pt-2">
+            <div className="grid grid-cols-2 sm:flex sm:flex-nowrap items-center gap-2 sm:gap-2.5 pt-1 sm:pt-2">
               <button
                 type="button"
                 onClick={() => onNavigate('tenant')}
-                className="mint-pill-btn inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2.5 text-xs sm:text-[13px] font-bold whitespace-nowrap cursor-pointer"
+                className="mint-pill-btn col-span-2 inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl px-4 py-2.5 text-xs sm:text-[13px] font-bold whitespace-nowrap cursor-pointer"
               >
                 <Server className="h-4 w-4 shrink-0" />
                 <span>{strings.heroCtaTenant}</span>
@@ -249,16 +263,16 @@ export function OverviewDashboard({
               <button
                 type="button"
                 onClick={() => onNavigate('academy')}
-                className="sky-pill-btn inline-flex items-center justify-center gap-2 rounded-2xl px-3.5 py-2.5 text-xs sm:text-[13px] font-bold whitespace-nowrap cursor-pointer"
+                className="sky-pill-btn inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-xl sm:rounded-2xl px-3 sm:px-3.5 py-2.5 text-xs sm:text-[13px] font-bold whitespace-nowrap cursor-pointer"
               >
                 <Box className="h-4 w-4 shrink-0" />
-                <span>{strings.heroCtaAcademy}</span>
+                <span className="truncate">{strings.heroCtaAcademy}</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => onNavigate('tools')}
-                className="gold-pill-btn inline-flex items-center justify-center gap-2 rounded-2xl px-3.5 py-2.5 text-xs sm:text-[13px] font-bold whitespace-nowrap cursor-pointer"
+                className="gold-pill-btn inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-xl sm:rounded-2xl px-3 sm:px-3.5 py-2.5 text-xs sm:text-[13px] font-bold whitespace-nowrap cursor-pointer"
               >
                 <Wrench className="h-4 w-4 shrink-0" />
                 <span>{strings.navTools}</span>
@@ -310,8 +324,8 @@ export function OverviewDashboard({
         ))}
       </section>
 
-      {/* KPI 3D Glass Row (6 Pillars) */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3.5">
+      {/* KPI Satin Row (Minimal 2-col on Mobile, 6 Pillars on Desktop) */}
+      <section className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-2.5 sm:gap-3.5">
         {kpis.map((k) => {
           const Icon = k.icon;
           return (
@@ -319,21 +333,21 @@ export function OverviewDashboard({
               key={k.label}
               type="button"
               onClick={() => onNavigate(k.section)}
-              className="glass-card glass-3d-hover rounded-3xl p-5 text-left cursor-pointer group"
+              className="glass-card glass-3d-hover rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 text-left cursor-pointer group"
             >
               <div className="flex items-start justify-between">
                 <div
-                  className={`flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br ${k.tone} text-white shadow-lg shadow-emerald-500/20`}
+                  className={`flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-xl sm:rounded-2xl bg-gradient-to-br ${k.tone} text-white shadow-md`}
                 >
-                  <Icon className="h-5 w-5" />
+                  <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
                 </div>
-                <ArrowRight className="h-4 w-4 text-[var(--text-muted)] transition-transform group-hover:translate-x-1 group-hover:text-emerald-500" />
+                <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[var(--text-muted)] transition-transform group-hover:translate-x-1 group-hover:text-emerald-500" />
               </div>
-              <div className="mt-4 font-display text-3xl font-extrabold text-[var(--text-primary)]">
+              <div className="mt-3 sm:mt-4 font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">
                 {k.value}
               </div>
-              <div className="mt-1 text-sm font-bold text-[var(--text-primary)]">{k.label}</div>
-              <div className="mt-0.5 text-xs text-[var(--text-muted)]">{k.hint}</div>
+              <div className="mt-0.5 sm:mt-1 text-xs sm:text-sm font-bold text-[var(--text-primary)] truncate">{k.label}</div>
+              <div className="mt-0.5 hidden sm:block text-xs text-[var(--text-muted)]">{k.hint}</div>
             </button>
           );
         })}

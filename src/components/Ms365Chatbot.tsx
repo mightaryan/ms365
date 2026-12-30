@@ -502,11 +502,12 @@ export function Ms365Chatbot({ open, onToggle, snapshot, onJump }: Ms365ChatbotP
         type="button"
         onClick={() => onToggle(true)}
         aria-label="Open ms365.help AI Solutions Advisor"
-        className="fixed bottom-5 right-5 z-50 violet-pill-btn clay-card inline-flex items-center gap-2.5 rounded-full px-4 py-3 text-xs sm:text-sm font-extrabold shadow-2xl cursor-pointer transition-transform hover:scale-105"
+        className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 violet-pill-btn inline-flex items-center gap-2 rounded-full px-3.5 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm font-extrabold shadow-2xl cursor-pointer transition-transform hover:scale-105"
       >
-        <Bot className="h-5 w-5 shrink-0" />
-        <span>Ask ms365 AI</span>
-        <span className="h-2.5 w-2.5 rounded-full bg-emerald-300 animate-pulse" />
+        <Bot className="h-4 w-4 sm:h-5 sm:w-5 shrink-0" />
+        <span className="hidden sm:inline">Ask ms365 AI</span>
+        <span className="sm:hidden">AI</span>
+        <span className="h-2 w-2 rounded-full bg-sky-400 dark:bg-[#1e4596] animate-pulse" />
       </button>
     );
   }
@@ -515,10 +516,10 @@ export function Ms365Chatbot({ open, onToggle, snapshot, onJump }: Ms365ChatbotP
     <div
       role="dialog"
       aria-label="ms365.help AI Solutions Advisor"
-      className="fixed bottom-4 right-4 z-50 w-[min(94vw,440px)] h-[min(80vh,630px)] rounded-3xl flex flex-col overflow-hidden bg-[#f5fcf9] dark:bg-[#081c16] border border-emerald-500/30 shadow-[0_24px_60px_-12px_rgba(6,78,59,0.35)]"
+      className="fixed bottom-3 right-3 sm:bottom-4 sm:right-4 z-50 w-[min(94vw,430px)] h-[min(78vh,620px)] rounded-3xl flex flex-col overflow-hidden bg-[#f7f9fc] dark:bg-[#0b111c] border border-[#0a162e]/15 dark:border-[#9cb6e6]/20 shadow-[0_24px_60px_-12px_rgba(10,22,46,0.38)]"
     >
       {/* Header */}
-      <div className="flex items-center justify-between gap-2 px-4 py-3 bg-gradient-to-r from-emerald-50 via-sky-50 to-violet-50 dark:from-[#0c2720] dark:via-[#0b232a] dark:to-[#181630] border-b border-emerald-500/20">
+      <div className="flex items-center justify-between gap-2 px-4 py-3 bg-gradient-to-r from-[#eef2f8] via-[#f7f9fc] to-[#e8eef7] dark:from-[#0f182a] dark:via-[#121a28] dark:to-[#0c1422] border-b border-[var(--clay-border)]">
         <div className="flex items-center gap-2.5 min-w-0">
           <MsProductLogo product="copilot" size={28} />
           <div className="min-w-0">
@@ -651,13 +652,13 @@ export function Ms365Chatbot({ open, onToggle, snapshot, onJump }: Ms365ChatbotP
       </div>
 
       {/* Quick Prompt Chips */}
-      <div className="px-3.5 py-2 border-t border-emerald-500/15 flex flex-wrap gap-1.5 bg-[#ecf8f3] dark:bg-[#0a211a]">
+      <div className="px-3.5 py-2 border-t border-[var(--clay-border)] flex flex-wrap gap-1.5 bg-[#eef2f8] dark:bg-[#0e1522]">
         {QUICK_PROMPTS.map((chip) => (
           <button
             key={chip}
             type="button"
             onClick={() => handleSend(chip)}
-            className="rounded-full border border-emerald-500/30 bg-white dark:bg-[#0f2c23] px-2.5 py-1 text-[10px] font-bold text-[var(--text-primary)] hover:border-emerald-500 hover:bg-emerald-500/15 transition cursor-pointer"
+            className="rounded-full border border-[var(--clay-border)] bg-white dark:bg-[#162033] px-2.5 py-1 text-[10px] font-bold text-[var(--text-primary)] hover:border-[#2f64c8]/50 transition cursor-pointer"
           >
             {chip}
           </button>
@@ -670,7 +671,7 @@ export function Ms365Chatbot({ open, onToggle, snapshot, onJump }: Ms365ChatbotP
           e.preventDefault();
           handleSend();
         }}
-        className="flex items-center gap-2 px-3.5 py-3 border-t border-emerald-500/15 bg-white dark:bg-[#091e17]"
+        className="flex items-center gap-2 px-3.5 py-3 border-t border-[var(--clay-border)] bg-white dark:bg-[#0a101b]"
       >
         <input
           type="text"

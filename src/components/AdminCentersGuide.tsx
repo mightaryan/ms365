@@ -316,7 +316,7 @@ export function AdminCentersGuide({ initialCenterId }: AdminCentersGuideProps) {
                     onClick={() => setActiveBladeIdx(idx)}
                     className={`rounded-2xl p-3 text-left transition cursor-pointer border ${
                       idx === activeBladeIdx
-                        ? 'border-emerald-500 bg-white dark:bg-[#0d241d] shadow-sm'
+                        ? 'border-emerald-500 bg-white dark:bg-[#111b2e] shadow-sm'
                         : 'border-emerald-500/15 bg-white/55 dark:bg-emerald-950/30 hover:border-emerald-500/40'
                     }`}
                   >
@@ -332,7 +332,7 @@ export function AdminCentersGuide({ initialCenterId }: AdminCentersGuideProps) {
               </div>
 
               {activeBlade && (
-                <div className="rounded-2xl border border-emerald-500/25 bg-white/90 dark:bg-[#091c16] p-3.5 space-y-1.5">
+                <div className="rounded-2xl border border-emerald-500/25 bg-white/90 dark:bg-[#0b1220] p-3.5 space-y-1.5">
                   <div className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
                     Inside "{activeBlade.bladeName}" ({activeBlade.path})
                   </div>
@@ -424,7 +424,7 @@ export function AdminCentersGuide({ initialCenterId }: AdminCentersGuideProps) {
 
                   {/* Recommended Config Values */}
                   <div className="sm:pl-9 grid grid-cols-1 lg:grid-cols-12 gap-3">
-                    <div className="lg:col-span-7 rounded-2xl border border-emerald-500/15 bg-white/80 dark:bg-[#091c16] p-3.5 space-y-1.5">
+                    <div className="lg:col-span-7 rounded-2xl border border-emerald-500/15 bg-white/80 dark:bg-[#0b1220] p-3.5 space-y-1.5">
                       <div className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
                         Recommended Production Configuration
                       </div>
