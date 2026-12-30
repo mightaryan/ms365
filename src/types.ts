@@ -185,13 +185,19 @@ export interface DashboardSnapshot {
 export interface StoreItem {
   id: string;
   kind: 'laptop' | 'software';
+  categoryGroup?: 'suite' | 'security' | 'addon';
   name: string;
   tagline: string;
   priceMonthly?: number;
   priceOneTime?: number;
   priceUnit: string;
   badge: string;
+  seatLimit?: string;
+  copilotEligible?: 'Eligible' | 'Base Required' | 'Not Eligible';
+  bestFor?: string;
+  billingNote?: string;
   specs: string[];
+  complianceHighlights?: string[];
   itAdminNote: string;
   officialUrl: string;
   accent: string;

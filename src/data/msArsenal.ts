@@ -369,4 +369,12 @@ export const LICENSE_MATRIX: LicenseMatrixRow[] = [
   { feature: 'Microsoft Purview DLP & Auto-Labeling', category: 'Security & Compliance', basic: 'Manual', standard: 'Manual', premium: 'Basic DLP', e3: 'Endpoint/M365 DLP', e5: 'Auto-Label + Insider Risk' },
   { feature: 'Power BI Pro Analytics', category: 'Productivity', basic: 'Free', standard: 'Free', premium: 'Free', e3: 'Add-on', e5: 'Included' },
   { feature: 'Teams Phone & Audio Conferencing', category: 'Productivity', basic: 'Add-on', standard: 'Add-on', premium: 'Add-on', e3: 'Audio Conf', e5: 'Full Teams Phone' },
+  { feature: 'M365 Copilot Add-On Eligibility', category: 'Productivity', basic: 'No', standard: 'Eligible', premium: 'Eligible', e3: 'Eligible', e5: 'Eligible' },
+  { feature: 'Windows LAPS & BitLocker Escrow', category: 'Identity & MDM', basic: 'No', standard: 'No', premium: 'Included', e3: 'Included', e5: 'Included' },
+  { feature: 'Intune Remote Help & Cloud PKI', category: 'Identity & MDM', basic: 'No', standard: 'No', premium: 'Suite Add-on', e3: 'Suite Add-on', e5: 'Suite Add-on' },
+  { feature: 'Defender for Identity & Cloud Apps', category: 'Security & Compliance', basic: 'No', standard: 'No', premium: 'Add-on', e3: 'E5 Sec Add-on', e5: 'Included' },
+  { feature: 'Customer Lockbox & eDiscovery Prem.', category: 'Security & Compliance', basic: 'No', standard: 'No', premium: 'No', e3: 'E5 Comp Add-on', e5: 'Included' },
+  { feature: 'Standard Unified Audit Log Retention', category: 'Security & Compliance', basic: '180 Days', standard: '180 Days', premium: '180 Days', e3: '180 Days', e5: '365 Days' },
+  { feature: 'DSPM for AI Prompt Auditing', category: 'Security & Compliance', basic: 'No', standard: 'Basic', premium: 'Included', e3: 'Included', e5: 'Full Adaptive' },
+  { feature: 'Azure Virtual Desktop (AVD) Rights', category: 'Identity & MDM', basic: 'No', standard: 'No', premium: 'Included', e3: 'Included', e5: 'Included' },
 ];

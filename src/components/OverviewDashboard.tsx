@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import {
   Activity,
   ArrowRight,
@@ -37,7 +36,6 @@ export function OverviewDashboard({
   onNavigate,
   onOpenAdminCenter,
 }: OverviewDashboardProps) {
-  const [showAllAppsMobile, setShowAllAppsMobile] = useState(false);
   const activeIncidents = snapshot.health.filter((h) => h.kind !== 'healthy');
   const seenNewsKeys = new Set<string>();
   const topNews = snapshot.news
@@ -100,8 +98,8 @@ export function OverviewDashboard({
     },
     {
       label: 'Live IT & Network Tools',
-      value: '12',
-      hint: 'Bandwidth, Allowed Domains & SafeLinks',
+      value: '18',
+      hint: 'SPF, Win32, QoS, CA JSON & Bandwidth',
       section: 'tools',
       icon: Wrench,
       tone: 'from-teal-400 to-sky-500',
@@ -195,56 +193,26 @@ export function OverviewDashboard({
               {strings.heroSubtitle}
             </p>
 
-            {/* Mobile Minimal Toggle for the 24-Logo App Launcher */}
-            <div className="sm:hidden">
-              <button
-                type="button"
-                onClick={() => setShowAllAppsMobile((v) => !v)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--clay-border)] bg-white/75 dark:bg-[#121a28]/75 px-3 py-1 text-[11px] font-bold text-[var(--text-secondary)] cursor-pointer"
-              >
-                <Sparkles className="h-3 w-3 text-[#2f64c8] dark:text-[#89b4fa]" />
-                <span>{showAllAppsMobile ? 'Hide quick apps' : 'Browse 24 Microsoft apps'}</span>
-              </button>
-            </div>
-
-            {/* 24-Logo Microsoft Ecosystem App Launcher (Hidden on mobile by default for minimalism) */}
-            <div className={`${showAllAppsMobile ? 'flex' : 'hidden sm:flex'} flex-wrap items-center gap-1.5 pt-0.5`}>
+            {/* Minimal Popular Microsoft Pillars (Single Calm Row on Desktop, 2x3 on Mobile) */}
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 pt-0.5">
               {(
                 [
                   ['m365', 'M365', 'tenant'],
-                  ['copilot', 'Copilot AI', 'news'],
+                  ['copilot', 'Copilot', 'news'],
                   ['azure', 'Azure', 'academy'],
                   ['entra', 'Entra ID', 'tools'],
                   ['intune', 'Intune', 'tenant'],
                   ['teams', 'Teams', 'health'],
-                  ['exchange', 'Exchange', 'tools'],
-                  ['outlook', 'Outlook', 'store'],
-                  ['sharepoint', 'SharePoint', 'tenant'],
-                  ['onedrive', 'OneDrive', 'store'],
-                  ['defender', 'Defender', 'health'],
-                  ['sentinel', 'Sentinel', 'academy'],
-                  ['purview', 'Purview', 'roadmap'],
-                  ['fabric', 'Fabric', 'academy'],
-                  ['openai', 'OpenAI AI', 'academy'],
-                  ['aks', 'AKS K8s', 'academy'],
-                  ['powerbi', 'Power BI', 'store'],
-                  ['powerplatform', 'Power Apps', 'academy'],
-                  ['powershell', 'PowerShell', 'tools'],
-                  ['graph', 'Graph API', 'tools'],
-                  ['visualstudio', 'VS Code', 'academy'],
-                  ['github', 'GitHub OIDC', 'roadmap'],
-                  ['m365', 'M365 SKUs', 'store'],
-                  ['linkedin', 'LinkedIn', 'news'],
                 ] as const
               ).map(([key, label, target]) => (
                 <button
                   key={key}
                   type="button"
                   onClick={() => onNavigate(target)}
-                  className="skeuo-well inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1 text-[11px] font-bold text-[var(--text-primary)] hover:border-amber-500/50 transition cursor-pointer"
+                  className="skeuo-well inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-bold text-[var(--text-primary)] hover:border-[#2f64c8]/45 transition cursor-pointer"
                 >
-                  <MsProductLogo product={key} size={15} />
-                  {label}
+                  <MsProductLogo product={key} size={14} />
+                  <span>{label}</span>
                 </button>
               ))}
             </div>
@@ -266,7 +234,8 @@ export function OverviewDashboard({
                 className="sky-pill-btn inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-xl sm:rounded-2xl px-3 sm:px-3.5 py-2.5 text-xs sm:text-[13px] font-bold whitespace-nowrap cursor-pointer"
               >
                 <Box className="h-4 w-4 shrink-0" />
-                <span className="truncate">{strings.heroCtaAcademy}</span>
+                <span className="sm:hidden">3D Academy</span>
+                <span className="hidden sm:inline">{strings.heroCtaAcademy}</span>
               </button>
 
               <button

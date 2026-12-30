@@ -31,6 +31,14 @@ import {
 } from 'lucide-react';
 import { AUTOMATION_VAULT, LICENSE_MATRIX, RBAC_LEAST_PRIVILEGE_MAP } from '../data/msArsenal';
 import type { UIStrings } from '../i18n/translations';
+import {
+  BreakGlassEncoderTool,
+  CaPolicyBuilderTool,
+  ErrorCodeTool,
+  SpfLookupTool,
+  TeamsQosPlannerTool,
+  Win32PackagerTool,
+} from './ExtraITTools';
 import { MsProductLogo, type MsProductKey } from './MicrosoftLogos';
 
 interface TenantLookupResult {
@@ -209,6 +217,12 @@ export function ITToolsHub({ strings }: { strings: UIStrings }) {
     | 'vault'
     | 'rbac'
     | 'utilities'
+    | 'spfcheck'
+    | 'errordecoder'
+    | 'win32'
+    | 'qosplanner'
+    | 'catemplate'
+    | 'encoder'
   >('tenantid');
   const [safeLinkInput, setSafeLinkInput] = useState(
     'https://nam12.safelinks.protection.outlook.com/?url=https%3A%2F%2Flearn.microsoft.com%2Fen-us%2Fentra%2Fidentity%2Fconditional-access%2F&data=05%7C02%7Cadmin%40ms365.help%7C&sdata=demo&reserved=0'
@@ -483,6 +497,12 @@ export function ITToolsHub({ strings }: { strings: UIStrings }) {
     { id: 'vault', label: 'Scripts, KQL & Copilot', sub: '17 Ready Recipes', icon: Terminal },
     { id: 'rbac', label: 'Least-Privilege RBAC', sub: 'Zero Trust Role Guide', icon: ShieldCheck },
     { id: 'utilities', label: 'CIDR, GUID & Portals', sub: 'Subnet & Admin Links', icon: Wrench },
+    { id: 'spfcheck', label: 'SPF Lookup Counter', sub: '10-DNS RFC 7208 Check', icon: ShieldAlert },
+    { id: 'errordecoder', label: 'Error & Exit Codes', sub: 'AADSTS, Intune & MSI', icon: AlertTriangle },
+    { id: 'win32', label: 'Intune Win32 Builder', sub: '.intunewin & Silent Args', icon: Layers },
+    { id: 'qosplanner', label: 'Teams QoS Planner', sub: 'WAN Mbps & DSCP Script', icon: Gauge },
+    { id: 'catemplate', label: 'CA Policy JSON', sub: 'Report-Only Graph Spec', icon: Lock },
+    { id: 'encoder', label: 'Break-Glass & Base64', sub: 'WebCrypto + SAML Helper', icon: KeyRound },
   ] as const;
 
   const vaultCategories = ['All', ...Array.from(new Set(AUTOMATION_VAULT.map((v) => v.category)))];
@@ -2281,6 +2301,13 @@ export function ITToolsHub({ strings }: { strings: UIStrings }) {
           </div>
         </section>
       )}
+
+      {activeTool === 'spfcheck' && <SpfLookupTool copiedKey={copiedKey} onCopy={copyVal} />}
+      {activeTool === 'errordecoder' && <ErrorCodeTool copiedKey={copiedKey} onCopy={copyVal} />}
+      {activeTool === 'win32' && <Win32PackagerTool copiedKey={copiedKey} onCopy={copyVal} />}
+      {activeTool === 'qosplanner' && <TeamsQosPlannerTool copiedKey={copiedKey} onCopy={copyVal} />}
+      {activeTool === 'catemplate' && <CaPolicyBuilderTool copiedKey={copiedKey} onCopy={copyVal} />}
+      {activeTool === 'encoder' && <BreakGlassEncoderTool copiedKey={copiedKey} onCopy={copyVal} />}
         </div>
       </div>
     </div>

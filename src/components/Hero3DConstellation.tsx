@@ -353,7 +353,7 @@ const ORBIT_APPS: OrbitAppNode[] = [
 
 const PILLAR_NODES: { label: string; sub: string; section: SectionId; logo: MsProductKey }[] = [
   { label: 'Tenant Setup', sub: '500+ Guides & DNS', section: 'tenant', logo: 'entra' },
-  { label: 'IT Tools Hub', sub: '12 Live IT Tools', section: 'tools', logo: 'powershell' },
+  { label: 'IT Tools Hub', sub: '18 Live IT Tools', section: 'tools', logo: 'powershell' },
   { label: 'AI & Newsroom', sub: 'Copilot & LinkedIn', section: 'news', logo: 'copilot' },
   { label: '3D Academy', sub: '30 Labs & 24 Certs', section: 'academy', logo: 'azure' },
   { label: 'Health & Errors', sub: '36+ Errors & ETA', section: 'health', logo: 'defender' },
