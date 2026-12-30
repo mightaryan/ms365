@@ -1,12 +1,12 @@
 {
   "meta": {
     "domain": "ms365.help",
-    "reason": "hourly-autopilot",
-    "lastSyncedAt": "2026-12-28T09:34:59.089Z",
-    "startedAt": "2026-12-28T09:34:49.318Z",
-    "nextScheduledAt": "2026-12-28T10:34:59.089Z",
+    "reason": "manual-refresh",
+    "lastSyncedAt": "2026-12-30T03:11:05.063Z",
+    "startedAt": "2026-12-30T03:10:55.844Z",
+    "nextScheduledAt": "2026-12-30T04:11:05.063Z",
     "intervalMinutes": 60,
-    "liveFeedsCount": 16,
+    "liveFeedsCount": 15,
     "totalFeedsCount": 16
   },
   "telemetry": [
@@ -17,19 +17,19 @@
       "status": "live",
       "httpStatus": 200,
       "count": 10,
-      "latencyMs": 339,
-      "fetchedAt": "2026-12-28T09:34:49.709Z",
+      "latencyMs": 330,
+      "fetchedAt": "2026-12-30T03:10:56.188Z",
       "note": "10 recent dispatches synced"
     },
     {
-      "id": "ms-official-blog",
-      "name": "Microsoft Official & AI Blog RSS",
-      "url": "https://blogs.microsoft.com/feed/",
+      "id": "windows-blog",
+      "name": "Windows & Surface Product Blog RSS",
+      "url": "https://blogs.windows.com/feed/",
       "status": "live",
       "httpStatus": 200,
       "count": 10,
-      "latencyMs": 365,
-      "fetchedAt": "2026-12-28T09:34:49.730Z",
+      "latencyMs": 335,
+      "fetchedAt": "2026-12-30T03:10:56.193Z",
       "note": "10 recent dispatches synced"
     },
     {
@@ -39,19 +39,19 @@
       "status": "live",
       "httpStatus": 200,
       "count": 0,
-      "latencyMs": 405,
-      "fetchedAt": "2026-12-28T09:34:49.732Z",
+      "latencyMs": 356,
+      "fetchedAt": "2026-12-30T03:10:56.207Z",
       "note": "200 OK — 0 active Azure outages reported globally"
     },
     {
-      "id": "windows-blog",
-      "name": "Windows & Surface Product Blog RSS",
-      "url": "https://blogs.windows.com/feed/",
+      "id": "ms-official-blog",
+      "name": "Microsoft Official & AI Blog RSS",
+      "url": "https://blogs.microsoft.com/feed/",
       "status": "live",
       "httpStatus": 200,
       "count": 10,
-      "latencyMs": 373,
-      "fetchedAt": "2026-12-28T09:34:49.740Z",
+      "latencyMs": 353,
+      "fetchedAt": "2026-12-30T03:10:56.210Z",
       "note": "10 recent dispatches synced"
     },
     {
@@ -61,8 +61,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 10,
-      "latencyMs": 963,
-      "fetchedAt": "2026-12-28T09:34:50.333Z",
+      "latencyMs": 954,
+      "fetchedAt": "2026-12-30T03:10:56.814Z",
       "note": "10 recent dispatches synced"
     },
     {
@@ -72,8 +72,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 10,
-      "latencyMs": 1068,
-      "fetchedAt": "2026-12-28T09:34:50.439Z",
+      "latencyMs": 1073,
+      "fetchedAt": "2026-12-30T03:10:56.934Z",
       "note": "10 recent dispatches synced"
     },
     {
@@ -83,8 +83,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 12,
-      "latencyMs": 1178,
-      "fetchedAt": "2026-12-28T09:34:50.582Z",
+      "latencyMs": 1207,
+      "fetchedAt": "2026-12-30T03:10:57.103Z",
       "note": "12 recent dispatches synced"
     },
     {
@@ -94,8 +94,19 @@
       "status": "live",
       "httpStatus": 200,
       "count": 10,
-      "latencyMs": 1585,
-      "fetchedAt": "2026-12-28T09:34:50.953Z",
+      "latencyMs": 1396,
+      "fetchedAt": "2026-12-30T03:10:57.255Z",
+      "note": "10 recent dispatches synced"
+    },
+    {
+      "id": "m365-blog",
+      "name": "Microsoft 365 Official Blog RSS",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/blog/feed/",
+      "status": "live",
+      "httpStatus": 200,
+      "count": 10,
+      "latencyMs": 1402,
+      "fetchedAt": "2026-12-30T03:10:57.260Z",
       "note": "10 recent dispatches synced"
     },
     {
@@ -105,8 +116,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 12,
-      "latencyMs": 1627,
-      "fetchedAt": "2026-12-28T09:34:51.008Z",
+      "latencyMs": 1511,
+      "fetchedAt": "2026-12-30T03:10:57.381Z",
       "note": "12 recent dispatches synced"
     },
     {
@@ -116,42 +127,20 @@
       "status": "live",
       "httpStatus": 200,
       "count": 12,
-      "latencyMs": 1723,
-      "fetchedAt": "2026-12-28T09:34:51.102Z",
+      "latencyMs": 1600,
+      "fetchedAt": "2026-12-30T03:10:57.468Z",
       "note": "12 recent dispatches synced"
-    },
-    {
-      "id": "m365-blog",
-      "name": "Microsoft 365 Official Blog RSS",
-      "url": "https://www.microsoft.com/en-us/microsoft-365/blog/feed/",
-      "status": "live",
-      "httpStatus": 200,
-      "count": 10,
-      "latencyMs": 2048,
-      "fetchedAt": "2026-12-28T09:34:51.415Z",
-      "note": "10 recent dispatches synced"
-    },
-    {
-      "id": "ms-learn-catalog",
-      "name": "Microsoft Learn Catalog API (200+ Tenant Articles)",
-      "url": "https://learn.microsoft.com/api/catalog/?locale=en-us&type=certifications,learningPaths,modules",
-      "status": "live",
-      "httpStatus": 200,
-      "count": 500,
-      "latencyMs": 2516,
-      "fetchedAt": "2026-12-28T09:34:52.039Z",
-      "note": "500 curated tenant/admin articles crawled from 3551 modules & 848 paths"
     },
     {
       "id": "ms-careers-24h",
       "name": "Microsoft Careers 24h Portal API",
       "url": "https://apply.careers.microsoft.com/api/pcsx/search?domain=microsoft.com&query=&sort_by=timestamp&start=0",
-      "status": "live",
-      "httpStatus": 200,
+      "status": "fallback",
+      "httpStatus": 429,
       "count": 60,
-      "latencyMs": 2194,
-      "fetchedAt": "2026-12-28T09:34:52.972Z",
-      "note": "10 live openings fetched now • 10 within 24h (1868 active global roles)"
+      "latencyMs": 1692,
+      "fetchedAt": "2026-12-30T03:10:57.552Z",
+      "note": "Cached snapshot preserved (HTTP 429)"
     },
     {
       "id": "graph-changelog",
@@ -160,9 +149,20 @@
       "status": "live",
       "httpStatus": 200,
       "count": 12,
-      "latencyMs": 3961,
-      "fetchedAt": "2026-12-28T09:34:53.632Z",
+      "latencyMs": 2701,
+      "fetchedAt": "2026-12-30T03:10:58.856Z",
       "note": "12 recent dispatches synced"
+    },
+    {
+      "id": "ms-learn-catalog",
+      "name": "Microsoft Learn Catalog API (200+ Tenant Articles)",
+      "url": "https://learn.microsoft.com/api/catalog/?locale=en-us&type=certifications,learningPaths,modules",
+      "status": "live",
+      "httpStatus": 200,
+      "count": 500,
+      "latencyMs": 3032,
+      "fetchedAt": "2026-12-30T03:10:59.038Z",
+      "note": "500 curated tenant/admin articles crawled from 3551 modules & 848 paths"
     },
     {
       "id": "m365-roadmap-api",
@@ -171,9 +171,9 @@
       "status": "live",
       "httpStatus": 200,
       "count": 350,
-      "latencyMs": 7289,
-      "fetchedAt": "2026-12-28T09:34:56.678Z",
-      "note": "2410 total official M365 items indexed; top 350 newest active"
+      "latencyMs": 7734,
+      "fetchedAt": "2026-12-30T03:11:03.616Z",
+      "note": "2426 total official M365 items indexed; top 350 newest active"
     },
     {
       "id": "azure-updates-api",
@@ -182,8 +182,8 @@
       "status": "live",
       "httpStatus": 200,
       "count": 100,
-      "latencyMs": 2403,
-      "fetchedAt": "2026-12-28T09:34:59.089Z",
+      "latencyMs": 1441,
+      "fetchedAt": "2026-12-30T03:11:05.062Z",
       "note": "100 newest Azure roadmap & GA updates synced"
     }
   ],
@@ -324,6 +324,351 @@
     }
   ],
   "roadmaps": [
+    {
+      "id": "M365-583883",
+      "suite": "Microsoft 365",
+      "product": "Microsoft Copilot Studio",
+      "status": "In development",
+      "title": "Copilot Studio: Agent triggers for GCCHigh",
+      "summary": "Triggers let agents respond to events or run on a schedule instead of waiting for someone to start a conversation. They can follow up on a new request, respond to a business update, or handle recurring tasks. This helps teams red…",
+      "rolloutDate": "February CY2027",
+      "modifiedAt": "2026-12-30T00:00:14",
+      "tags": [
+        "Microsoft Copilot Studio",
+        "Web"
+      ],
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-add-event-trigger"
+    },
+    {
+      "id": "M365-576279",
+      "suite": "Microsoft 365",
+      "product": "Power Apps",
+      "status": "In development",
+      "title": "Power Apps: Model-driven apps - Use row summaries in US Government clouds",
+      "summary": "Row summaries are expanding to supported US Government clouds, giving users in regulated environments access to AI-generated insights that help them understand model-driven app records at a glance. This release brings the row sum…",
+      "rolloutDate": "January CY2027",
+      "modifiedAt": "2026-12-29T23:57:56",
+      "tags": [
+        "Power Apps",
+        "Web"
+      ],
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=576279"
+    },
+    {
+      "id": "M365-576285",
+      "suite": "Microsoft 365",
+      "product": "Power Apps",
+      "status": "In development",
+      "title": "Power Apps: Expand model access and Maker Studio availability for generative pages via GitHub",
+      "summary": "Connect your GitHub account to access additional model options for the built-in gen page coding agent directly in the generative page designer in Maker Studio. Makers can use the agent to create and refine generative pages withou…",
+      "rolloutDate": "February CY2027",
+      "modifiedAt": "2026-12-29T23:57:46",
+      "tags": [
+        "Power Apps",
+        "Web"
+      ],
+      "url": "https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/generative-pages"
+    },
+    {
+      "id": "M365-582810",
+      "suite": "Microsoft 365",
+      "product": "Dynamics 365 Contact Center",
+      "status": "In development",
+      "title": "Dynamics 365 Contact Center: Unlock deeper insights with additional metrics and reporting capabilities in real time streaming analytics",
+      "summary": "Enhance real-time streaming analytics with additional performance metrics and aggregated business unit insights to help supervisors monitor contact center operations more effectively. Key enhancements include: Additional performa…",
+      "rolloutDate": "December CY2026",
+      "modifiedAt": "2026-12-29T23:57:37",
+      "tags": [
+        "Dynamics 365 Contact Center",
+        "Web"
+      ],
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=582810"
+    },
+    {
+      "id": "M365-582961",
+      "suite": "Microsoft 365",
+      "product": "Microsoft Edge",
+      "status": "In development",
+      "title": "Microsoft Edge: Simpler downloads with completion pop-ups, direct Save As, and Undo for download history removal",
+      "summary": "Microsoft Edge is updating the downloads experience on Windows and macOS. When \"Ask where to save each file before downloading\" is turned on, Edge will open the system Save As dialog directly, instead of first asking users whethe…",
+      "rolloutDate": "January CY2027",
+      "modifiedAt": "2026-12-29T23:57:24",
+      "tags": [
+        "Microsoft Edge",
+        "Desktop"
+      ],
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=582961"
+    },
+    {
+      "id": "M365-583881",
+      "suite": "Microsoft 365",
+      "product": "Microsoft Copilot Studio",
+      "status": "In development",
+      "title": "Copilot Studio: Share workflows with co-owners for collaborative editing in GCC High",
+      "summary": "Makers can share a workflow with other users as co-owners so they can view, edit, and manage it. Share from the workflows page or the designer. Review the connections the workflow uses and their permissions before sharing. See wh…",
+      "rolloutDate": "February CY2027",
+      "modifiedAt": "2026-12-29T00:15:13",
+      "tags": [
+        "Microsoft Copilot Studio",
+        "Web"
+      ],
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=583881"
+    },
+    {
+      "id": "M365-583880",
+      "suite": "Microsoft 365",
+      "product": "Microsoft Copilot Studio",
+      "status": "In development",
+      "title": "Copilot Studio: Share workflows with co-owners for collaborative editing in GCC",
+      "summary": "Makers can share a workflow with other users as co-owners so they can view, edit, and manage it. Share from the workflows page or the designer. Review the connections the workflow uses and their permissions before sharing. See wh…",
+      "rolloutDate": "January CY2027",
+      "modifiedAt": "2026-12-29T00:15:13",
+      "tags": [
+        "Microsoft Copilot Studio",
+        "Web"
+      ],
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=583880"
+    },
+    {
+      "id": "M365-583879",
+      "suite": "Microsoft 365",
+      "product": "Microsoft Copilot Studio",
+      "status": "In development",
+      "title": "Copilot Studio: Service principal owner for workflows in GCC High",
+      "summary": "Workflows can now be owned by a service principal (a Microsoft Entra app registration) instead of a named user account.",
+      "rolloutDate": "February CY2027",
+      "modifiedAt": "2026-12-29T00:15:13",
+      "tags": [
+        "Microsoft Copilot Studio",
+        "Web"
+      ],
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=583879"
+    },
+    {
+      "id": "M365-583878",
+      "suite": "Microsoft 365",
+      "product": "Microsoft Copilot Studio",
+      "status": "In development",
+      "title": "Copilot Studio: Service principal owner for workflows in GCC",
+      "summary": "In GCC, workflows can now be owned by a service principal, a Microsoft Entra app registration, instead of a named user account.",
+      "rolloutDate": "January CY2027",
+      "modifiedAt": "2026-12-29T00:15:13",
+      "tags": [
+        "Microsoft Copilot Studio",
+        "Web"
+      ],
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=583878"
+    },
+    {
+      "id": "M365-583497",
+      "suite": "Microsoft 365",
+      "product": "Microsoft Viva",
+      "status": "In development",
+      "title": "Viva Glint: View and export deleted users",
+      "summary": "Glint service admins can view and export a list of eligible deleted users, including deletion details, to support user management, auditing, and reconciliation. The view is read-only and does not restore users.",
+      "rolloutDate": "February CY2027",
+      "modifiedAt": "2026-12-29T00:15:13",
+      "tags": [
+        "Microsoft Viva",
+        "Web"
+      ],
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=583497"
+    },
+    {
+      "id": "M365-583235",
+      "suite": "Microsoft 365",
+      "product": "Outlook",
+      "status": "In development",
+      "title": "Outlook: Select a range of cells in a table column in received email on Outlook on the web and new Outlook for Windows",
+      "summary": "When you receive a table in an email on Outlook Web or New Outlook for Windows, your ability to select content will be much improved. Soon, you will be able to use your mouse to select content in a column, not just content across…",
+      "rolloutDate": "January CY2027",
+      "modifiedAt": "2026-12-29T00:15:13",
+      "tags": [
+        "Outlook",
+        "Desktop"
+      ],
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=583235"
+    },
+    {
+      "id": "M365-513284",
+      "suite": "Microsoft 365",
+      "product": "Microsoft Copilot (Microsoft 365)",
+      "status": "Launched",
+      "title": "Microsoft Copilot (Microsoft 365): Enable Microsoft 365 Copilot Integration with SharePoint Server",
+      "summary": "Customers can now connect Microsoft 365 Copilot to SharePoint Server with Copilot connectors to query and manage enterprise documents.",
+      "rolloutDate": "December CY2025",
+      "modifiedAt": "2026-12-29T00:09:44",
+      "tags": [
+        "Microsoft Copilot (Microsoft 365)",
+        "Web"
+      ],
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=513284"
+    },
+    {
+      "id": "M365-515161",
+      "suite": "Microsoft 365",
+      "product": "Microsoft Copilot (Microsoft 365)",
+      "status": "Launched",
+      "title": "Microsoft Copilot (Microsoft 365): [Copilot Extensibility] Customers can connect M365 Copilot with PagerDuty to access escalation policies and on-call schedules with Copilot Connector",
+      "summary": "Customers can connect M365 Copilot with PagerDuty to access escalation policies and on-call schedules with Copilot Connector.",
+      "rolloutDate": "December CY2025",
+      "modifiedAt": "2026-12-29T00:08:39",
+      "tags": [
+        "Microsoft Copilot (Microsoft 365)",
+        "Web"
+      ],
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=515161"
+    },
+    {
+      "id": "M365-516043",
+      "suite": "Microsoft 365",
+      "product": "Microsoft Edge",
+      "status": "In development",
+      "title": "Microsoft Edge: PDF Viewer Performance Improvement and Minor Visual Updates",
+      "summary": "The PDF Viewer in Microsoft Edge is enhancing responsiveness and introducing a series of subtle visual upgrades aimed at improving overall usability and utility. This migration ensures UI coherence with the rest of the browser wh…",
+      "rolloutDate": "February CY2027",
+      "modifiedAt": "2026-12-29T00:08:27",
+      "tags": [
+        "Microsoft Edge",
+        "Web"
+      ],
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=516043"
+    },
+    {
+      "id": "M365-558565",
+      "suite": "Microsoft 365",
+      "product": "Microsoft Purview",
+      "status": "Cancelled",
+      "title": "Microsoft Purview: Data Loss Prevention – Inline DLP for Prompts for Microsoft Foundry apps and agents",
+      "summary": "With Purview enabled in Microsoft Foundry, Purview admins can setup inline DLP policies to prompts on Foundry built apps and agents to ensure data loss prevention of sensitive data. Updated December 28, 2026: We have decided not…",
+      "rolloutDate": "October CY2026",
+      "modifiedAt": "2026-12-29T00:08:18",
+      "tags": [
+        "Microsoft Purview",
+        "Web"
+      ],
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=558565"
+    },
+    {
+      "id": "M365-570662",
+      "suite": "Microsoft 365",
+      "product": "Microsoft Edge",
+      "status": "In development",
+      "title": "Microsoft Edge: Select Password from the context menu",
+      "summary": "Users can now manually access saved credentials when password suggestions don't appear automatically. When a user right-clicks a recognized username or password field, a new Select Password option appears in the context menu. Thi…",
+      "rolloutDate": "March CY2027",
+      "modifiedAt": "2026-12-29T00:07:43",
+      "tags": [
+        "Microsoft Edge",
+        "Web"
+      ],
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=570662"
+    },
+    {
+      "id": "M365-580878",
+      "suite": "Microsoft 365",
+      "product": "Dynamics 365 Contact Center",
+      "status": "In development",
+      "title": "Dynamics 365 Contact Center: Personalized overflow and transfer experiences for DID overflows",
+      "summary": "Enhance DID overflow with more flexible, context-aware actions when a dialed-in user is unable to accept a call. Using Conversation Orchestration playbooks, organizations can tailor the overflow experience based on the dialed use…",
+      "rolloutDate": "April CY2027",
+      "modifiedAt": "2026-12-29T00:07:22",
+      "tags": [
+        "Dynamics 365 Contact Center",
+        "Web"
+      ],
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=580878"
+    },
+    {
+      "id": "M365-582577",
+      "suite": "Microsoft 365",
+      "product": "Dynamics 365 Project Operations",
+      "status": "In development",
+      "title": "Dynamics 365 Project Operations: Enable Scheduled Vendor Invoices Auto-Matching and Confirmation",
+      "summary": "This feature supports reliable subcontract vendor invoice processing in environments that use asynchronous dual-write. When the feature is enabled, vendor invoice line matching and vendor invoice confirmation are performed throug…",
+      "rolloutDate": "March CY2027",
+      "modifiedAt": "2026-12-29T00:05:42",
+      "tags": [
+        "Dynamics 365 Project Operations",
+        "Web"
+      ],
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=582577"
+    },
+    {
+      "id": "M365-582580",
+      "suite": "Microsoft 365",
+      "product": "Outlook",
+      "status": "In development",
+      "title": "Outlook: Quick Actions for Calendar Events",
+      "summary": "Enable users to quickly edit, duplicate, RSVP to, and manage events directly from the calendar grid without opening event details. Simply long-press an event when viewing your calendar, and select the action from the context menu.",
+      "rolloutDate": "January CY2027",
+      "modifiedAt": "2026-12-29T00:05:34",
+      "tags": [
+        "Outlook",
+        "Android"
+      ],
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=582580"
+    },
+    {
+      "id": "M365-582581",
+      "suite": "Microsoft 365",
+      "product": "Power Automate",
+      "status": "In development",
+      "title": "Power Automate: Build and maintain desktop flows with AI coding assistants using the Power Automate for desktop MCP server",
+      "summary": "We're introducing the Power Automate for desktop MCP server in public preview, enabling makers to create, troubleshoot, and maintain desktop flows using their preferred AI coding assistants, including GitHub Copilot CLI , Claude…",
+      "rolloutDate": "March CY2027",
+      "modifiedAt": "2026-12-29T00:04:11",
+      "tags": [
+        "Power Automate",
+        "Desktop"
+      ],
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=582581"
+    },
+    {
+      "id": "M365-582582",
+      "suite": "Microsoft 365",
+      "product": "Power Automate",
+      "status": "In development",
+      "title": "Power Automate: Replay desktop flow runs in the designer",
+      "summary": "We're introducing a new debugging experience in Power Automate for desktop that enables makers to open previously executed desktop flow runs directly from the Power Automate portal and replay them in the designer. Instead of inve…",
+      "rolloutDate": "January CY2027",
+      "modifiedAt": "2026-12-29T00:03:59",
+      "tags": [
+        "Power Automate",
+        "Desktop"
+      ],
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=582582"
+    },
+    {
+      "id": "M365-582583",
+      "suite": "Microsoft 365",
+      "product": "Power Automate",
+      "status": "In development",
+      "title": "Power Automate: Access desktop flow execution logs from external logging systems",
+      "summary": "We're introducing a new capability that allows organizations to access desktop flow execution logs stored in their own external logging systems directly from Power Automate. Organizations can configure an external logging URL at…",
+      "rolloutDate": "January CY2027",
+      "modifiedAt": "2026-12-29T00:03:53",
+      "tags": [
+        "Power Automate",
+        "Desktop"
+      ],
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=582583"
+    },
+    {
+      "id": "M365-582958",
+      "suite": "Microsoft 365",
+      "product": "Dynamics 365 Contact Center",
+      "status": "In development",
+      "title": "Dynamics 365 Contact Center: Enhanced conversation supervision",
+      "summary": "Conversation supervision and actions are now built into the new supervisor application. Supervisors can see what is happening in any ongoing conversation and take action without switching to another app. Key capabilities include:…",
+      "rolloutDate": "January CY2027",
+      "modifiedAt": "2026-12-29T00:03:36",
+      "tags": [
+        "Dynamics 365 Contact Center",
+        "Web"
+      ],
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=582958"
+    },
     {
       "id": "M365-583239",
       "suite": "Microsoft 365",
@@ -2198,21 +2543,6 @@
         "Developer"
       ],
       "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=570869"
-    },
-    {
-      "id": "M365-576279",
-      "suite": "Microsoft 365",
-      "product": "Power Apps",
-      "status": "In development",
-      "title": "Power Apps: Model-driven apps - Use row summaries in US Government clouds",
-      "summary": "Row summaries are expanding to supported US Government clouds, giving users in regulated environments access to AI-generated insights that help them understand model-driven app records at a glance. This release brings the row sum…",
-      "rolloutDate": "January CY2027",
-      "modifiedAt": "2026-12-11T23:02:19",
-      "tags": [
-        "Power Apps",
-        "Web"
-      ],
-      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=576279"
     },
     {
       "id": "M365-577900",
@@ -4718,21 +5048,6 @@
       "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=536576"
     },
     {
-      "id": "M365-516043",
-      "suite": "Microsoft 365",
-      "product": "Microsoft Edge",
-      "status": "In development",
-      "title": "Microsoft Edge: PDF Viewer Performance Improvement and Minor Visual Updates",
-      "summary": "The PDF Viewer in Microsoft Edge is enhancing responsiveness and introducing a series of subtle visual upgrades aimed at improving overall usability and utility. This migration ensures UI coherence with the rest of the browser wh…",
-      "rolloutDate": "January CY2027",
-      "modifiedAt": "2026-12-04T23:12:53",
-      "tags": [
-        "Microsoft Edge",
-        "Web"
-      ],
-      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=516043"
-    },
-    {
       "id": "M365-515176",
       "suite": "Microsoft 365",
       "product": "Microsoft Copilot (Microsoft 365)",
@@ -5345,325 +5660,6 @@
         "Web"
       ],
       "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=582587"
-    },
-    {
-      "id": "M365-581901",
-      "suite": "Microsoft 365",
-      "product": "Dynamics 365 Human Resources",
-      "status": "In development",
-      "title": "Dynamics 365 Human Resources: Accelerate talent sourcing with centralized talent pools",
-      "summary": "The Talent Pool Management capability in Dynamics 365 Human Resources Recruiting enables recruiters to create and manage centralized collections of potential candidates based on their skills, qualifications, experience, and futur…",
-      "rolloutDate": "April CY2027",
-      "modifiedAt": "2026-12-02T23:58:27",
-      "tags": [
-        "Dynamics 365 Human Resources",
-        "Web"
-      ],
-      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=581901"
-    },
-    {
-      "id": "M365-581900",
-      "suite": "Microsoft 365",
-      "product": "Dynamics 365 Human Resources",
-      "status": "In development",
-      "title": "Dynamics 365 Human Resources: Simplify candidate evaluation with AI-generated interview feedback summaries",
-      "summary": "The AI-powered interview feedback summarization capability in Dynamics 365 Human Resources Recruiting helps recruiters and hiring managers efficiently review candidate evaluations by automatically consolidating feedback submitted…",
-      "rolloutDate": "March CY2027",
-      "modifiedAt": "2026-12-02T23:58:27",
-      "tags": [
-        "Dynamics 365 Human Resources",
-        "Web"
-      ],
-      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=581900"
-    },
-    {
-      "id": "M365-581899",
-      "suite": "Microsoft 365",
-      "product": "Dynamics 365 Human Resources",
-      "status": "In development",
-      "title": "Dynamics 365 Human Resources: Accelerate candidate screening with AI-powered profile matching",
-      "summary": "The AI-powered applicant profile matching capability in Dynamics 365 Human Resources Recruiting helps recruiters efficiently evaluate applicants by automatically analyzing candidate profiles against job requirements. Using AI, th…",
-      "rolloutDate": "March CY2027",
-      "modifiedAt": "2026-12-02T23:58:27",
-      "tags": [
-        "Dynamics 365 Human Resources",
-        "Web"
-      ],
-      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=581899"
-    },
-    {
-      "id": "M365-581765",
-      "suite": "Microsoft 365",
-      "product": "Dynamics 365 Project Operations",
-      "status": "In development",
-      "title": "Dynamics 365 Project Operations: Optimize Project Operations - Get recommendations for resources to be staffed",
-      "summary": "Overview The Resource Recommendations feature provides intelligent, data-driven recommendations by evaluating available resources against project requirements using factors such as relevant past experience, skills, availability,…",
-      "rolloutDate": "March CY2027",
-      "modifiedAt": "2026-12-02T23:58:27",
-      "tags": [
-        "Dynamics 365 Project Operations",
-        "Web"
-      ],
-      "url": "https://learn.microsoft.com/en-us/dynamics365/project-operations/resource-management/get-recommendations-for-project-team-members"
-    },
-    {
-      "id": "M365-581764",
-      "suite": "Microsoft 365",
-      "product": "Dynamics 365 Project Operations",
-      "status": "In development",
-      "title": "Dynamics 365 Project Operations: Optimize Project Operations - View and add weekly time entry notes",
-      "summary": "Overview The Weekly Time Entry Notes feature in Dynamics 365 Project Operations enables team members to view and edit descriptions and external comments for multiple time entries within a week from a single interface. Instead of…",
-      "rolloutDate": "March CY2027",
-      "modifiedAt": "2026-12-02T23:58:27",
-      "tags": [
-        "Dynamics 365 Project Operations",
-        "Web"
-      ],
-      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=581764"
-    },
-    {
-      "id": "M365-581763",
-      "suite": "Microsoft 365",
-      "product": "Dynamics 365 Project Operations",
-      "status": "In development",
-      "title": "Dynamics 365 Project Operations: Optimize Project Operations - Enhance experience for project team members",
-      "summary": "Overview The Enhanced Team Member experience in Dynamics 365 Project Operations provides team members with a centralized experience to track their project bookings, manage assigned tasks, organize their work, and streamline time…",
-      "rolloutDate": "March CY2027",
-      "modifiedAt": "2026-12-02T23:58:27",
-      "tags": [
-        "Dynamics 365 Project Operations",
-        "Web"
-      ],
-      "url": "https://learn.microsoft.com/en-us/dynamics365/project-operations/time/enhanced-team-member-experience"
-    },
-    {
-      "id": "M365-581762",
-      "suite": "Microsoft 365",
-      "product": "Dynamics 365 Project Operations",
-      "status": "In development",
-      "title": "Dynamics 365 Project Operations: Optimize Project Operations - Delegate time entries during a specified date range",
-      "summary": "Supported deployments: Project Operations Core and Project Operations Integrated with ERP. Overview Time Entry Delegation in Dynamics 365 Project Operations allows team members to temporarily delegate time entry responsibilities…",
-      "rolloutDate": "March CY2027",
-      "modifiedAt": "2026-12-02T23:58:27",
-      "tags": [
-        "Dynamics 365 Project Operations",
-        "Web"
-      ],
-      "url": "https://learn.microsoft.com/en-us/dynamics365/project-operations/time/time-entry-delegation"
-    },
-    {
-      "id": "M365-581761",
-      "suite": "Microsoft 365",
-      "product": "Dynamics 365 Project Operations",
-      "status": "In development",
-      "title": "Dynamics 365 Project Operations: Manage task grid column permissions",
-      "summary": "Enable granular control over which task grid columns users can edit in Dynamics 365 Project Operations through reusable privilege templates. Administrators can define editable and read-only standard and custom columns, set an org…",
-      "rolloutDate": "June CY2027",
-      "modifiedAt": "2026-12-02T23:58:27",
-      "tags": [
-        "Dynamics 365 Project Operations",
-        "Web"
-      ],
-      "url": "https://learn.microsoft.com/en-us/dynamics365/project-operations/project-management/manage-task-grid-column-permissions"
-    },
-    {
-      "id": "M365-581760",
-      "suite": "Microsoft 365",
-      "product": "Dynamics 365 Project Operations",
-      "status": "In development",
-      "title": "Dynamics 365 Project Operations: Default task grid view",
-      "summary": "Configure consistent, project-ready task grid layouts using reusable Grid View Templates in Dynamics 365 Project Operations. Administrators can define which standard and custom columns appear and their display order, then set an…",
-      "rolloutDate": "June CY2027",
-      "modifiedAt": "2026-12-02T23:58:27",
-      "tags": [
-        "Dynamics 365 Project Operations",
-        "Web"
-      ],
-      "url": "https://learn.microsoft.com/en-us/dynamics365/project-operations/project-management/manage-task-grid-column-permissions"
-    },
-    {
-      "id": "M365-580481",
-      "suite": "Microsoft 365",
-      "product": "Dynamics 365 Project Operations",
-      "status": "In development",
-      "title": "Dynamics 365 Project Operations: Optimize Project Operations - Invoice Editing Updates",
-      "summary": "Enhances the project invoicing experience by allowing billing teams to edit invoice line details and billable transactions directly within the modern invoice form. Users can make individual or bulk updates, review pending charges…",
-      "rolloutDate": "February CY2027",
-      "modifiedAt": "2026-12-02T23:58:27",
-      "tags": [
-        "Dynamics 365 Project Operations",
-        "Web"
-      ],
-      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=580481"
-    },
-    {
-      "id": "M365-580886",
-      "suite": "Microsoft 365",
-      "product": "Microsoft Teams",
-      "status": "In development",
-      "title": "Microsoft Teams: Open and collaborate on Pages in Teams",
-      "summary": "When someone shares a page in chat or a channel, you can open it in Teams, edit, and discuss with teammates. Open a page in your main Teams window or a new window, whichever works best for you.",
-      "rolloutDate": "February CY2027",
-      "modifiedAt": "2026-12-02T23:58:27",
-      "tags": [
-        "Microsoft Teams",
-        "Desktop"
-      ],
-      "url": "https://support.microsoft.com/en-us/teams/teams-channels/manage-pages-and-loop-components-in-channels"
-    },
-    {
-      "id": "M365-571885",
-      "suite": "Microsoft 365",
-      "product": "Word",
-      "status": "In development",
-      "title": "Word: legal plugin",
-      "summary": "Understand, summarize, edit, review and draft legal documents with Copilot in Word.",
-      "rolloutDate": "January CY2027",
-      "modifiedAt": "2026-12-02T23:58:27",
-      "tags": [
-        "Word",
-        "Microsoft Copilot (Microsoft 365)",
-        "Desktop"
-      ],
-      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=571885"
-    },
-    {
-      "id": "M365-579193",
-      "suite": "Microsoft 365",
-      "product": "Microsoft Edge",
-      "status": "In development",
-      "title": "Microsoft Edge: Top sites in Edge search bar",
-      "summary": "Adding easy access to top sites in Edge search bar on desktop. Users can add, edit, remove, or hide top sites. Admins can control available to this feature using the NewTabPageManagedQuickLinks and NewTabPageQuickLinksEnabled pol…",
-      "rolloutDate": "February CY2027",
-      "modifiedAt": "2026-12-02T23:58:27",
-      "tags": [
-        "Microsoft Edge",
-        "Web"
-      ],
-      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=579193"
-    },
-    {
-      "id": "M365-577401",
-      "suite": "Microsoft 365",
-      "product": "Microsoft Teams",
-      "status": "Rolling out",
-      "title": "Microsoft Teams: Facilitator in GCC",
-      "summary": "Facilitator is coming to Microsoft Teams meetings in GCC. The Facilitator agent can help capture notes in real time, answers questions about the meeting, and help keep the agenda and discussion on track. A Microsoft 365 Copilot l…",
-      "rolloutDate": "December CY2026",
-      "modifiedAt": "2026-12-02T23:58:27",
-      "tags": [
-        "Microsoft Teams",
-        "Desktop"
-      ],
-      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=577401"
-    },
-    {
-      "id": "M365-574121",
-      "suite": "Microsoft 365",
-      "product": "Microsoft 365 app",
-      "status": "In development",
-      "title": "Microsoft Dataverse: Add users without licenses to activity recipient fields",
-      "summary": "Enable active Microsoft Entra users without Dataverse or Power Apps licenses as activity recipients. Created user records remain disabled and do not grant Dynamics 365 app access. Availability Field Value Release Channel [Not app…",
-      "rolloutDate": "January CY2027",
-      "modifiedAt": "2026-12-02T23:58:27",
-      "tags": [
-        "Microsoft 365 app",
-        "Dynamics 365 Sales",
-        "Web"
-      ],
-      "url": "https://learn.microsoft.com/en-us/power-platform/admin/add-unlicensed-users-activities"
-    },
-    {
-      "id": "M365-576637",
-      "suite": "Microsoft 365",
-      "product": "Microsoft Copilot (Microsoft 365)",
-      "status": "In development",
-      "title": "Dynamics 365 Sales: Seller experiences - Clone and share Sales Development agent configuration across teams",
-      "summary": "As a sales leader, you can configure a Sales Development agent once, then share or clone its configuration across your organization. Distribute the agent’s playbook, guidelines, guardrails, and settings to other business units to…",
-      "rolloutDate": "April CY2027",
-      "modifiedAt": "2026-12-02T23:58:27",
-      "tags": [
-        "Microsoft Copilot (Microsoft 365)",
-        "Dynamics 365 Sales",
-        "Web"
-      ],
-      "url": "https://learn.microsoft.com/en-us/dynamics365/sales/sales-dev-agent/copy-configuration"
-    },
-    {
-      "id": "M365-571304",
-      "suite": "Microsoft 365",
-      "product": "Dynamics 365 Project Operations",
-      "status": "In development",
-      "title": "Dynamics 365 Project Operations: Optimize, discover and manage features from one place",
-      "summary": "A single place in Project Operations where administrators and end users can discover the core features relevant to them in lite or resource/non-stocked deployments . **For administrators: ** Browse features by status: New, Availa…",
-      "rolloutDate": "May CY2027",
-      "modifiedAt": "2026-12-02T23:58:27",
-      "tags": [
-        "Dynamics 365 Project Operations",
-        "Web"
-      ],
-      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=571304"
-    },
-    {
-      "id": "M365-80239",
-      "suite": "Microsoft 365",
-      "product": "Microsoft Teams",
-      "status": "In development",
-      "title": "Microsoft Teams: Two presenters can share their screens or windows simultaneously in meetings",
-      "summary": "Two presenters can share a screen or window at the same time in a Teams meeting. Participants can see both shared content streams simultaneously, making it easier to compare and discuss content from different presenters.",
-      "rolloutDate": "February CY2027",
-      "modifiedAt": "2026-12-02T23:58:27",
-      "tags": [
-        "Microsoft Teams",
-        "Desktop"
-      ],
-      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=80239"
-    },
-    {
-      "id": "M365-570069",
-      "suite": "Microsoft 365",
-      "product": "Outlook",
-      "status": "In development",
-      "title": "Outlook: Offline settings \"Days of email to save\" admin policy",
-      "summary": "Tenant admins will be able to define the default value for \"Days of email to save\" in Offline settings and designate whether end users can change the setting. This policy will set and enforce the \"Days of email to save\" setting f…",
-      "rolloutDate": "December CY2026",
-      "modifiedAt": "2026-12-02T23:58:27",
-      "tags": [
-        "Outlook",
-        "Desktop"
-      ],
-      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=570069"
-    },
-    {
-      "id": "M365-558859",
-      "suite": "Microsoft 365",
-      "product": "Microsoft Purview",
-      "status": "In development",
-      "title": "Microsoft Purview: Data Lifecycle Management - Power Automate integration with records management",
-      "summary": "Initiate a Power Automate workflow when the item reaches the end of its retention period. For example, execute a complex disposition approval process or move the file to an archive.",
-      "rolloutDate": "February CY2027",
-      "modifiedAt": "2026-12-02T23:58:27",
-      "tags": [
-        "Microsoft Purview",
-        "Web"
-      ],
-      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=558859"
-    },
-    {
-      "id": "M365-498914",
-      "suite": "Microsoft 365",
-      "product": "Microsoft Teams",
-      "status": "Launched",
-      "title": "Outlook: New Scheduling and Event Creation Experience",
-      "summary": "The Outlook and Teams calendars will receive an update to the scheduling and event creation experience. Additionally, new capabilities will be available in this new experience to help streamline and enhance scheduling using Copil…",
-      "rolloutDate": "October CY2025",
-      "modifiedAt": "2026-12-02T23:58:27",
-      "tags": [
-        "Microsoft Teams",
-        "Outlook",
-        "Desktop"
-      ],
-      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=498914"
     },
     {
       "id": "AZ-467471",
@@ -7230,7 +7226,7 @@
         ],
         "exams": [],
         "url": "https://learn.microsoft.com/en-us/credentials/certifications/identity-and-access-administrator/?WT.mc_id=api_CatalogApi",
-        "lastModified": "2026-11-05T22:08:00+00:00"
+        "lastModified": "2026-12-28T20:16:00+00:00"
       },
       {
         "uid": "certification.windows-server-hybrid-administrator",
@@ -7480,6 +7476,40 @@
       }
     ],
     "articles": [
+      {
+        "uid": "learn.wwl.optimize-multi-agent-performance-cost-azure",
+        "title": "Optimize multi-agent performance and cost in Microsoft Foundry",
+        "summary": "Optimize multi-agent performance and cost in Microsoft Foundry. Design model routing strategies across agent ecosystems, implement multi-level caching architectures, optimize token usage an…",
+        "durationMinutes": 40,
+        "level": "advanced",
+        "roles": [
+          "ai-engineer",
+          "solution-architect"
+        ],
+        "products": [
+          "azure",
+          "microsoft-foundry"
+        ],
+        "url": "https://learn.microsoft.com/en-us/training/modules/aaai-optimize-multi-agent-performance-cost-azure/?WT.mc_id=api_CatalogApi",
+        "lastModified": "2026-12-29T08:19:00+00:00"
+      },
+      {
+        "uid": "learn-bizapps.dragon-copilot-basics-for-physicians",
+        "title": "Dragon Copilot basics for physicians",
+        "summary": "Get started with Dragon Copilot for physicians by exploring core AI concepts, workspace navigation, recording sessions, and dictation features.",
+        "durationMinutes": 40,
+        "level": "beginner",
+        "roles": [
+          "administrator",
+          "business-owner",
+          "business-user"
+        ],
+        "products": [
+          "mscloud-healthcare"
+        ],
+        "url": "https://learn.microsoft.com/en-us/training/modules/dragon-copilot-basics-for-physicians/?WT.mc_id=api_CatalogApi",
+        "lastModified": "2026-12-28T18:05:00+00:00"
+      },
       {
         "uid": "learn-bizapps.component-model-harness",
         "title": "Microsoft Copilot harness - Online workshop",
@@ -8287,45 +8317,6 @@
           "azure"
         ],
         "url": "https://learn.microsoft.com/en-us/training/modules/search-organize-repository-history-github/?WT.mc_id=api_CatalogApi",
-        "lastModified": "2026-12-21T23:29:00+00:00"
-      },
-      {
-        "uid": "learn.wwl.introduction-vibe-coding",
-        "title": "Introduction to vibe coding",
-        "summary": "This module examines the vibe coding approach to app development and how to implement a vibe coding process to create and refine an app using GitHub Copilot Agent.",
-        "durationMinutes": 80,
-        "level": "beginner",
-        "roles": [
-          "business-owner",
-          "data-scientist",
-          "developer",
-          "k-12-educator",
-          "startup-founder",
-          "student"
-        ],
-        "products": [
-          "github",
-          "vs-code"
-        ],
-        "url": "https://learn.microsoft.com/en-us/training/modules/introduction-vibe-coding/?WT.mc_id=api_CatalogApi",
-        "lastModified": "2026-12-21T23:29:00+00:00"
-      },
-      {
-        "uid": "learn.github.configure-code-scanning",
-        "title": "Configure code scanning on GitHub",
-        "summary": "This module introduces you to code scanning and its features. You'll learn how to implement code scanning using CodeQL, third party tools, and GitHub Actions.",
-        "durationMinutes": 33,
-        "level": "intermediate",
-        "roles": [
-          "devops-engineer",
-          "administrator",
-          "developer",
-          "student"
-        ],
-        "products": [
-          "github"
-        ],
-        "url": "https://learn.microsoft.com/en-us/training/modules/configure-code-scanning/?WT.mc_id=api_CatalogApi",
         "lastModified": "2026-12-21T23:29:00+00:00"
       }
     ]
@@ -19311,24 +19302,34 @@
   ],
   "news": [
     {
-      "id": "linkedin-ms-pulse-5454b48f6e0414",
-      "source": "LinkedIn Microsoft Briefings & Articles",
-      "category": "LinkedIn • Microsoft",
-      "productKey": "linkedin",
-      "title": "Microsoft Graph Data Connect: M365 Analytics at Scale in 2026 - LinkedIn",
-      "summary": "Microsoft Graph Data Connect: M365 Analytics at Scale in 2026 LinkedIn",
-      "publishedAt": "2026-12-27T15:00:07.000Z",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQUGg4TW1BeXNMNTg0OE1COUtqbTRsdDVlWjZXVElvY3ltd3NVenNTazJWcFF0YkI2dlRQclQ0My15R1FJWnlPT2hlcTlCLWNfSktZVU5tLVh3RHBqM012eVFaR2FwTlVGWFNKbTRkREktTzZSN3lZQldGMGFYQ1FIOVlOMmYwQllKQjNUN1BsRzdWTVNQOERqS25ONTR0dFF3M01RNjZzdw?oc=5"
+      "id": "ms-news-center-ade998753f2f5b",
+      "source": "Microsoft News Center RSS",
+      "category": "Microsoft AI & Innovation",
+      "productKey": "m365",
+      "title": "The people and traditions that give XBOX Studios their personalities",
+      "summary": "The post The people and traditions that give XBOX Studios their personalities appeared first on Source .",
+      "publishedAt": "2026-12-29T20:24:44.000Z",
+      "url": "https://news.xbox.com/en-us/2026/12/29/behind-closed-doors-the-unique-personalities-of-xbox-studios/"
     },
     {
-      "id": "linkedin-ms-posts-518dd82499de9d",
-      "source": "LinkedIn Microsoft AI & Azure Posts",
-      "category": "LinkedIn • Microsoft",
-      "productKey": "linkedin",
-      "title": "🚀 Microsoft Tools for Engineering Productivity – The AI-Powered Software Development Ecosystem Software engineering is evolving rapidly. AI is no longer just helping developers write code; it is transforming the entire software development lifecycle. Microso - LinkedIn",
-      "summary": "🚀 Microsoft Tools for Engineering Productivity – The AI-Powered Software Development Ecosystem Software engineering is evolving rapidly. AI is no longer just helping developers write code; it is transforming the entire…",
-      "publishedAt": "2026-12-27T01:17:53.000Z",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQUGJ4QnZId213MlM2cDhHZk5Yclo0M2p0ZUNlLU1GeUdCUnFTX3lPbFlELXQ0aDZFb09PdHgyQ2x4bmtWSm9nVThESWcwc09oQU8yNFdtVGhYemFMOWVXYXFJcDhDczFqMGp5MXNWZHVoLS12RFY5OEotUXZFNHlUcjZ0Tkdqc1labHNtbENGbFdPYXc2bktfSWdHaTcwN1pvaUJaOXFIYm9YOU90T2xNekZGU2ZNVFdjZHpIQg?oc=5"
+      "id": "ms-news-center-5d678a4e6c354b",
+      "source": "Microsoft News Center RSS",
+      "category": "Microsoft AI & Innovation",
+      "productKey": "m365",
+      "title": "Microsoft researchers test whether AI coding agents can reject unnecessary advice",
+      "summary": "The post Microsoft researchers test whether AI coding agents can reject unnecessary advice appeared first on Source .",
+      "publishedAt": "2026-12-28T19:51:28.000Z",
+      "url": "https://commandline.microsoft.com/software-factory-experiment-learning-loop-vs-conversation-loop/"
+    },
+    {
+      "id": "techcommunity-blog-395a68b7180a66",
+      "source": "Microsoft TechCommunity IT Pro RSS",
+      "category": "IT Pro & Tenant Ops",
+      "productKey": "m365",
+      "title": "Full and Differential Backups on Secondary Replicas in SQL Server 2025",
+      "summary": "What changes in SQL Server 2025 What changes in SQL Server 2025 In SQL Server 2022 and earlier, a secondary could take regular log backups and copy-only full backups but not differential database backups. A copy-only fu…",
+      "publishedAt": "2026-12-28T14:33:10.000Z",
+      "url": "https://techcommunity.microsoft.com/t5/core-infrastructure-and-security/full-and-differential-backups-on-secondary-replicas-in-sql/ba-p/4585874"
     },
     {
       "id": "techcommunity-blog-68616ea8b408dd",
@@ -19381,6 +19382,16 @@
       "url": "https://techcommunity.microsoft.com/t5/reliability-and-resiliency-in/when-terraform-cloud-goes-dark-building-resilient-infrastructure/ba-p/4581888"
     },
     {
+      "id": "ms-security-blog-95228c3ab60512",
+      "source": "Microsoft Security & Defender RSS",
+      "category": "Security & Zero Trust",
+      "productKey": "defender",
+      "title": "Behind the prompts: What agentic attackers’ own conversations reveal",
+      "summary": "AI-powered attacks are getting cheaper, but they're not always going according to plan. Recovered conversations between attackers and their AI agents reveal what happens behind the scenes. The post Behind the prompts: W…",
+      "publishedAt": "2026-12-23T22:22:29.000Z",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/"
+    },
+    {
       "id": "techcommunity-blog-77bb139a09b68f",
       "source": "Microsoft TechCommunity IT Pro RSS",
       "category": "IT Pro & Tenant Ops",
@@ -19421,6 +19432,26 @@
       "url": "https://techcommunity.microsoft.com/t5/azure-infrastructure-blog/onboarding-applications-to-azure-at-scale/ba-p/4584160"
     },
     {
+      "id": "ms-security-blog-40285815c38d05",
+      "source": "Microsoft Security & Defender RSS",
+      "category": "Security & Zero Trust",
+      "productKey": "exchange",
+      "title": "Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access",
+      "summary": "Storm-3429 used valid Ivanti-linked app secrets to sign in to Microsoft Entra tenants and search mailboxes. Learn how to investigate, contain, and recover. The post Storm-3429 uses AOFs and targets Ivanti integration cr…",
+      "publishedAt": "2026-12-23T03:35:12.000Z",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+    },
+    {
+      "id": "ms-security-blog-e23c7e56b536a3",
+      "source": "Microsoft Security & Defender RSS",
+      "category": "Security & Zero Trust",
+      "productKey": "defender",
+      "title": "Defending against a critical JSON.parse vulnerability in Node.js",
+      "summary": "CVE-2026-143945 lets unauthenticated attackers crash Node.js apps and, under specific conditions, run code. Learn how to find, patch, and protect affected apps. The post Defending against a critical JSON.parse vulnerabi…",
+      "publishedAt": "2026-12-23T02:43:08.000Z",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/"
+    },
+    {
       "id": "techcommunity-blog-176f551a2e6a17",
       "source": "Microsoft TechCommunity IT Pro RSS",
       "category": "IT Pro & Tenant Ops",
@@ -19439,6 +19470,16 @@
       "summary": "If your organization has hundreds or thousands of SharePoint sites, applying retention or compliance policies to them one at a time isn't practical. Sites are created and retired every day, so static lists of sites quic…",
       "publishedAt": "2026-12-22T22:53:44.000Z",
       "url": "https://techcommunity.microsoft.com/t5/microsoft-mission-critical-blog/tag-once-govern-forever-adaptive-scopes-and-property-bags-made/ba-p/4584601"
+    },
+    {
+      "id": "ms-news-center-9ed00d02b9d1ed",
+      "source": "Microsoft News Center RSS",
+      "category": "Microsoft AI & Innovation",
+      "productKey": "m365",
+      "title": "Simple tools, endless imagination: The creations that surprised game makers",
+      "summary": "The post Simple tools, endless imagination: The creations that surprised game makers appeared first on Source .",
+      "publishedAt": "2026-12-22T21:52:57.000Z",
+      "url": "https://news.xbox.com/en-us/2026/12/22/simple-tools-impossible-creations/"
     },
     {
       "id": "techcommunity-blog-25294bec061763",
@@ -19481,6 +19522,16 @@
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOVE1ldnI0TzVoN01xQWw2U3NoY3FVOUtaXy1rRDdWSUg0cDlwNnVFQ0tLSDFqRmlWMlhRM01pRzFCT1UwRXIySFJNS21kUUhHWTFQUWhNSmdyTE1RUU5LNFgxb0s1cGQ0SUF2OC1OMlVjSVQzYldVNG1Fa0dhZlpHV0puT0NIYXdxbTVCM2ZmNHpVM2xhR2J2N2dWSVpvTHpjZ0d0VDdvT0pBMTNJ?oc=5"
     },
     {
+      "id": "ms-security-blog-7fecc18d945a19",
+      "source": "Microsoft Security & Defender RSS",
+      "category": "Security & Zero Trust",
+      "productKey": "defender",
+      "title": "Meeting the pace of AI-powered attacks: New agentic defenses against ARTEX",
+      "summary": "Learn how Microsoft Perception and Defender help you counter agentic attacks like ARTEX, from web app pen testing to automated incident remediation. The post Meeting the pace of AI-powered attacks: New agentic defenses…",
+      "publishedAt": "2026-12-22T02:00:00.000Z",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/"
+    },
+    {
       "id": "windows-blog-cf8f47a88aa698",
       "source": "Windows & Surface Product Blog RSS",
       "category": "Product Launches",
@@ -19511,6 +19562,16 @@
       "url": "https://devblogs.microsoft.com/microsoft365dev/secure-by-design-share-smart-govern-with-confidence-with-sharepoint-embedded-part-3/"
     },
     {
+      "id": "ms-security-blog-49d26a644cf4cf",
+      "source": "Microsoft Security & Defender RSS",
+      "category": "Security & Zero Trust",
+      "productKey": "defender",
+      "title": "Beyond ARTEX: What CyberStrikeAI teaches defenders about agentic offensive frameworks",
+      "summary": "CyberStrikeAI allows threat actors to execute familiar intrusion techniques with agentic speed and scale. Microsoft examines observed activity and defenses that limit exposure. The post Beyond ARTEX: What CyberStrikeAI…",
+      "publishedAt": "2026-12-21T16:48:41.000Z",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/"
+    },
+    {
       "id": "ms-news-center-4fc454d9c908b0",
       "source": "Microsoft News Center RSS",
       "category": "Microsoft AI & Innovation",
@@ -19521,16 +19582,6 @@
       "url": "https://azure.microsoft.com/en-us/blog/gpt-ada-joins-6-3-astra-in-microsoft-foundry-frontier-intelligence-for-the-worlds-hardest-problems-from-the-cloud-customers-trust/"
     },
     {
-      "id": "linkedin-ms-pulse-025b50de7a1eca",
-      "source": "LinkedIn Microsoft Briefings & Articles",
-      "category": "LinkedIn • Microsoft",
-      "productKey": "linkedin",
-      "title": "Microsoft 365 Daily Briefing Sunday, December 20, 2026 | 08:00 CET - LinkedIn",
-      "summary": "Microsoft 365 Daily Briefing Sunday, December 20, 2026 | 08:00 CET LinkedIn",
-      "publishedAt": "2026-12-20T13:50:27.000Z",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNTEgzdTQtTVhPaGpCMFh6Nnl1M2diNHQ2bXhNWXk2NExmVzVxaTZVNkpOaUlMUlpHRS1LVmFPNWF5Z3U5VWJXOEVPVHZDRHlQb1F1a2g3ajYtZHZJVWh5clo1Rk9xQmY5Uk9tenBaSlV2ZFE0UFNVUDRFTVBlRUR0cWJXTVVwR3FZSjI0S0tldExNaXFhVk5MYld3QUNMTVlIZUZyY0ln?oc=5"
-    },
-    {
       "id": "windows-blog-ae498369aebe49",
       "source": "Windows & Surface Product Blog RSS",
       "category": "Product Launches",
@@ -19539,6 +19590,26 @@
       "summary": "How Windows helps organizations protect sensitive data with post-quantum cryptography algorithms and APIs, available today Cryptography is the foundation The post Moving to post-quantum cryptography with Windows appeare…",
       "publishedAt": "2026-12-18T17:15:49.000Z",
       "url": "https://blogs.windows.com/windowsexperience/2026/12/18/moving-to-post-quantum-cryptography-with-windows/"
+    },
+    {
+      "id": "ms-security-blog-2dbfaa35ab9e1f",
+      "source": "Microsoft Security & Defender RSS",
+      "category": "Security & Zero Trust",
+      "productKey": "defender",
+      "title": "Accelerating the transition to stronger cryptography",
+      "summary": "The move to post-quantum cryptography will be one of the most consequential security transitions our industry has faced. The post Accelerating the transition to stronger cryptography appeared first on Microsoft Security…",
+      "publishedAt": "2026-12-18T17:00:00.000Z",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/"
+    },
+    {
+      "id": "ms-security-blog-0cd6131f122317",
+      "source": "Microsoft Security & Defender RSS",
+      "category": "Security & Zero Trust",
+      "productKey": "teams",
+      "title": "MDASH helps teams strengthen cryptography in source code",
+      "summary": "New cryptographic detection in MDASH helps teams strengthen cryptography in source code, understand the security impact, and plan the transition to post-quantum cryptography. The post MDASH helps teams strengthen crypto…",
+      "publishedAt": "2026-12-18T17:00:00.000Z",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/mdash-helps-teams-strengthen-cryptography-in-source-code/"
     },
     {
       "id": "ms-news-center-bbc917668e1aa4",
@@ -19561,24 +19632,14 @@
       "url": "https://news.xbox.com/en-us/2026/12/18/xbox-nano-controller-making-of/"
     },
     {
-      "id": "linkedin-ms-posts-cd5fb71eacc7a3",
-      "source": "LinkedIn Microsoft AI & Azure Posts",
-      "category": "LinkedIn • Microsoft",
-      "productKey": "linkedin",
-      "title": "Available today: OpenAI's GPT-6.3 Astra in Microsoft Copilot. Different work calls for different models. That's why we bring frontier models from multiple providers into Microsoft Copilot, so you can choose the right one for each task and switch as the work chang - LinkedIn",
-      "summary": "Available today: OpenAI's GPT-6.3 Astra in Microsoft Copilot. Different work calls for different models. That's why we bring frontier models from multiple providers into Microsoft Copilot, so you can choose the right on…",
-      "publishedAt": "2026-12-18T05:17:14.000Z",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOX1pGbHJPb2tPTll2em5kUFliaEs0MV95S0xvV3ZJdXFYX3dLMzVpWTJrWTNicWFzc2t5Y3RCSmEyV0g1djk5YUNmVXZTNFNkYlpFQjdsN1JfM0pQMjZFRzQwbEFtN0MyWkptenR0MktFbWw2aHZCTmhjc2RnX1pzYkJ5WE1lQVh1M0ZxM3NuUjNMTngyTTltcGFIeU5LZWl2YzJhNERfTGlveDViWTRacWM2QldRb0U?oc=5"
-    },
-    {
-      "id": "linkedin-ms-posts-3874a217247589",
-      "source": "LinkedIn Microsoft AI & Azure Posts",
-      "category": "LinkedIn • Microsoft",
-      "productKey": "linkedin",
-      "title": "AI is moving faster than storage budgets, and Microsoft Ignite 2026 highlighted a clear direction. Azure Storage is evolving to keep up with AI training, inference, and agent workloads. 🚀 🌏 In SEA, we often see data grow in bursts, when teams launch new mode - LinkedIn",
-      "summary": "AI is moving faster than storage budgets, and Microsoft Ignite 2026 highlighted a clear direction. Azure Storage is evolving to keep up with AI training, inference, and agent workloads. 🚀 🌏 In SEA, we often see data g…",
-      "publishedAt": "2026-12-18T01:11:13.000Z",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQb014a0hHem91VWR5eExicUEzVHdZTW5XSWNYaTRnX3JwblhzVjZmNWZ6NTVwMjhtbFI2dEVMTVpNZTZBLWpnZExHWkxHdUhyTmdpOFFJTVJXeDR5RTZ6Z255Q0x1TnVIU3dfTkc2MThVS2t6d0tlRUhWWkpIZEtXNTE0ZEppbjk2X25nNW5GcXlWZXlUSndhVVJEMmFjc05VTHhla0Fxc1NfUQ?oc=5"
+      "id": "ms-security-blog-38dcc3daa4d57c",
+      "source": "Microsoft Security & Defender RSS",
+      "category": "Security & Zero Trust",
+      "productKey": "defender",
+      "title": "How Project Hyenas found a missing reference in ksmbd",
+      "summary": "Microsoft researchers used Project Hyenas to identify and validate a use-after-free vulnerability in the Linux kernel's SMB server. The post How Project Hyenas found a missing reference in ksmbd appeared first on Micros…",
+      "publishedAt": "2026-12-17T21:07:16.000Z",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/17/hyenas-found-missing-reference-ksmbd/"
     },
     {
       "id": "ms-news-center-0061cce9054e0d",
@@ -19599,6 +19660,16 @@
       "summary": "Microsoft is strengthening browser-based interactive sign-in for the default Microsoft Graph PowerShell application. Starting February 23, 2027, we will require a secure browser response that restricts authorization cod…",
       "publishedAt": "2026-12-17T18:31:52.000Z",
       "url": "https://devblogs.microsoft.com/microsoft365dev/upcoming-security-change-to-microsoft-graph-powershell-interactive-sign-in/"
+    },
+    {
+      "id": "linkedin-ms-posts-e7d1881ae3bf0e",
+      "source": "LinkedIn Microsoft AI & Azure Posts",
+      "category": "LinkedIn • Microsoft",
+      "productKey": "linkedin",
+      "title": "For Microsoft ISV Partners, SaaS isn’t disappearing, it’s just moving into a new Frontier customer workflow powered by Copilot. Check out Satya Nadella’s deeper read on this topic in his Infinite SaaS Factory article (https://lnkd.in/eR4iYQNh). The exciting growt - LinkedIn",
+      "summary": "For Microsoft ISV Partners, SaaS isn’t disappearing, it’s just moving into a new Frontier customer workflow powered by Copilot. Check out Satya Nadella’s deeper read on this topic in his Infinite SaaS Factory article (h…",
+      "publishedAt": "2026-12-17T14:40:06.000Z",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQcXRkNFgwcmFJUWY2c1RYYjhsM1RGZkR0T19YSFpueXh1azl0ajNQdVQ4cS1OYTdxRERObEdKNVFiQUlCSjdGWkZXMnhzVkZsZjRscHVQYmVtTUlfRUxUYjZCd2xOZUthWHpwaEc2cnk5TXNlaWxxT2tYSllnazFRMlpoeEtwcDJlLU9FWHVWVnZoTWVwVGZ0ZS1UTXN6TEs1OUlfV1dQLWRwcFlLQ2ItUTZvODFKNnFXQ0pJc3NDaVg1Z2s?oc=5"
     },
     {
       "id": "ms-news-center-ebd9fc0a8c861d",
@@ -19681,14 +19752,14 @@
       "url": "https://news.xbox.com/en-us/2026/12/15/xbox-family-settings-holiday-2026/"
     },
     {
-      "id": "ms-news-center-b9803a24840133",
-      "source": "Microsoft News Center RSS",
-      "category": "Microsoft AI & Innovation",
-      "productKey": "m365",
-      "title": "Microsoft joins New Mexico’s push to become a quantum computing hub",
-      "summary": "The post Microsoft joins New Mexico’s push to become a quantum computing hub appeared first on Source .",
-      "publishedAt": "2026-12-15T20:38:50.000Z",
-      "url": "https://quantum.microsoft.com/en-us/insights/blogs/new-mexico-chooses-microsoft-as-quantum-software-provider"
+      "id": "ms-security-blog-e8ed1f32272b46",
+      "source": "Microsoft Security & Defender RSS",
+      "category": "Security & Zero Trust",
+      "productKey": "defender",
+      "title": "Microsoft named an Overall Leader in the KuppingerCole Analysts Leadership Compass AI-SPM 2026",
+      "summary": "Discover how Microsoft is helping organizations manage AI security risks across agents, identities, sensitive data, and cloud environments, following its recognition in the KuppingerCole Leadership Compass for AI-SPM. T…",
+      "publishedAt": "2026-12-15T19:15:00.000Z",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/15/microsoft-named-an-overall-leader-in-the-kuppingercole-analysts-leadership-compass-ai-spm-2026/"
     },
     {
       "id": "m365-dev-blog-f03122e2f2c3ff",
@@ -19711,24 +19782,14 @@
       "url": "https://blogs.windows.com/windows-insider/2026/12/14/announcing-new-builds-for-11-december-2026/"
     },
     {
-      "id": "ms-news-center-43ddf04428e30a",
-      "source": "Microsoft News Center RSS",
-      "category": "Microsoft AI & Innovation",
-      "productKey": "windows",
-      "title": "Small AI models sharpen video on Windows PCs, even with limited bandwidth",
-      "summary": "The post Small AI models sharpen video on Windows PCs, even with limited bandwidth appeared first on Source .",
-      "publishedAt": "2026-12-14T20:35:04.000Z",
-      "url": "https://commandline.microsoft.com/small-models-real-time-frames-bringing-streaming-super-resolution-to-windows-11-pcs/"
-    },
-    {
-      "id": "ms-news-center-c075bdc08d7cdc",
-      "source": "Microsoft News Center RSS",
-      "category": "Microsoft AI & Innovation",
-      "productKey": "windows",
-      "title": "A fresh take on a Windows classic: Meet the new wallpaper collections",
-      "summary": "The post A fresh take on a Windows classic: Meet the new wallpaper collections appeared first on Source .",
-      "publishedAt": "2026-12-14T19:20:58.000Z",
-      "url": "https://blogs.windows.com/windowsexperience/2026/12/11/a-new-collection-of-windows-wallpapers-designed-for-you/"
+      "id": "ms-security-blog-bde53d90411511",
+      "source": "Microsoft Security & Defender RSS",
+      "category": "Security & Zero Trust",
+      "productKey": "surface",
+      "title": "Agentic offensive framework used in software supply chain attack affecting hundreds",
+      "summary": "Signs of AI-agent operation surface in Stealer, a credential stealer delivered through a trusted diagnostic software updater. Learn how agentic naming patterns appear across the attack chain and how to detect, contain,…",
+      "publishedAt": "2026-12-14T18:45:07.000Z",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
     },
     {
       "id": "windows-blog-7fa23b0d2ae287",
@@ -19751,26 +19812,6 @@
       "url": "https://devblogs.microsoft.com/microsoft365dev/github-copilot-meets-microsoft-iq/"
     },
     {
-      "id": "ms-security-blog-f8ccd03cc94094",
-      "source": "Microsoft Security & Defender RSS",
-      "category": "Security & Zero Trust",
-      "productKey": "defender",
-      "title": "Beyond patching: Protecting your business against AI-enabled attacks like ARTEX",
-      "summary": "Attackers are now abusing AI-powered penetration testing frameworks to accelerate cyberattacks. ARTEX, an open-source framework used by both nation-state actors and cybercriminals, belongs to a growing category called a…",
-      "publishedAt": "2026-12-12T03:20:24.000Z",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/"
-    },
-    {
-      "id": "ms-security-blog-b8a9b9dc598bec",
-      "source": "Microsoft Security & Defender RSS",
-      "category": "Security & Zero Trust",
-      "productKey": "defender",
-      "title": "Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance",
-      "summary": "Microsoft is tracking active exploitation of CVE-2026-142748 (ASP.NET on .NET Framework) and CVE-2026-105519 (IIS). Learn how the attacks work and how to patch, investigate, and detect them with Microsoft Defender. The…",
-      "publishedAt": "2026-12-11T21:40:18.000Z",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/"
-    },
-    {
       "id": "m365-blog-7c2348f705601e",
       "source": "Microsoft 365 Official Blog RSS",
       "category": "Microsoft 365 & Copilot",
@@ -19781,24 +19822,14 @@
       "url": "https://www.linkedin.com/pulse/every-business-needs-ai-finops-heres-what-look-jared-spataro-i5unc/"
     },
     {
-      "id": "ms-security-blog-55dfbb6433cd50",
-      "source": "Microsoft Security & Defender RSS",
-      "category": "Security & Zero Trust",
-      "productKey": "defender",
-      "title": "ShadowWraith & FrostyMorph: Reverse engineering Secret Blizzard’s .NET arsenal",
-      "summary": "To support their objective of gaining long-term access to target systems for intelligence collection, Russian state actor Secret Blizzard extensively uses sophisticated custom .NET-based espionage frameworks that incorp…",
-      "publishedAt": "2026-12-11T17:00:00.000Z",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/"
-    },
-    {
-      "id": "ms-security-blog-ebacd221211217",
-      "source": "Microsoft Security & Defender RSS",
-      "category": "Security & Zero Trust",
-      "productKey": "defender",
-      "title": "From first alert to verified outcome: How to operationalize Microsoft Perception",
-      "summary": "How to operationalize Microsoft Perception in five steps: get ready, start with your SOC, expand into proactive protection, validate your first week, and measure impact. The post From first alert to verified outcome: Ho…",
-      "publishedAt": "2026-12-10T20:37:18.000Z",
-      "url": "https://techcommunity.microsoft.com/blog/perception-blog/from-first-alert-to-verified-outcome-how-to-operationalize-microsoft-perception/4580424"
+      "id": "windows-blog-5f673713adb425",
+      "source": "Windows & Surface Product Blog RSS",
+      "category": "Product Launches",
+      "productKey": "windows",
+      "title": "A new collection of Windows wallpapers, designed for you",
+      "summary": "Before you open an app or type a word, your PC has already said something. The wallpaper sets the tone. It can make a device feel calm, expansive, and unmistakably yours. The post A new collection of Windows wallpapers,…",
+      "publishedAt": "2026-12-11T17:00:58.000Z",
+      "url": "https://blogs.windows.com/windowsexperience/2026/12/11/a-new-collection-of-windows-wallpapers-designed-for-you/"
     },
     {
       "id": "m365-dev-blog-1ca1ff0cb52f0c",
@@ -19831,16 +19862,6 @@
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNeDJLSnBySzRwdTZLa2ZnS3ItMm5KczlFRFhuXzBxbXhOdHJSMlI2MG5pQ1BaUHpZejV3TjdLV1BUNmdlSHZaUDFrSVEwejV4NDhDbDNqZTZZZXdRWHlzaF9Xc01Lb0FjV3JkTVNSVEVXUEJBSXRnUWM2cWk5eVpub2lNZ00tNmlYbGIwcDZPQ0ZFVkRINnQ3TTVQV1dNSGc2MkUzQ05Iak4?oc=5"
     },
     {
-      "id": "ms-security-blog-b051d9b7be0b41",
-      "source": "Microsoft Security & Defender RSS",
-      "category": "Security & Zero Trust",
-      "productKey": "defender",
-      "title": "ClickFix campaign targets crypto users with AI coding agent",
-      "summary": "Microsoft Threat Intelligence identified a ClickFix campaign targeting cryptocurrency users that deploys a malicious browser extension and abuses a legitimate AI coding agent to steal data. The post ClickFix campaign ta…",
-      "publishedAt": "2026-12-08T19:31:32.000Z",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/"
-    },
-    {
       "id": "m365-dev-blog-e073a4b60f8297",
       "source": "Microsoft 365 Dev & Copilot Extensions RSS",
       "category": "Developer & Extensions",
@@ -19861,6 +19882,16 @@
       "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/"
     },
     {
+      "id": "linkedin-ms-pulse-fdc3c621284395",
+      "source": "LinkedIn Microsoft Briefings & Articles",
+      "category": "LinkedIn • Microsoft",
+      "productKey": "linkedin",
+      "title": "Copilot without Microsoft 365, MAI-Transcribe-2.5 and Cowork browser controls: my Microsoft AI week (November 27 to December 4, 2026) - LinkedIn",
+      "summary": "Copilot without Microsoft 365, MAI-Transcribe-2.5 and Cowork browser controls: my Microsoft AI week (November 27 to December 4, 2026) LinkedIn",
+      "publishedAt": "2026-12-04T07:35:50.000Z",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPeVRQUmxydlhHQWxqRWQ2V25UVXllc1pCWHd6eXdtMEE1ekZ3RzZ6Y2RqNVpkdVJVbHdXMTBkSVZldklUcURQWUNFd0ZzUlJuZDRyX0tST0xqVWwwWlFOZGd4bHlBWVdualQyZjhJWUhxMURBeEQ3S21Gb3Z5OWoxcG0zRGNWTzRNdlRuV3U4WHJCbFNKMlRBTFRKQWltc3QzdkRzR0ttcXE?oc=5"
+    },
+    {
       "id": "m365-dev-blog-e3104422b78b52",
       "source": "Microsoft 365 Dev & Copilot Extensions RSS",
       "category": "Developer & Extensions",
@@ -19869,36 +19900,6 @@
       "summary": "HTML widgets, now in public preview, let your Teams agent show live, interactive views like maps, charts, forms and tables right inside the conversation. Built on the open MCP Apps standard, they call your Teams agent's…",
       "publishedAt": "2026-12-03T23:38:43.000Z",
       "url": "https://devblogs.microsoft.com/microsoft365dev/html-widgets-in-teams-give-your-agent-a-canvas-not-just-a-reply/"
-    },
-    {
-      "id": "ms-security-blog-6c53226341da1f",
-      "source": "Microsoft Security & Defender RSS",
-      "category": "Security & Zero Trust",
-      "productKey": "teams",
-      "title": "What’s new in Microsoft Security: December 2026",
-      "summary": "This month’s In the Loop focuses on their practical implications for security, endpoint, and identity teams. The post What’s new in Microsoft Security: December 2026 appeared first on Microsoft Security Blog .",
-      "publishedAt": "2026-12-03T17:00:00.000Z",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/03/whats-new-in-microsoft-security-december-2026/"
-    },
-    {
-      "id": "linkedin-ms-posts-a158dc4734ad7a",
-      "source": "LinkedIn Microsoft AI & Azure Posts",
-      "category": "LinkedIn • Microsoft",
-      "productKey": "linkedin",
-      "title": "Microsoft's Executive Vice President of Copilot, Agents and Platform, Charles Lamanna, believes artificial intelligence is fundamentally changing how software is developed, with natural language emerging as a new way to write code. In a recent interview, Lam - LinkedIn",
-      "summary": "Microsoft's Executive Vice President of Copilot, Agents and Platform, Charles Lamanna, believes artificial intelligence is fundamentally changing how software is developed, with natural language emerging as a new way to…",
-      "publishedAt": "2026-12-03T08:00:00.000Z",
-      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNN0taVGg0em1sZkkzSFRaX1A4Z181bEpiakxwVG56eEN6NVJNZ0gzSWxhWVl4LWstc3FPb0w0eThzYjdqLWpKODdYbnJhaE9PZzdoQU90QWpWWFJ4NVhNbURBUGdxak4tMlRUOHhyNDVXaGp1SVdycWdXdlNLUlZMNTlGYWZQdEZGYlpBaGY4cG1BZWlKbEMtNjFmOHpBc2xZZ3JnWFp4WDBMUzIwQzVJT2hNbWk5UUFjY2VuT0RnZkpQNnAyWDFDYg?oc=5"
-    },
-    {
-      "id": "ms-security-blog-02d8206e425111",
-      "source": "Microsoft Security & Defender RSS",
-      "category": "Security & Zero Trust",
-      "productKey": "windows",
-      "title": "Unpacking the SoftwareOK attack chain: A Python RAT and native backdoor",
-      "summary": "Microsoft investigates tampered Q-Dir and DesktopOK installers that deployed Python-based backdoors, enabling persistent remote access to Windows devices. The post Unpacking the SoftwareOK attack chain: A Python RAT and…",
-      "publishedAt": "2026-12-03T02:34:26.000Z",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/"
     },
     {
       "id": "linkedin-ms-posts-01f9be85c45a58",
@@ -19931,26 +19932,6 @@
       "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNTGttSDZQbExscElYRy1fOUxzSWkzc3pBWFljbFo3a3ZXWTFsN1VaQkl4eWhCdERkQmlGbENPLTNIelBfUlpUNjQ4MUExLXpsY05XR2dzX0xMNXp6MEgxd1pfSnJPY2luMFBPcGR3MkFES19QRWFtZElUdlM5b3Z6am9QNE1mQmx4NnFIMHV6NWRMVFBCTWhDUkxIT1pXVktFU2l3eEFjNjc2aG1DSVRpMHQ3aVZrakhFSjdnLTNzbHR0aWNGZUE?oc=5"
     },
     {
-      "id": "ms-security-blog-2e8e962f09baa0",
-      "source": "Microsoft Security & Defender RSS",
-      "category": "Security & Zero Trust",
-      "productKey": "defender",
-      "title": "Threat actors use AI-assisted framework to target Linux systems",
-      "summary": "Learn how AI-assisted attacks accelerated Linux server intrusions, and how defenders can detect, contain, and mitigate similar activity. The post Threat actors use AI-assisted framework to target Linux systems appeared…",
-      "publishedAt": "2026-12-01T22:34:57.000Z",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/"
-    },
-    {
-      "id": "ms-security-blog-ee00f0fb607a89",
-      "source": "Microsoft Security & Defender RSS",
-      "category": "Security & Zero Trust",
-      "productKey": "defender",
-      "title": "Microsoft named a Leader in the first-ever Gartner® Magic Quadrant™ for Integrated Security Operations Center Systems",
-      "summary": "​We’re honored that Microsoft has been named a Leader in the inaugural Gartner® Magic Quadrant™ for Integrated Security Operations Center Systems. The post Microsoft named a Leader in the first-ever Gartner® Magic Quadr…",
-      "publishedAt": "2026-12-01T17:00:00.000Z",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/microsoft-named-a-leader-in-the-first-ever-gartner-magic-quadrant-for-integrated-security-operations-center-systems/"
-    },
-    {
       "id": "m365-dev-blog-9f8601ab3b404b",
       "source": "Microsoft 365 Dev & Copilot Extensions RSS",
       "category": "Developer & Extensions",
@@ -19981,6 +19962,16 @@
       "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNeldyM1dWblFaMmRJbHYta3F3cUtDWGZ6ZmE2ODhQUjdLenQtUDcxQjFxcUh0T3AzNnVlQV9EQ3hpWFJ5UWFObFpnZmVJVjBWVm5INUdUNEtIWVJ4ZFYtSEVIelBudzFMUGtWRVg3SFVNUXoyQVFMNy13cnVpZUN4NlZDWXJQM05pZ1hFcTA2WV9qdEZwbDRqWVBBb0t4TG9ZcFNiMVZBTTU2dVRSOTlBSWtERFdmaEpTZ1JmZjFMYmItMUFUV2c?oc=5"
     },
     {
+      "id": "linkedin-ms-posts-36cd3b785d485f",
+      "source": "LinkedIn Microsoft AI & Azure Posts",
+      "category": "LinkedIn • Microsoft",
+      "productKey": "linkedin",
+      "title": "AI is opening up new possibilities in some of the most specialized parts of a business. It's exciting to see how organizations across EMEA are using AI to solve real business challenges. Each industry has its own unique opportunities, and our customers are fin - LinkedIn",
+      "summary": "AI is opening up new possibilities in some of the most specialized parts of a business. It's exciting to see how organizations across EMEA are using AI to solve real business challenges. Each industry has its own unique…",
+      "publishedAt": "2026-12-01T08:00:00.000Z",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPU0c4TWtfTW9VZnlFaTdFX0N3YU1JME1wTmQzd0t2X0JsWnVkOUFNUVByTXcyWWRZQzhxMWhsWnF0eDlidUhPX3BvSlFTSjNYSkYwa1JJUVJ6WXhEZUdGUm1OcG1mRUFrQTA2N1FoSlJUYTFXX0hvb0l1SVRYVXY1eXF2Y2s4dk5HWUVIMlJtOHlwWTNnVnFxb0MyM0dSRFpjV0tYZEp0Ym96VXVPOFI2VWhlWkNMajA?oc=5"
+    },
+    {
       "id": "m365-dev-blog-c50e40f07fabcb",
       "source": "Microsoft 365 Dev & Copilot Extensions RSS",
       "category": "Developer & Extensions",
@@ -20001,14 +19992,44 @@
       "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPSjR0MTR5MVJDdWMyNEZoNktnZlJ3VXBhSUVsbWtzVU1VNDVYWklaSVdDS3VaYXdpTldnVE9FcDZMUVRRRmlwbDMwNXdyMlNaUzUwX2Q1QmlSYTh2bVZYMjVJd1kycFQ1VDJQQ25CQjY2R0NjbkFJTEVfd1MtcjdXa1d5aXowQ2tQUWpCZlBPeFZ4X0R3OUx3?oc=5"
     },
     {
-      "id": "ms-security-blog-3692171253022d",
-      "source": "Microsoft Security & Defender RSS",
-      "category": "Security & Zero Trust",
-      "productKey": "defender",
-      "title": "Defending against ARTEX with Microsoft Perception",
-      "summary": "ARTEX attacks at machine speed. See how Microsoft Perception turns one threat article into exposure checks, detections, and prioritized fixes. The post Defending against ARTEX with Microsoft Perception appeared first on…",
-      "publishedAt": "2026-11-29T18:15:41.000Z",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/11/29/defending-against-artex-with-microsoft-perception/"
+      "id": "linkedin-ms-posts-003c6193c707e4",
+      "source": "LinkedIn Microsoft AI & Azure Posts",
+      "category": "LinkedIn • Microsoft",
+      "productKey": "linkedin",
+      "title": "Old people keep opening the app (Microsoft). Young people describe what they want to Copilot and just get the output immediately. \"You may never open up Excel or Word.\" The document will just shows up in an agentic interface. So what happens now to Micr - LinkedIn",
+      "summary": "Old people keep opening the app (Microsoft). Young people describe what they want to Copilot and just get the output immediately. \"You may never open up Excel or Word.\" The document will just shows up in an agentic inte…",
+      "publishedAt": "2026-11-30T08:00:00.000Z",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQc2xCYWkxb2x4N2QwLXRYWWxOLTlqRmNidVVtTVFwT1djREh4ZGFpM0Nzb3NaOVFfNnBnYS1fX3FadTQ3TFI2TjgxelM4dHk0QjE5OWg1M3FfREt6a3FkMVdSMFVUQlY5ajNKZGJqenNGbHlzMDV3dkhnMlNTWXNMaHRPT2hoU0d2RlNGSXR1aDltRWktbzBkLUNSNlY0TXgtZHkyUzBGMndBU0FkbWU1SGg5WGx0Rjl2VjhESW13?oc=5"
+    },
+    {
+      "id": "linkedin-ms-posts-07e866636e2587",
+      "source": "LinkedIn Microsoft AI & Azure Posts",
+      "category": "LinkedIn • Microsoft",
+      "productKey": "linkedin",
+      "title": "Connect Slack to Microsoft Copilot as a Federated connector · Power Platform Integrations - LinkedIn",
+      "summary": "Connect Slack to Microsoft Copilot as a Federated connector · Power Platform Integrations LinkedIn",
+      "publishedAt": "2026-11-30T08:00:00.000Z",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPQ0VZYVloNHJNUC0zQnRQeXhSNUdyd2I1T21oLXFPQk5EUzlyWUZVSUs5eXZLSWg3bENOZi10WjJIRUs5TGYtdVp0d1lMX1Z0eEExRV8tcjdCZHFtRXB5WTFHNWQ5Mk5GLXJ3eGRuX0hpT3g4R2lUT2NoNnNMaDRYd0ZXdkU2OVpSLXZRWU04T3F5NEFYcnRNQ0tiTktoYkJaSTNWTW51bFM0VmNlNG5fZ0RpajlnVHF5c0QxNTVZUnZvdWtE?oc=5"
+    },
+    {
+      "id": "linkedin-ms-pulse-6048eeb8ef6473",
+      "source": "LinkedIn Microsoft Briefings & Articles",
+      "category": "LinkedIn • Microsoft",
+      "productKey": "linkedin",
+      "title": "Foundry Local goes to GA on Azure Local, Sovereign Control Panel enters preview, and Azure Local learns to disconnect - LinkedIn",
+      "summary": "Foundry Local goes to GA on Azure Local, Sovereign Control Panel enters preview, and Azure Local learns to disconnect LinkedIn",
+      "publishedAt": "2026-11-30T08:00:00.000Z",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPMzQxSVpDWG9KcFlXMF9uMHkxenJnWW95M1JRWlpzZ1lubXVUYXBKOVZ2eVdIWFN2UXFadTA1dEZXcHNvSmU4a1lBZ1EzU0JDMEFWU05neW9iSENhRU50T182aUJVQXkzZ3ZVdVBXR2w0cGZPMVZBRDJJZkw5djlnTTRDbkVwb2lPNkgyM3lXaS01ckllSHI2MFowMHk4dGVtYjdBTQ?oc=5"
+    },
+    {
+      "id": "linkedin-ms-pulse-d4cc2d426e9328",
+      "source": "LinkedIn Microsoft Briefings & Articles",
+      "category": "LinkedIn • Microsoft",
+      "productKey": "linkedin",
+      "title": "Microsoft Copilot Gets Autopilot: AI That Keeps Working After You Log Off. AI News #99 - LinkedIn",
+      "summary": "Microsoft Copilot Gets Autopilot: AI That Keeps Working After You Log Off. AI News #99 LinkedIn",
+      "publishedAt": "2026-11-30T08:00:00.000Z",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNS0JNMzZmall4QThaODYxdHJ1alI5UC1yTGhBeURCV1N3aWFqeUZLYTQ3SWl2WFdseUp1Mml1bVR4b3FsUnFCVm9lT2oxSnFnU3V3UUpHQlBFZC1FWmJKYVBDRkE2ZUxUcXZkV1lzVGNyZ2tVRVJWTWo0bU1XSFJhWFFGdzFkeFp5dU1yWTBKMlJ4OG9BTEk4Y2kwVUM?oc=5"
     },
     {
       "id": "linkedin-ms-pulse-f205d16e8ac407",
@@ -20029,16 +20050,6 @@
       "summary": "Microsoft Copilot: GPT-6.2 Sol and Astra rolling out LinkedIn",
       "publishedAt": "2026-11-21T08:00:00.000Z",
       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQODRSS2Q5TGZpaDZObDNKTi1UY1czUjl6c2RiVEhjUXhxQzU1dG14NmtCTGFzS2hQMzN3Q0FRd2JiOWRCanBYWDhpX3E1bjNRc0VJQkJkS3VTQVpkTXN1VEJYVW15U2h5TUJKNXJlaTZzZjlUeHBLRFNpM3dSRXFGdW1TTnN5WDBWc3F1WV9OWElfV1NjaHg0ZnlkajhYd0RCZTRIRUgxNA?oc=5"
-    },
-    {
-      "id": "linkedin-ms-pulse-1ad575edd9429e",
-      "source": "LinkedIn Microsoft Briefings & Articles",
-      "category": "LinkedIn • Microsoft",
-      "productKey": "linkedin",
-      "title": "Which 8 Microsoft Ignite announcements am I most bullish on for enterprise AI, and why - LinkedIn",
-      "summary": "Which 8 Microsoft Ignite announcements am I most bullish on for enterprise AI, and why LinkedIn",
-      "publishedAt": "2026-11-21T08:00:00.000Z",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOU3NRR21pd2h1OXFETVJIZVFlNElYdjNXb282bUctMzU4UGU4ekExdUxvMldEaWxqenZucGIwQ043WGlQWGZ3ZWxVR29kT1pjbzh3c3NjT01mTVRDUEU3NVJtTUJmVXJERl9pejNQTzNhaWU4bVNSNzViMldla2k1eFZxV2lHT2RyUE5Bb1RTdnhHWVVYblpBTm9KRUNNU05Ua0xjVA?oc=5"
     },
     {
       "id": "linkedin-ms-pulse-9c118bf8b50a9e",
@@ -20091,16 +20102,6 @@
       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQS3JQV0tjMUUzbW8zRGRtd0lja2M3d01fUGNaWW9uY3dpN05MQUdvSEREUWVoLVJGQVpoa3B3aXpIYlpPMUs2MjlONUprM0tpYlBRNlYyWkpNWW9FYWZoTGFjYlc2Z09EZVZuREd3Q3hpWDlpSFYxQnNHaEdNVFRWcXptNWJmMDhOZG1JXzFmVktsc21GS0VBTHdmTHVhUTFJc3VuXzNldw?oc=5"
     },
     {
-      "id": "linkedin-ms-pulse-30ff893ab2708a",
-      "source": "LinkedIn Microsoft Briefings & Articles",
-      "category": "LinkedIn • Microsoft",
-      "productKey": "linkedin",
-      "title": "Microsoft at Ignite 2026: Selling the Receipt for AI Work - LinkedIn",
-      "summary": "Microsoft at Ignite 2026: Selling the Receipt for AI Work LinkedIn",
-      "publishedAt": "2026-11-17T08:00:00.000Z",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNcllma1pieFY4VnEySHllN3lwaWRRdGdrUEs0ZDYzRUdOemFPbnp3MjBHWU5rVERBdWtDWUFFWVppdVhUTXV0TnlWU0hfTHlyNmJPaXo2SmZqZWljWnNta1kzdngwSXBXc1VPRTFxYzM3V0xKbG1Xb2NTbU9JRzlfZ21Gem9sNGhPN3VVb1ZNOTg5cUhJNGc2b0tCV0xWVEhUVVE?oc=5"
-    },
-    {
       "id": "m365-blog-5f7917659bd7db",
       "source": "Microsoft 365 Official Blog RSS",
       "category": "Microsoft 365 & Copilot",
@@ -20149,6 +20150,16 @@
       "summary": "Top 10 Microsoft Solutions Partners in UAE: A Comprehensive 2026 Guide for Choosing the Right Partner LinkedIn",
       "publishedAt": "2026-11-06T08:00:00.000Z",
       "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPYlVQZWthWG9ITWt6TWhWSUxWaGtpN1REeXBieEsxNXkzX3phSWtEdFh3WC16amFBd3M4Q3dteDdWcHhjbFd3Vk1pcTlwME5IbVJoWm5JNFg4bmoydE45ZmQyeGhqcWN2V0NsSHo1XzZ1bW01LVJwMjZ2NTVZSmF1eGhBRmlucGlHaUtrTThsNWtTQjlX?oc=5"
+    },
+    {
+      "id": "linkedin-ms-pulse-6fada2b19b8810",
+      "source": "LinkedIn Microsoft Briefings & Articles",
+      "category": "LinkedIn • Microsoft",
+      "productKey": "linkedin",
+      "title": "My Microsoft AI week (October 30 to November 6, 2026) - LinkedIn",
+      "summary": "My Microsoft AI week (October 30 to November 6, 2026) LinkedIn",
+      "publishedAt": "2026-11-06T08:00:00.000Z",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNTHh1N0wyZ2c2UWN5XzJxWkplTkZXeU5yckduaVM5dHdzN0V5SzNoRmxsTGZFNjcwQS1WMkJJclV3UTg1dC01ckVxelZYTWdHaGpqdE1nX2c1OVVPMGl0c19sTmVJSGlobmQ3aHh0dEJSNnpYRS0yekc4cWJIc0J6SXdIalNXTDJpb0hmM2ppV2QtM3FyV2RtNkVuVjY0T2c?oc=5"
     },
     {
       "id": "m365-blog-ee22d3e8a511d1",
@@ -20364,477 +20375,814 @@
   "jobs": {
     "items": [
       {
-        "id": "200068061",
-        "title": "Senior Software Engineer - Backend",
+        "id": "200072326",
+        "title": "Senior Security Operations Engineer",
+        "department": "Security Operations Engineering",
+        "location": "Redmond, WA, US",
+        "allLocations": [
+          "Redmond, WA, US"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 1.7,
+        "minutesAgo": 103,
+        "within24h": true,
+        "postedAt": "2026-12-30T01:23:59.000Z",
+        "certMatch": [
+          "SC-100"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Security Operations Engineering opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557168050",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200067549",
+        "title": "Governance Team Tech Lead",
+        "department": "Software Engineering",
+        "location": "Redmond, WA, US",
+        "allLocations": [
+          "Redmond, WA, US"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 3,
+        "minutesAgo": 178,
+        "within24h": true,
+        "postedAt": "2026-12-30T00:08:41.000Z",
+        "certMatch": [
+          "AZ-104"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Software Engineering opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557074418",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200071537",
+        "title": "Corp. Accounting Manager",
+        "department": "Accounting",
+        "location": "Redmond, WA, US",
+        "allLocations": [
+          "Redmond, WA, US",
+          "Atlanta, GA, US"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 3.4,
+        "minutesAgo": 205,
+        "within24h": true,
+        "postedAt": "2026-12-29T23:41:43.000Z",
+        "certMatch": [
+          "AZ-104"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Accounting opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557139391",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200072156",
+        "title": "Data Center Campus Director",
+        "department": "Data Center Operations Management",
+        "location": "Waukegan, IL, US",
+        "allLocations": [
+          "Waukegan, IL, US"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 3.5,
+        "minutesAgo": 209,
+        "within24h": true,
+        "postedAt": "2026-12-29T23:37:51.000Z",
+        "certMatch": [
+          "DP-700"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Data Center Operations Management opening in Waukegan, IL, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557149844",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200071987",
+        "title": "Critical Environment Energy Marshal",
+        "department": "Electrical Engineering",
+        "location": "Mt Pleasant, WI, US",
+        "allLocations": [
+          "Mt Pleasant, WI, US"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 4.4,
+        "minutesAgo": 263,
+        "within24h": true,
+        "postedAt": "2026-12-29T22:43:36.000Z",
+        "certMatch": [
+          "AZ-104"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Electrical Engineering opening in Mt Pleasant, WI, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557140635",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200053868",
+        "title": "Principal Design Verification Engineer",
+        "department": "Silicon Engineering",
+        "location": "Redmond, WA, US",
+        "allLocations": [
+          "Redmond, WA, US",
+          "Mountain View, CA, US",
+          "Hillsboro, OR, US",
+          "Austin, TX, US",
+          "Raleigh, NC, US"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 4.7,
+        "minutesAgo": 280,
+        "within24h": true,
+        "postedAt": "2026-12-29T22:26:38.000Z",
+        "certMatch": [
+          "AZ-104"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Silicon Engineering opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393556989079",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200055814",
+        "title": "Principal DFT Engineer",
+        "department": "Silicon Engineering",
+        "location": "Redmond, WA, US",
+        "allLocations": [
+          "Redmond, WA, US",
+          "Mountain View, CA, US",
+          "Raleigh, NC, US",
+          "Austin, TX, US",
+          "Hillsboro, OR, US"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 4.7,
+        "minutesAgo": 282,
+        "within24h": true,
+        "postedAt": "2026-12-29T22:24:58.000Z",
+        "certMatch": [
+          "AZ-104"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Silicon Engineering opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393556998676",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200068625",
+        "title": "Principal Design Verification Engineer",
+        "department": "Silicon Engineering",
+        "location": "Redmond, WA, US",
+        "allLocations": [
+          "Redmond, WA, US",
+          "Mountain View, CA, US",
+          "Hillsboro, OR, US",
+          "Austin, TX, US",
+          "Raleigh, NC, US"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 4.7,
+        "minutesAgo": 284,
+        "within24h": true,
+        "postedAt": "2026-12-29T22:22:36.000Z",
+        "certMatch": [
+          "AZ-104"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Silicon Engineering opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557079109",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200067528",
+        "title": "Senior Software Engineer",
+        "department": "Software Engineering",
+        "location": "Redmond, WA, US",
+        "allLocations": [
+          "Redmond, WA, US",
+          "Mountain View, CA, US",
+          "New York, NY, US"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 4.8,
+        "minutesAgo": 288,
+        "within24h": true,
+        "postedAt": "2026-12-29T22:18:13.000Z",
+        "certMatch": [
+          "AZ-104"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Software Engineering opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557074346",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200070105",
+        "title": "Senior Data Center Electrical Engineer",
+        "department": "Electrical Engineering",
+        "location": "Elkhart, IN, US",
+        "allLocations": [
+          "Elkhart, IN, US"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 5.1,
+        "minutesAgo": 306,
+        "within24h": true,
+        "postedAt": "2026-12-29T22:00:38.000Z",
+        "certMatch": [
+          "DP-700"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Electrical Engineering opening in Elkhart, IN, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557115426",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200068738",
+        "title": "EHS Campus Manager",
+        "department": "Environmental Health & Safety",
+        "location": "Phoenix, AZ, US",
+        "allLocations": [
+          "Phoenix, AZ, US"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 5.2,
+        "minutesAgo": 311,
+        "within24h": true,
+        "postedAt": "2026-12-29T21:56:03.000Z",
+        "certMatch": [
+          "AZ-104"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Environmental Health & Safety opening in Phoenix, AZ, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557079453",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200072099",
+        "title": "Senior Software Engineer",
+        "department": "Software Engineering",
+        "location": "Redmond, WA, US",
+        "allLocations": [
+          "Redmond, WA, US"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 5.8,
+        "minutesAgo": 347,
+        "within24h": true,
+        "postedAt": "2026-12-29T21:20:09.000Z",
+        "certMatch": [
+          "AZ-104"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Software Engineering opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557145090",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200072270",
+        "title": "Senior Design for Test (DFT) Engineer",
+        "department": "Silicon Engineering",
+        "location": "Raleigh, NC, US",
+        "allLocations": [
+          "Raleigh, NC, US",
+          "Hillsboro, OR, US",
+          "Mountain View, CA, US",
+          "Austin, TX, US",
+          "Redmond, WA, US"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 8.5,
+        "minutesAgo": 508,
+        "within24h": true,
+        "postedAt": "2026-12-29T18:39:09.000Z",
+        "certMatch": [
+          "AZ-104"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Silicon Engineering opening in Raleigh, NC, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557160828",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200072260",
+        "title": "Chief of Staff, XTECH",
+        "department": "Business Management",
+        "location": "Redmond, WA, US",
+        "allLocations": [
+          "Redmond, WA, US"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 8.5,
+        "minutesAgo": 510,
+        "within24h": true,
+        "postedAt": "2026-12-29T18:36:36.000Z",
+        "certMatch": [
+          "AZ-104"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Business Management opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557159052",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200063636",
+        "title": "Construction Project Engineer",
+        "department": "Construction Project Management",
+        "location": "Milwaukee, WI, US",
+        "allLocations": [
+          "Milwaukee, WI, US"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 8.6,
+        "minutesAgo": 518,
+        "within24h": true,
+        "postedAt": "2026-12-29T18:29:09.000Z",
+        "certMatch": [
+          "AZ-104"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Construction Project Management opening in Milwaukee, WI, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557046201",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200067418",
+        "title": "Senior System Engineer",
+        "department": "Hardware Engineering",
+        "location": "Redmond, WA, US",
+        "allLocations": [
+          "Redmond, WA, US",
+          "Hillsboro, OR, US",
+          "Mountain View, CA, US"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 9,
+        "minutesAgo": 539,
+        "within24h": true,
+        "postedAt": "2026-12-29T18:07:16.000Z",
+        "certMatch": [
+          "AZ-104"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Hardware Engineering opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557073493",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200056292",
+        "title": "Senior Account Executive",
+        "department": "Account Management",
+        "location": "US",
+        "allLocations": [
+          "US"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 9.2,
+        "minutesAgo": 550,
+        "within24h": true,
+        "postedAt": "2026-12-29T17:56:17.000Z",
+        "certMatch": [
+          "AZ-104"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Account Management opening in US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557000172",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200056293",
+        "title": "Senior Account Technology Strategist",
+        "department": "Account Technology",
+        "location": "US",
+        "allLocations": [
+          "US"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 9.2,
+        "minutesAgo": 551,
+        "within24h": true,
+        "postedAt": "2026-12-29T17:55:29.000Z",
+        "certMatch": [
+          "AZ-104"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Account Technology opening in US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557000173",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200046146",
+        "title": "Senior and/or Principal Software Engineer - AI Frameworks Networking, Systems and Tools",
+        "department": "Software Engineering",
+        "location": "US",
+        "allLocations": [
+          "US"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 9.6,
+        "minutesAgo": 577,
+        "within24h": true,
+        "postedAt": "2026-12-29T17:29:21.000Z",
+        "certMatch": [
+          "AI-102"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Software Engineering opening in US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393556950907",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200071859",
+        "title": "Capacity Manager",
+        "department": "Process Management",
+        "location": "US",
+        "allLocations": [
+          "US"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 10,
+        "minutesAgo": 598,
+        "within24h": true,
+        "postedAt": "2026-12-29T17:08:28.000Z",
+        "certMatch": [
+          "AZ-104"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Process Management opening in US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557140423",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200043250",
+        "title": "Business Program Manager Global Payroll",
+        "department": "Business Program Management",
+        "location": "Atlanta, GA, US",
+        "allLocations": [
+          "Atlanta, GA, US",
+          "Redmond, WA, US"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 10.8,
+        "minutesAgo": 650,
+        "within24h": true,
+        "postedAt": "2026-12-29T16:17:04.000Z",
+        "certMatch": [
+          "AZ-104"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Business Program Management opening in Atlanta, GA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393556928919",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200057984",
+        "title": "Senior Adtech Publisher and Signal Lead",
+        "department": "Media",
+        "location": "Redmond, WA, US",
+        "allLocations": [
+          "Redmond, WA, US",
+          "Mountain View, CA, US",
+          "New York, NY, US",
+          "Atlanta, GA, US"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 11.1,
+        "minutesAgo": 666,
+        "within24h": true,
+        "postedAt": "2026-12-29T16:01:09.000Z",
+        "certMatch": [
+          "AZ-104"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Media opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557007964",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200070404",
+        "title": "Principal Architect - Threat Intelligence",
+        "department": "Security Research",
+        "location": "Redmond, WA, US",
+        "allLocations": [
+          "Redmond, WA, US"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 11.1,
+        "minutesAgo": 668,
+        "within24h": true,
+        "postedAt": "2026-12-29T15:59:06.000Z",
+        "certMatch": [
+          "AZ-305",
+          "SC-100"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Security Research opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557131457",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200070989",
+        "title": "Sr. Creative, Copy",
+        "department": "Writing",
+        "location": "Seattle, WA, US",
+        "allLocations": [
+          "Seattle, WA, US",
+          "New York, NY, US",
+          "Redmond, WA, US"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 11.2,
+        "minutesAgo": 670,
+        "within24h": true,
+        "postedAt": "2026-12-29T15:56:37.000Z",
+        "certMatch": [
+          "AZ-104"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Writing opening in Seattle, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557136748",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200066718",
+        "title": "Senior Product Marketing Manager, Field & Commercial Readiness",
+        "department": "Product Marketing",
+        "location": "Redmond, WA, US",
+        "allLocations": [
+          "Redmond, WA, US"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 11.7,
+        "minutesAgo": 700,
+        "within24h": true,
+        "postedAt": "2026-12-29T15:27:00.000Z",
+        "certMatch": [
+          "AZ-104"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Product Marketing opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557070556",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200064684",
+        "title": "Senior Copilot Business Analyst",
+        "department": "Business Analytics",
+        "location": "Redmond, WA, US",
+        "allLocations": [
+          "Redmond, WA, US"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 11.7,
+        "minutesAgo": 700,
+        "within24h": true,
+        "postedAt": "2026-12-29T15:26:20.000Z",
+        "certMatch": [
+          "AI-102"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Business Analytics opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557050730",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200070213",
+        "title": "Technical Support Advisory",
+        "department": "Technical Support Advisory",
+        "location": "México D.F., CDMX, MX",
+        "allLocations": [
+          "México D.F., CDMX, MX"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 11.9,
+        "minutesAgo": 713,
+        "within24h": true,
+        "postedAt": "2026-12-29T15:13:26.000Z",
+        "certMatch": [
+          "AZ-104"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Technical Support Advisory opening in México D.F., CDMX, MX (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557130856",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200071692",
+        "title": "Customer Success Account Management Manager - CTJ - Top Secret",
+        "department": "Customer Success Account Mgmt",
+        "location": "Washington, DC, US",
+        "allLocations": [
+          "Washington, DC, US",
+          "Reston, VA, US",
+          "Columbia, MD, US"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 13.1,
+        "minutesAgo": 784,
+        "within24h": true,
+        "postedAt": "2026-12-29T14:02:22.000Z",
+        "certMatch": [
+          "AZ-104"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Customer Success Account Mgmt opening in Washington, DC, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557139901",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200060627",
+        "title": "Cloud Solution Architecture Manager",
+        "department": "Cloud Solution Architecture",
+        "location": "México D.F., CDMX, MX",
+        "allLocations": [
+          "México D.F., CDMX, MX"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 13.6,
+        "minutesAgo": 814,
+        "within24h": true,
+        "postedAt": "2026-12-29T13:32:28.000Z",
+        "certMatch": [
+          "AZ-305"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Cloud Solution Architecture opening in México D.F., CDMX, MX (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557026781",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200057619",
+        "title": "Critical Environment Technician",
+        "department": "Critical Environment Ops",
+        "location": "Athens, GR",
+        "allLocations": [
+          "Athens, GR"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 13.6,
+        "minutesAgo": 818,
+        "within24h": true,
+        "postedAt": "2026-12-29T13:28:26.000Z",
+        "certMatch": [
+          "AZ-104"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Critical Environment Ops opening in Athens, GR (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557007133",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200037091",
+        "title": "Senior Consultant Apps",
+        "department": "Technology Consulting",
+        "location": "IN",
+        "allLocations": [
+          "IN"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 13.8,
+        "minutesAgo": 825,
+        "within24h": true,
+        "postedAt": "2026-12-29T13:21:36.000Z",
+        "certMatch": [
+          "AZ-104"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Technology Consulting opening in IN (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393556864894",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200060003",
+        "title": "Senior Critical Environment Technician (Electrical / Mechanical Maintenance - Shifts)",
+        "department": "Critical Environment Ops",
+        "location": "Athens, GR",
+        "allLocations": [
+          "Athens, GR"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 14,
+        "minutesAgo": 840,
+        "within24h": true,
+        "postedAt": "2026-12-29T13:06:15.000Z",
+        "certMatch": [
+          "AI-102"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Critical Environment Ops opening in Athens, GR (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557025051",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200067657",
+        "title": "Logistics Technician",
+        "department": "Logistics Technician",
+        "location": "Chennai, TN, IN",
+        "allLocations": [
+          "Chennai, TN, IN"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 14.3,
+        "minutesAgo": 861,
+        "within24h": true,
+        "postedAt": "2026-12-29T12:46:02.000Z",
+        "certMatch": [
+          "AZ-104"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Logistics Technician opening in Chennai, TN, IN (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557074671",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200062105",
+        "title": "Customer Success Account Mgmt INTERN",
+        "department": "Customer Success Account Mgmt",
+        "location": "DE",
+        "allLocations": [
+          "DE"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 16.6,
+        "minutesAgo": 994,
+        "within24h": true,
+        "postedAt": "2026-12-29T10:32:26.000Z",
+        "certMatch": [
+          "AZ-104"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Customer Success Account Mgmt opening in DE (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557041301",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200064325",
+        "title": "Senior Researcher/Engineer: AI for biomolecular modelling and simulation",
+        "department": "Research Sciences",
+        "location": "Cambridge, England, GB",
+        "allLocations": [
+          "Cambridge, England, GB",
+          "Berlin, BE, DE",
+          "Amsterdam, NH, NL",
+          "London, England, GB",
+          "Zürich, ZH, CH"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 18.7,
+        "minutesAgo": 1119,
+        "within24h": true,
+        "postedAt": "2026-12-29T08:27:32.000Z",
+        "certMatch": [
+          "AI-102"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Research Sciences opening in Cambridge, England, GB (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557048767",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200061106",
+        "title": "Senior Software Engineer",
         "department": "Software Engineering",
         "location": "Hyderabad, TS, IN",
         "allLocations": [
           "Hyderabad, TS, IN"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 1.4,
-        "minutesAgo": 81,
+        "hoursAgo": 19.8,
+        "minutesAgo": 1191,
         "within24h": true,
-        "postedAt": "2026-12-28T08:13:38.000Z",
+        "postedAt": "2026-12-29T07:16:04.000Z",
         "certMatch": [
           "AZ-104"
         ],
         "level": "Full-Time Microsoft",
         "summary": "Software Engineering opening in Hyderabad, TS, IN (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557075823",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557037550",
         "source": "Live Microsoft Careers API"
       },
       {
-        "id": "200066110",
-        "title": "Delivery Manager",
-        "department": "Consulting Project Management",
-        "location": "Hyderabad, TS, IN",
-        "allLocations": [
-          "Hyderabad, TS, IN",
-          "Bengaluru, KA, IN",
-          "Noida, UP, IN"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 1.9,
-        "minutesAgo": 113,
-        "within24h": true,
-        "postedAt": "2026-12-28T07:41:48.000Z",
-        "certMatch": [
-          "AZ-104"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Consulting Project Management opening in Hyderabad, TS, IN (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557055635",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200071627",
-        "title": "Software Engineer 2 - Cloud Service",
-        "department": "Software Engineering",
-        "location": "Shanghai, Shanghai, CN",
-        "allLocations": [
-          "Shanghai, Shanghai, CN"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 2.4,
-        "minutesAgo": 142,
-        "within24h": true,
-        "postedAt": "2026-12-28T07:13:17.000Z",
-        "certMatch": [
-          "AZ-305"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Software Engineering opening in Shanghai, Shanghai, CN (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557139577",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200044143",
-        "title": "Principal Architect - Apps & AI",
-        "department": "Solution Architecture",
-        "location": "Hyderabad, TS, IN",
-        "allLocations": [
-          "Hyderabad, TS, IN",
-          "Bengaluru, KA, IN",
-          "Noida, UP, IN"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 2.6,
-        "minutesAgo": 156,
-        "within24h": true,
-        "postedAt": "2026-12-28T06:59:18.000Z",
-        "certMatch": [
-          "AZ-305",
-          "AI-102"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Solution Architecture opening in Hyderabad, TS, IN (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393556939266",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200058602",
-        "title": "Data Center Critical Environment Technician Manager - Melbourne",
-        "department": "Critical Environment Ops",
-        "location": "Melbourne, VIC, AU",
-        "allLocations": [
-          "Melbourne, VIC, AU"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 3.4,
-        "minutesAgo": 202,
-        "within24h": true,
-        "postedAt": "2026-12-28T06:12:25.000Z",
-        "certMatch": [
-          "DP-700"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Critical Environment Ops opening in Melbourne, VIC, AU (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557016427",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200072022",
-        "title": "Principal Software Engineer",
-        "department": "Software Engineering",
-        "location": "Bengaluru, KA, IN",
-        "allLocations": [
-          "Bengaluru, KA, IN"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 4.4,
-        "minutesAgo": 266,
-        "within24h": true,
-        "postedAt": "2026-12-28T05:08:37.000Z",
-        "certMatch": [
-          "AZ-104"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Software Engineering opening in Bengaluru, KA, IN (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557141572",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200069934",
-        "title": "Critical Environment Industrial Controls Systems Engineer",
-        "department": "Service Engineering",
-        "location": "Sydney, NSW, AU",
-        "allLocations": [
-          "Sydney, NSW, AU"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 17.6,
-        "minutesAgo": 1055,
-        "within24h": true,
-        "postedAt": "2026-12-27T16:00:00.000Z",
-        "certMatch": [
-          "AZ-104"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Service Engineering opening in Sydney, NSW, AU (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557114700",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200069042",
-        "title": "Senior Lease Mechanical Engineer",
-        "department": "Mechanical Engineering",
-        "location": "Sydney, NSW, AU",
-        "allLocations": [
-          "Sydney, NSW, AU",
-          "Melbourne, VIC, AU"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 17.6,
-        "minutesAgo": 1055,
-        "within24h": true,
-        "postedAt": "2026-12-27T16:00:00.000Z",
-        "certMatch": [
-          "AZ-104"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Mechanical Engineering opening in Sydney, NSW, AU (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557106263",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200069065",
-        "title": "Lease Telecom Engineer",
-        "department": "Hardware Engineering",
-        "location": "Sydney, NSW, AU",
-        "allLocations": [
-          "Sydney, NSW, AU",
-          "Melbourne, VIC, AU"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 17.6,
-        "minutesAgo": 1055,
-        "within24h": true,
-        "postedAt": "2026-12-27T16:00:00.000Z",
-        "certMatch": [
-          "AZ-104"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Hardware Engineering opening in Sydney, NSW, AU (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557106766",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200069066",
-        "title": "Senior Lease Telecom Engineer",
-        "department": "Hardware Engineering",
-        "location": "Sydney, NSW, AU",
-        "allLocations": [
-          "Sydney, NSW, AU",
-          "Melbourne, VIC, AU"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 17.6,
-        "minutesAgo": 1055,
-        "within24h": true,
-        "postedAt": "2026-12-27T16:00:00.000Z",
-        "certMatch": [
-          "AZ-104"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Hardware Engineering opening in Sydney, NSW, AU (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557106767",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200067793",
-        "title": "Senior Business Planner - XBOX Accessories",
-        "department": "Business Planning",
-        "location": "Redmond, WA, US",
-        "allLocations": [
-          "Redmond, WA, US"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 31,
-        "minutesAgo": 1861,
-        "within24h": false,
-        "postedAt": "2026-12-27T02:34:13.000Z",
-        "certMatch": [
-          "AZ-104"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Business Planning opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557075097",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200067055",
-        "title": "Software Engineer II - XBOX",
-        "department": "Software Engineering",
-        "location": "Redmond, WA, US",
-        "allLocations": [
-          "Redmond, WA, US"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 31,
-        "minutesAgo": 1862,
-        "within24h": false,
-        "postedAt": "2026-12-27T02:33:18.000Z",
-        "certMatch": [
-          "AZ-104"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Software Engineering opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557072549",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200067053",
-        "title": "Senior Software Engineer - XBOX",
-        "department": "Software Engineering",
-        "location": "Redmond, WA, US",
-        "allLocations": [
-          "Redmond, WA, US"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 31.1,
-        "minutesAgo": 1863,
-        "within24h": false,
-        "postedAt": "2026-12-27T02:31:49.000Z",
-        "certMatch": [
-          "AZ-104"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Software Engineering opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557072536",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200059154",
-        "title": "Software Engineer II, Minecraft",
-        "department": "Software Engineering",
-        "location": "Redmond, WA, US",
-        "allLocations": [
-          "Redmond, WA, US"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 31.1,
-        "minutesAgo": 1866,
-        "within24h": false,
-        "postedAt": "2026-12-27T02:29:08.000Z",
-        "certMatch": [
-          "AZ-104"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Software Engineering opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557021741",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200052169",
-        "title": "Logistics Technician (Tokyo)",
-        "department": "Logistics Technician",
-        "location": "Tokyo, Tokyo, JP",
-        "allLocations": [
-          "Tokyo, Tokyo, JP"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 76,
-        "minutesAgo": 4562,
-        "within24h": false,
-        "postedAt": "2026-12-25T05:32:27.000Z",
-        "certMatch": [
-          "AZ-104"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Logistics Technician opening in Tokyo, Tokyo, JP (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393556982361",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200072154",
-        "title": "Director Partner Development, Global Systems Integrators",
-        "department": "Partner Development Management",
-        "location": "US",
-        "allLocations": [
-          "US"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 86.1,
-        "minutesAgo": 5164,
-        "within24h": false,
-        "postedAt": "2026-12-24T19:30:33.000Z",
-        "certMatch": [
-          "AZ-104"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Partner Development Management opening in US (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557149714",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200045387",
-        "title": "Entry Level Technical Support Engineer",
-        "department": "Technical Support Engineering",
-        "location": "México D.F., CDMX, MX",
-        "allLocations": [
-          "México D.F., CDMX, MX"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 88.6,
-        "minutesAgo": 5315,
-        "within24h": false,
-        "postedAt": "2026-12-24T16:59:56.000Z",
-        "certMatch": [
-          "AZ-104"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Technical Support Engineering opening in México D.F., CDMX, MX (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393556944399",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200061409",
-        "title": "Cloud Solution Architect (CSA) Cloud & AI Apps",
-        "department": "Cloud Solution Architecture",
-        "location": "México D.F., CDMX, MX",
-        "allLocations": [
-          "México D.F., CDMX, MX"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 88.6,
-        "minutesAgo": 5316,
-        "within24h": false,
-        "postedAt": "2026-12-24T16:59:12.000Z",
-        "certMatch": [
-          "AZ-305",
-          "AI-102"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Cloud Solution Architecture opening in México D.F., CDMX, MX (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557038887",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200061751",
-        "title": "Entry Level Cloud Solution Architect",
-        "department": "Cloud Solution Architecture",
-        "location": "México D.F., CDMX, MX",
-        "allLocations": [
-          "México D.F., CDMX, MX"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 88.6,
-        "minutesAgo": 5317,
-        "within24h": false,
-        "postedAt": "2026-12-24T16:58:14.000Z",
-        "certMatch": [
-          "AZ-305"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Cloud Solution Architecture opening in México D.F., CDMX, MX (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557040457",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200070122",
-        "title": "Cloud Solution Architect - Security",
-        "department": "Cloud Solution Architecture",
-        "location": "Johannesburg, GP, ZA",
-        "allLocations": [
-          "Johannesburg, GP, ZA",
-          "Cape Town, WC, ZA",
-          "Durban, KZN, ZA"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 94.4,
-        "minutesAgo": 5665,
-        "within24h": false,
-        "postedAt": "2026-12-24T11:10:14.000Z",
-        "certMatch": [
-          "AZ-305",
-          "SC-100"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Cloud Solution Architecture opening in Johannesburg, GP, ZA (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557130496",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200072233",
-        "title": "Research Internship - Robotics and Control",
-        "department": "Research Sciences",
-        "location": "Cambridge, England, GB",
-        "allLocations": [
-          "Cambridge, England, GB"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 95.2,
-        "minutesAgo": 5712,
-        "within24h": false,
-        "postedAt": "2026-12-24T10:23:14.000Z",
-        "certMatch": [
-          "AZ-104"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Research Sciences opening in Cambridge, England, GB (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557158988",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200071750",
-        "title": "Senior Data Center Technician",
+        "id": "200062361",
+        "title": "Data Center Technician",
         "department": "Data Center Technicians",
-        "location": "Les Ulis, IDF, FR",
+        "location": "Hyderabad, TS, IN",
         "allLocations": [
-          "Les Ulis, IDF, FR"
+          "Hyderabad, TS, IN"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 96.1,
-        "minutesAgo": 5768,
-        "within24h": false,
-        "postedAt": "2026-12-24T09:26:36.000Z",
+        "hoursAgo": 20,
+        "minutesAgo": 1198,
+        "within24h": true,
+        "postedAt": "2026-12-29T07:08:17.000Z",
         "certMatch": [
           "DP-700"
         ],
         "level": "Full-Time Microsoft",
-        "summary": "Data Center Technicians opening in Les Ulis, IDF, FR (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557140022",
+        "summary": "Data Center Technicians opening in Hyderabad, TS, IN (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557042026",
         "source": "Live Microsoft Careers API"
       },
       {
@@ -20846,10 +21194,10 @@
           "Osaka, Osaka, JP"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 97.1,
-        "minutesAgo": 5829,
-        "within24h": false,
-        "postedAt": "2026-12-24T08:26:09.000Z",
+        "hoursAgo": 21.4,
+        "minutesAgo": 1284,
+        "within24h": true,
+        "postedAt": "2026-12-29T05:42:48.000Z",
         "certMatch": [
           "DP-700"
         ],
@@ -20859,662 +21207,138 @@
         "source": "Live Microsoft Careers API"
       },
       {
-        "id": "200072276",
-        "title": "Principal Customer Experience Engineer Manager",
-        "department": "Customer Experience Engineering",
-        "location": "Bengaluru, KA, IN",
-        "allLocations": [
-          "Bengaluru, KA, IN"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 98.7,
-        "minutesAgo": 5924,
-        "within24h": false,
-        "postedAt": "2026-12-24T06:50:37.000Z",
-        "certMatch": [
-          "AZ-104"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Customer Experience Engineering opening in Bengaluru, KA, IN (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557162210",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200064816",
-        "title": "Software Engineer",
-        "department": "Software Engineering",
-        "location": "Hyderabad, TS, IN",
-        "allLocations": [
-          "Hyderabad, TS, IN"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 99.7,
-        "minutesAgo": 5984,
-        "within24h": false,
-        "postedAt": "2026-12-24T05:50:33.000Z",
-        "certMatch": [
-          "AZ-104"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Software Engineering opening in Hyderabad, TS, IN (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557050960",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200069561",
-        "title": "Lease Commissioning Manager",
-        "department": "Reliability Engineering",
-        "location": "Ahmedabad, GJ, IN",
-        "allLocations": [
-          "Ahmedabad, GJ, IN"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 99.8,
-        "minutesAgo": 5986,
-        "within24h": false,
-        "postedAt": "2026-12-24T05:48:53.000Z",
-        "certMatch": [
-          "AZ-400"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Reliability Engineering opening in Ahmedabad, GJ, IN (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557113364",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200071085",
-        "title": "Software Engineering IC4",
-        "department": "Software Engineering",
-        "location": "Hyderabad, TS, IN",
-        "allLocations": [
-          "Hyderabad, TS, IN",
-          "Bengaluru, KA, IN"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 99.9,
-        "minutesAgo": 5993,
-        "within24h": false,
-        "postedAt": "2026-12-24T05:41:34.000Z",
-        "certMatch": [
-          "AZ-104"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Software Engineering opening in Hyderabad, TS, IN (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557138194",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200071445",
-        "title": "CE Field Service Engineer",
-        "department": "Data Center Operations Management",
-        "location": "Pune, MH, IN",
-        "allLocations": [
-          "Pune, MH, IN"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 99.9,
-        "minutesAgo": 5996,
-        "within24h": false,
-        "postedAt": "2026-12-24T05:39:06.000Z",
-        "certMatch": [
-          "DP-700"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Data Center Operations Management opening in Pune, MH, IN (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557139048",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200071332",
-        "title": "Quality Lead - Leased Data Center Delivery (India)",
-        "department": "Construction Project Management",
-        "location": "Hyderabad, TS, IN",
-        "allLocations": [
-          "Hyderabad, TS, IN"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 100.4,
-        "minutesAgo": 6021,
-        "within24h": false,
-        "postedAt": "2026-12-24T05:13:23.000Z",
-        "certMatch": [
-          "DP-700"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Construction Project Management opening in Hyderabad, TS, IN (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557138811",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200063973",
-        "title": "Technical Support Engineering Perf",
-        "department": "Technical Support Engineering",
-        "location": "Bengaluru, KA, IN",
-        "allLocations": [
-          "Bengaluru, KA, IN"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 100.5,
-        "minutesAgo": 6028,
-        "within24h": false,
-        "postedAt": "2026-12-24T05:06:58.000Z",
-        "certMatch": [
-          "AZ-104"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Technical Support Engineering opening in Bengaluru, KA, IN (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557047550",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200061456",
-        "title": "Technical Support Engineering- SHA",
-        "department": "Technical Support Engineering",
-        "location": "Bengaluru, KA, IN",
-        "allLocations": [
-          "Bengaluru, KA, IN"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 100.5,
-        "minutesAgo": 6031,
-        "within24h": false,
-        "postedAt": "2026-12-24T05:03:48.000Z",
-        "certMatch": [
-          "AZ-104"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Technical Support Engineering opening in Bengaluru, KA, IN (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557038945",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200070094",
-        "title": "Fiber Delivery Engineer",
-        "department": "Technical Program Management",
-        "location": "Chicago, IL, US",
-        "allLocations": [
-          "Chicago, IL, US",
-          "Redmond, WA, US",
-          "US"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 103.6,
-        "minutesAgo": 6217,
-        "within24h": false,
-        "postedAt": "2026-12-24T01:57:30.000Z",
-        "certMatch": [
-          "AZ-104"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Technical Program Management opening in Chicago, IL, US (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557115403",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200072142",
-        "title": "Senior Business Program Manager",
-        "department": "Business Program Management",
+        "id": "200071703",
+        "title": "Security Delivery Experts Manager",
+        "department": "Security Research",
         "location": "Redmond, WA, US",
         "allLocations": [
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 106,
-        "minutesAgo": 6358,
+        "hoursAgo": 24.2,
+        "minutesAgo": 1452,
         "within24h": false,
-        "postedAt": "2026-12-23T23:36:50.000Z",
-        "certMatch": [
-          "AZ-104"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Business Program Management opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557147351",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200072141",
-        "title": "Senior Business Program Manager",
-        "department": "Business Program Management",
-        "location": "Redmond, WA, US",
-        "allLocations": [
-          "Redmond, WA, US"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 106.9,
-        "minutesAgo": 6412,
-        "within24h": false,
-        "postedAt": "2026-12-23T22:43:11.000Z",
-        "certMatch": [
-          "AZ-104"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Business Program Management opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557146913",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200063138",
-        "title": "Principal Engineering Manager",
-        "department": "Software Engineering",
-        "location": "Redmond, WA, US",
-        "allLocations": [
-          "Redmond, WA, US"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 107,
-        "minutesAgo": 6421,
-        "within24h": false,
-        "postedAt": "2026-12-23T22:33:49.000Z",
-        "certMatch": [
-          "AZ-104"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Software Engineering opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557044762",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200063022",
-        "title": "Senior Product Marketing Manager - Copilot Quality",
-        "department": "Product Marketing",
-        "location": "Redmond, WA, US",
-        "allLocations": [
-          "Redmond, WA, US",
-          "Mountain View, CA, US",
-          "Atlanta, GA, US",
-          "New York, NY, US"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 108.3,
-        "minutesAgo": 6500,
-        "within24h": false,
-        "postedAt": "2026-12-23T21:14:27.000Z",
-        "certMatch": [
-          "AI-102"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Product Marketing opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557044396",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200064963",
-        "title": "Senior Technical Product Marketing Manager - Microsoft Copilot",
-        "department": "Product Marketing",
-        "location": "Redmond, WA, US",
-        "allLocations": [
-          "Redmond, WA, US",
-          "Mountain View, CA, US",
-          "Atlanta, GA, US",
-          "New York, NY, US"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 108.4,
-        "minutesAgo": 6501,
-        "within24h": false,
-        "postedAt": "2026-12-23T21:13:33.000Z",
-        "certMatch": [
-          "AI-102"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Product Marketing opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557051394",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200067913",
-        "title": "Principal Program Manager, Data Center Infrastructure Equipment (LLE/OFCI)",
-        "department": "Technical Program Management",
-        "location": "Redmond, WA, US",
-        "allLocations": [
-          "Redmond, WA, US",
-          "US"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 109.3,
-        "minutesAgo": 6559,
-        "within24h": false,
-        "postedAt": "2026-12-23T20:15:43.000Z",
-        "certMatch": [
-          "AZ-305",
-          "DP-700"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Technical Program Management opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557075444",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200072174",
-        "title": "Senior Security Engineer",
-        "department": "Penetration Testing",
-        "location": "Redmond, WA, US",
-        "allLocations": [
-          "Redmond, WA, US",
-          "Reston, VA, US",
-          "MD,US"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 109.4,
-        "minutesAgo": 6562,
-        "within24h": false,
-        "postedAt": "2026-12-23T20:13:14.000Z",
+        "postedAt": "2026-12-29T02:54:34.000Z",
         "certMatch": [
           "SC-100"
         ],
         "level": "Full-Time Microsoft",
-        "summary": "Penetration Testing opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557151067",
+        "summary": "Security Research opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557139931",
         "source": "Live Microsoft Careers API"
       },
       {
-        "id": "200061850",
-        "title": "Sales Director- US Healthcare",
-        "department": "Sales Management",
+        "id": "200068092",
+        "title": "Senior Director - Experience Design Lead",
+        "department": "Solution Architecture",
         "location": "US",
         "allLocations": [
           "US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 109.6,
-        "minutesAgo": 6574,
+        "hoursAgo": 25.6,
+        "minutesAgo": 1538,
         "within24h": false,
-        "postedAt": "2026-12-23T20:01:16.000Z",
+        "postedAt": "2026-12-29T01:28:18.000Z",
         "certMatch": [
-          "AZ-104"
+          "AZ-305"
         ],
         "level": "Full-Time Microsoft",
-        "summary": "Sales Management opening in US (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557040608",
+        "summary": "Solution Architecture opening in US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557075940",
         "source": "Live Microsoft Careers API"
       },
       {
-        "id": "200071789",
-        "title": "Principal Technical Program Manager",
-        "department": "Technical Program Management",
+        "id": "200071276",
+        "title": "Principal Security Engineer",
+        "department": "Security Operations Engineering",
         "location": "Redmond, WA, US",
         "allLocations": [
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 110.1,
-        "minutesAgo": 6609,
+        "hoursAgo": 26,
+        "minutesAgo": 1562,
         "within24h": false,
-        "postedAt": "2026-12-23T19:26:02.000Z",
-        "certMatch": [
-          "AZ-104"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Technical Program Management opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557140202",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200071878",
-        "title": "Senior Customer Experience Program Manager",
-        "department": "Customer Experience Program Mgmt",
-        "location": "Redmond, WA, US",
-        "allLocations": [
-          "Redmond, WA, US"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 110.2,
-        "minutesAgo": 6612,
-        "within24h": false,
-        "postedAt": "2026-12-23T19:22:36.000Z",
-        "certMatch": [
-          "AZ-104"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Customer Experience Program Mgmt opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557140511",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200056881",
-        "title": "Principal Applied Scientist",
-        "department": "Applied Sciences",
-        "location": "Redmond, WA, US",
-        "allLocations": [
-          "Redmond, WA, US",
-          "Mountain View, CA, US"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 110.6,
-        "minutesAgo": 6633,
-        "within24h": false,
-        "postedAt": "2026-12-23T19:01:47.000Z",
-        "certMatch": [
-          "AZ-104"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Applied Sciences opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557002069",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200071790",
-        "title": "Senior AI Engineer",
-        "department": "Software Engineering",
-        "location": "Bengaluru, KA, IN",
-        "allLocations": [
-          "Bengaluru, KA, IN"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 111.1,
-        "minutesAgo": 6665,
-        "within24h": false,
-        "postedAt": "2026-12-23T18:30:00.000Z",
-        "certMatch": [
-          "AI-102"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Software Engineering opening in Bengaluru, KA, IN (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557140203",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200064696",
-        "title": "Senior Business Manager",
-        "department": "Business Management",
-        "location": "Redmond, WA, US",
-        "allLocations": [
-          "Redmond, WA, US"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 111.5,
-        "minutesAgo": 6688,
-        "within24h": false,
-        "postedAt": "2026-12-23T18:06:58.000Z",
-        "certMatch": [
-          "AZ-104"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Business Management opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557050766",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200071891",
-        "title": "Senior Audience Marketing Manager - Cloud and AI",
-        "department": "Product Marketing",
-        "location": "Redmond, WA, US",
-        "allLocations": [
-          "Redmond, WA, US"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 111.6,
-        "minutesAgo": 6694,
-        "within24h": false,
-        "postedAt": "2026-12-23T18:01:21.000Z",
-        "certMatch": [
-          "AZ-305",
-          "AI-102"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Product Marketing opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557140542",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200072126",
-        "title": "Senior Recruiter, Microsoft Engineering",
-        "department": "Talent Acquisition",
-        "location": "Redmond, WA, US",
-        "allLocations": [
-          "Redmond, WA, US",
-          "Mountain View, CA, US"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 111.7,
-        "minutesAgo": 6699,
-        "within24h": false,
-        "postedAt": "2026-12-23T17:55:31.000Z",
-        "certMatch": [
-          "AZ-104"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Talent Acquisition opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557146784",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200071884",
-        "title": "Recruiter, Microsoft Engineering",
-        "department": "Talent Acquisition",
-        "location": "Redmond, WA, US",
-        "allLocations": [
-          "Redmond, WA, US",
-          "Mountain View, CA, US"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 111.7,
-        "minutesAgo": 6700,
-        "within24h": false,
-        "postedAt": "2026-12-23T17:55:16.000Z",
-        "certMatch": [
-          "AZ-104"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Talent Acquisition opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557140519",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200071836",
-        "title": "Digital Solution Engineer, Security",
-        "department": "Digital Solution Engineering",
-        "location": "São Paulo, SP, BR",
-        "allLocations": [
-          "São Paulo, SP, BR"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 111.7,
-        "minutesAgo": 6701,
-        "within24h": false,
-        "postedAt": "2026-12-23T17:53:55.000Z",
+        "postedAt": "2026-12-29T01:05:01.000Z",
         "certMatch": [
           "SC-100"
         ],
         "level": "Full-Time Microsoft",
-        "summary": "Digital Solution Engineering opening in São Paulo, SP, BR (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557140377",
+        "summary": "Security Operations Engineering opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557138475",
         "source": "Live Microsoft Careers API"
       },
       {
-        "id": "200072114",
-        "title": "EMEA Sales Excellence Leader",
-        "department": "Sales Excellence",
-        "location": "Dublin, D, IE",
-        "allLocations": [
-          "Dublin, D, IE"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 111.8,
-        "minutesAgo": 6706,
-        "within24h": false,
-        "postedAt": "2026-12-23T17:48:58.000Z",
-        "certMatch": [
-          "AZ-104"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Sales Excellence opening in Dublin, D, IE (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557146496",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200070927",
-        "title": "Principal Cloud Solution Architect, Azure Cloud and AI Products",
-        "department": "Cloud Solution Architecture",
-        "location": "US",
-        "allLocations": [
-          "US"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 111.8,
-        "minutesAgo": 6707,
-        "within24h": false,
-        "postedAt": "2026-12-23T17:48:18.000Z",
-        "certMatch": [
-          "AZ-305",
-          "AI-102"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Cloud Solution Architecture opening in US (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557136012",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200066779",
-        "title": "Senior Firmware Engineer",
-        "department": "Firmware Engineering",
+        "id": "200071823",
+        "title": "Security Researcher",
+        "department": "Security Research",
         "location": "Redmond, WA, US",
         "allLocations": [
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 112.1,
-        "minutesAgo": 6724,
+        "hoursAgo": 26.6,
+        "minutesAgo": 1596,
         "within24h": false,
-        "postedAt": "2026-12-23T17:31:03.000Z",
+        "postedAt": "2026-12-29T00:30:37.000Z",
         "certMatch": [
-          "AZ-104"
+          "SC-100"
         ],
         "level": "Full-Time Microsoft",
-        "summary": "Firmware Engineering opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557070658",
+        "summary": "Security Research opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557140343",
         "source": "Live Microsoft Careers API"
       },
       {
-        "id": "200072246",
-        "title": "Senior Executive Recruiter",
-        "department": "Talent Acquisition",
+        "id": "200069396",
+        "title": "Senior Hardware Engineer",
+        "department": "Hardware Engineering",
         "location": "Redmond, WA, US",
         "allLocations": [
           "Redmond, WA, US",
+          "Hillsboro, OR, US",
+          "Redmond, WA, US",
           "Mountain View, CA, US",
-          "Irving, TX, US",
-          "Atlanta, GA, US",
-          "Boston, MA, US",
-          "New York, NY, US",
           "Austin, TX, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 112.4,
-        "minutesAgo": 6745,
+        "hoursAgo": 26.7,
+        "minutesAgo": 1604,
         "within24h": false,
-        "postedAt": "2026-12-23T17:09:52.000Z",
+        "postedAt": "2026-12-29T00:22:58.000Z",
         "certMatch": [
           "AZ-104"
         ],
         "level": "Full-Time Microsoft",
-        "summary": "Talent Acquisition opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557159012",
+        "summary": "Hardware Engineering opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557110379",
         "source": "Live Microsoft Careers API"
       },
       {
-        "id": "200064847",
-        "title": "Business Planner, Azure Container Services and Developer Innovation",
+        "id": "200070104",
+        "title": "Senior Critical Environment Mechanical Engineer",
+        "department": "Mechanical Engineering",
+        "location": "Elkhart, IN, US",
+        "allLocations": [
+          "Elkhart, IN, US"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 26.8,
+        "minutesAgo": 1607,
+        "within24h": false,
+        "postedAt": "2026-12-29T00:19:17.000Z",
+        "certMatch": [
+          "AZ-104"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Mechanical Engineering opening in Elkhart, IN, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557115431",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200072158",
+        "title": "Senior Business Planner, Escalations Lead",
         "department": "Business Planning",
         "location": "Redmond, WA, US",
         "allLocations": [
@@ -21524,63 +21348,237 @@
           "New York, NY, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 112.5,
-        "minutesAgo": 6749,
+        "hoursAgo": 27.2,
+        "minutesAgo": 1634,
         "within24h": false,
-        "postedAt": "2026-12-23T17:05:57.000Z",
+        "postedAt": "2026-12-28T23:53:11.000Z",
+        "certMatch": [
+          "AZ-104"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Business Planning opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557150320",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200061728",
+        "title": "Principal AI Silicon Architect",
+        "department": "Silicon Engineering",
+        "location": "Mountain View, CA, US",
+        "allLocations": [
+          "Mountain View, CA, US",
+          "Redmond, WA, US",
+          "Austin, TX, US"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 28.1,
+        "minutesAgo": 1684,
+        "within24h": false,
+        "postedAt": "2026-12-28T23:02:53.000Z",
         "certMatch": [
           "AZ-305",
           "AI-102"
         ],
         "level": "Full-Time Microsoft",
-        "summary": "Business Planning opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557051130",
+        "summary": "Silicon Engineering opening in Mountain View, CA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557040363",
         "source": "Live Microsoft Careers API"
       },
       {
-        "id": "200072188",
-        "title": "Senior Product Manager",
+        "id": "200067396",
+        "title": "Software Engineer",
+        "department": "Software Engineering",
+        "location": "Redmond, WA, US",
+        "allLocations": [
+          "Redmond, WA, US"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 28.1,
+        "minutesAgo": 1687,
+        "within24h": false,
+        "postedAt": "2026-12-28T22:59:32.000Z",
+        "certMatch": [
+          "AZ-104"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Software Engineering opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557073452",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200071705",
+        "title": "Senior Validation Engineer - Power and Performance",
+        "department": "Silicon Engineering",
+        "location": "Mountain View, CA, US",
+        "allLocations": [
+          "Mountain View, CA, US"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 28.8,
+        "minutesAgo": 1730,
+        "within24h": false,
+        "postedAt": "2026-12-28T22:17:08.000Z",
+        "certMatch": [
+          "AZ-104"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Silicon Engineering opening in Mountain View, CA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557139937",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200066973",
+        "title": "Senior Silicon Validation Engineer - Reset & Recovery",
+        "department": "Silicon Engineering",
+        "location": "Mountain View, CA, US",
+        "allLocations": [
+          "Mountain View, CA, US"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 28.8,
+        "minutesAgo": 1730,
+        "within24h": false,
+        "postedAt": "2026-12-28T22:16:21.000Z",
+        "certMatch": [
+          "AZ-104"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Silicon Engineering opening in Mountain View, CA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557071337",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200071034",
+        "title": "Senior Security Researcher",
+        "department": "Security Research",
+        "location": "Redmond, WA, US",
+        "allLocations": [
+          "Redmond, WA, US",
+          "Mountain View, CA, US",
+          "Reston, VA, US"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 29.8,
+        "minutesAgo": 1788,
+        "within24h": false,
+        "postedAt": "2026-12-28T21:18:49.000Z",
+        "certMatch": [
+          "SC-100"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Security Research opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557137421",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200072100",
+        "title": "Product Manager II",
         "department": "Product Management",
         "location": "Redmond, WA, US",
         "allLocations": [
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 112.5,
-        "minutesAgo": 6753,
+        "hoursAgo": 30.7,
+        "minutesAgo": 1841,
         "within24h": false,
-        "postedAt": "2026-12-23T17:02:01.000Z",
+        "postedAt": "2026-12-28T20:25:27.000Z",
         "certMatch": [
           "AZ-104"
         ],
         "level": "Full-Time Microsoft",
         "summary": "Product Management opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557152985",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557145088",
         "source": "Live Microsoft Careers API"
       },
       {
-        "id": "200071867",
-        "title": "Architecte de solutions infonuagiques - Infrastructur Cloud Solution Architect- Azure Infrastructure",
-        "department": "Cloud Solution Architecture",
-        "location": "CA",
+        "id": "200068147",
+        "title": "Senior Finance Manager, Stakeholder Engagement & Change Management",
+        "department": "Accounting",
+        "location": "Redmond, WA, US",
         "allLocations": [
-          "CA"
+          "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 112.6,
-        "minutesAgo": 6756,
+        "hoursAgo": 30.8,
+        "minutesAgo": 1846,
         "within24h": false,
-        "postedAt": "2026-12-23T16:58:37.000Z",
+        "postedAt": "2026-12-28T20:20:43.000Z",
         "certMatch": [
-          "AZ-305"
+          "AZ-104"
         ],
         "level": "Full-Time Microsoft",
-        "summary": "Cloud Solution Architecture opening in CA (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557140433",
+        "summary": "Accounting opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557076097",
         "source": "Live Microsoft Careers API"
       },
       {
-        "id": "200071853",
+        "id": "200068224",
+        "title": "Software Engineer II - CTJ - Poly",
+        "department": "Software Engineering",
+        "location": "Reston, VA, US",
+        "allLocations": [
+          "Reston, VA, US",
+          "Redmond, WA, US",
+          "MD,US"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 31,
+        "minutesAgo": 1861,
+        "within24h": false,
+        "postedAt": "2026-12-28T20:05:58.000Z",
+        "certMatch": [
+          "AZ-104"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Software Engineering opening in Reston, VA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557076233",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200045452",
+        "title": "Commissioning Manager",
+        "department": "Reliability Engineering",
+        "location": "Milwaukee, WI, US",
+        "allLocations": [
+          "Milwaukee, WI, US"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 31.3,
+        "minutesAgo": 1878,
+        "within24h": false,
+        "postedAt": "2026-12-28T19:49:11.000Z",
+        "certMatch": [
+          "AZ-400"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Reliability Engineering opening in Milwaukee, WI, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393556944757",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200049908",
+        "title": "Construction Quality Manager",
+        "department": "Construction Project Management",
+        "location": "Atlanta, GA, US",
+        "allLocations": [
+          "Atlanta, GA, US"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 31.3,
+        "minutesAgo": 1879,
+        "within24h": false,
+        "postedAt": "2026-12-28T19:47:21.000Z",
+        "certMatch": [
+          "AZ-104"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Construction Project Management opening in Atlanta, GA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393556977368",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200071054",
         "title": "Software Engineer II",
         "department": "Software Engineering",
         "location": "Redmond, WA, US",
@@ -21588,83 +21586,106 @@
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 112.8,
-        "minutesAgo": 6770,
+        "hoursAgo": 31.5,
+        "minutesAgo": 1887,
         "within24h": false,
-        "postedAt": "2026-12-23T16:45:07.000Z",
+        "postedAt": "2026-12-28T19:39:39.000Z",
         "certMatch": [
           "AZ-104"
         ],
         "level": "Full-Time Microsoft",
         "summary": "Software Engineering opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557140417",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557138088",
         "source": "Live Microsoft Careers API"
       },
       {
-        "id": "200055718",
-        "title": "Technical Support Advisory",
-        "department": "Technical Support Advisory",
-        "location": "México D.F., CDMX, MX",
-        "allLocations": [
-          "México D.F., CDMX, MX"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 113.2,
-        "minutesAgo": 6793,
-        "within24h": false,
-        "postedAt": "2026-12-23T16:21:58.000Z",
-        "certMatch": [
-          "AZ-104"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Technical Support Advisory opening in México D.F., CDMX, MX (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393556998522",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200051459",
-        "title": "Technical Support Engineering Manager",
-        "department": "Technical Support Engineering",
-        "location": "México D.F., CDMX, MX",
-        "allLocations": [
-          "México D.F., CDMX, MX"
-        ],
-        "workMode": "Onsite",
-        "hoursAgo": 113.3,
-        "minutesAgo": 6797,
-        "within24h": false,
-        "postedAt": "2026-12-23T16:17:29.000Z",
-        "certMatch": [
-          "AZ-104"
-        ],
-        "level": "Full-Time Microsoft",
-        "summary": "Technical Support Engineering opening in México D.F., CDMX, MX (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393556981158",
-        "source": "Live Microsoft Careers API"
-      },
-      {
-        "id": "200060075",
-        "title": "Principal Cloud Network Engineer",
-        "department": "Cloud Network Engineering",
+        "id": "200072249",
+        "title": "Software Engineer",
+        "department": "Software Engineering",
         "location": "Redmond, WA, US",
         "allLocations": [
           "Redmond, WA, US"
         ],
         "workMode": "Onsite",
-        "hoursAgo": 113.3,
-        "minutesAgo": 6799,
+        "hoursAgo": 31.6,
+        "minutesAgo": 1896,
         "within24h": false,
-        "postedAt": "2026-12-23T16:15:28.000Z",
+        "postedAt": "2026-12-28T19:30:31.000Z",
         "certMatch": [
-          "AZ-305"
+          "AZ-104"
         ],
         "level": "Full-Time Microsoft",
-        "summary": "Cloud Network Engineering opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
-        "url": "https://apply.careers.microsoft.com/careers/job/1970393557025705",
+        "summary": "Software Engineering opening in Redmond, WA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557159027",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200061590",
+        "title": "Senior SoC HW Analog/Functional Validation Engineer",
+        "department": "Silicon Engineering",
+        "location": "Hillsboro, OR, US",
+        "allLocations": [
+          "Hillsboro, OR, US"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 32.3,
+        "minutesAgo": 1940,
+        "within24h": false,
+        "postedAt": "2026-12-28T18:46:49.000Z",
+        "certMatch": [
+          "AZ-104"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Silicon Engineering opening in Hillsboro, OR, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557039408",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200061588",
+        "title": "Principal SoC HW Analog/Functional Validation Engineer",
+        "department": "Silicon Engineering",
+        "location": "Hillsboro, OR, US",
+        "allLocations": [
+          "Hillsboro, OR, US"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 32.3,
+        "minutesAgo": 1940,
+        "within24h": false,
+        "postedAt": "2026-12-28T18:46:41.000Z",
+        "certMatch": [
+          "AZ-104"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Silicon Engineering opening in Hillsboro, OR, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557039406",
+        "source": "Live Microsoft Careers API"
+      },
+      {
+        "id": "200065703",
+        "title": "Senior Hardware Engineer",
+        "department": "Silicon Engineering",
+        "location": "Mountain View, CA, US",
+        "allLocations": [
+          "Mountain View, CA, US",
+          "Raleigh, NC, US",
+          "Hillsboro, OR, US"
+        ],
+        "workMode": "Onsite",
+        "hoursAgo": 32.3,
+        "minutesAgo": 1940,
+        "within24h": false,
+        "postedAt": "2026-12-28T18:46:34.000Z",
+        "certMatch": [
+          "AZ-104"
+        ],
+        "level": "Full-Time Microsoft",
+        "summary": "Silicon Engineering opening in Mountain View, CA, US (Onsite). Directly crawled from Microsoft Careers Portal.",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557054081",
         "source": "Live Microsoft Careers API"
       }
     ],
-    "last24hCount": 10,
-    "totalMicrosoftOpenings": 1868
+    "last24hCount": 38,
+    "totalMicrosoftOpenings": 1855
   }
 }

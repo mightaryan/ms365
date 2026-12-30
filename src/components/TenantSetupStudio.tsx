@@ -14,18 +14,21 @@ import {
   ShieldCheck,
   Terminal,
 } from 'lucide-react';
+import { ADMIN_CENTER_GUIDES } from '../data/adminCentersData';
 import { TENANT_SETUP_PHASES } from '../data/tenantSetupData';
 import type { UIStrings } from '../i18n/translations';
 import type { TenantArticle } from '../types';
+import { AdminCentersGuide } from './AdminCentersGuide';
 import { MsProductLogo, inferProductLogo } from './MicrosoftLogos';
 
 interface TenantSetupStudioProps {
   articles: TenantArticle[];
   strings: UIStrings;
+  initialAdminCenter?: string | null;
 }
 
-export function TenantSetupStudio({ articles, strings }: TenantSetupStudioProps) {
-  const [tab, setTab] = useState<'wizard' | 'dns' | 'articles'>('wizard');
+export function TenantSetupStudio({ articles, strings, initialAdminCenter }: TenantSetupStudioProps) {
+  const [tab, setTab] = useState<'admin-centers' | 'wizard' | 'dns' | 'articles'>('admin-centers');
   const [completedTasks, setCompletedTasks] = useState<string[]>(() => {
     try {
       const saved = localStorage.getItem('ms365_tenant_tasks');
@@ -52,6 +55,12 @@ export function TenantSetupStudio({ articles, strings }: TenantSetupStudioProps)
   useEffect(() => {
     localStorage.setItem('ms365_tenant_tasks', JSON.stringify(completedTasks));
   }, [completedTasks]);
+
+  useEffect(() => {
+    if (initialAdminCenter) {
+      setTab('admin-centers');
+    }
+  }, [initialAdminCenter]);
 
   const totalWizardTasks = TENANT_SETUP_PHASES.reduce((acc, p) => acc + p.tasks.length, 0);
   const progressPct = Math.round((completedTasks.length / totalWizardTasks) * 100);
@@ -179,9 +188,19 @@ export function TenantSetupStudio({ articles, strings }: TenantSetupStudioProps)
           <div className="flex flex-wrap gap-2 pt-1">
             <button
               type="button"
+              onClick={() => setTab('admin-centers')}
+              className={`flex items-center gap-2 rounded-2xl px-4 py-2 text-xs font-bold cursor-pointer ${
+                tab === 'admin-centers' ? 'mint-pill-btn' : 'skeuo-well text-[var(--text-secondary)]'
+              }`}
+            >
+              <Layers className="h-4 w-4" />
+              All Admin Centers ({ADMIN_CENTER_GUIDES.length})
+            </button>
+            <button
+              type="button"
               onClick={() => setTab('wizard')}
               className={`flex items-center gap-2 rounded-2xl px-4 py-2 text-xs font-bold cursor-pointer ${
-                tab === 'wizard' ? 'mint-pill-btn' : 'skeuo-well text-[var(--text-secondary)]'
+                tab === 'wizard' ? 'sky-pill-btn' : 'skeuo-well text-[var(--text-secondary)]'
               }`}
             >
               <ShieldCheck className="h-4 w-4" />
@@ -243,6 +262,11 @@ export function TenantSetupStudio({ articles, strings }: TenantSetupStudioProps)
           </div>
         </div>
       </section>
+
+      {/* TAB 0: ALL 12 MICROSOFT ADMIN CENTERS ILLUSTRATED GUIDES & ARTICLES */}
+      {tab === 'admin-centers' && (
+        <AdminCentersGuide initialCenterId={initialAdminCenter} />
+      )}
 
       {/* TAB 1: INTERACTIVE TENANT SETUP WIZARD + SCRIPT BUILDER */}
       {tab === 'wizard' && (

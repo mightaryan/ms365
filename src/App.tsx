@@ -134,6 +134,12 @@ export function App() {
   const [chatOpen, setChatOpen] = useState<boolean>(false);
   const [cartOpen, setCartOpen] = useState<boolean>(false);
   const [cart, setCart] = useState<{ item: StoreItem; qty: number }[]>([]);
+  const [selectedAdminCenter, setSelectedAdminCenter] = useState<string | null>(null);
+
+  const openAdminCenterGuide = (centerId?: string) => {
+    setSelectedAdminCenter(centerId || null);
+    setSection('tenant');
+  };
 
   const strings = getStrings(lang);
 
@@ -258,6 +264,7 @@ export function App() {
                 theme={theme}
                 strings={strings}
                 onNavigate={setSection}
+                onOpenAdminCenter={openAdminCenterGuide}
               />
             )}
 
@@ -269,6 +276,7 @@ export function App() {
                   category: 'Tenant Onboarding & DNS',
                 }))}
                 strings={strings}
+                initialAdminCenter={selectedAdminCenter}
               />
             )}
 

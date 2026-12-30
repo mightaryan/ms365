@@ -14,6 +14,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import { ACADEMY_3D_LESSONS } from '../data/academy3d';
+import { ADMIN_CENTER_GUIDES } from '../data/adminCentersData';
 import { MS_ERROR_CODES } from '../data/tenantSetupData';
 import type { UIStrings } from '../i18n/translations';
 import type { DashboardSnapshot, SectionId } from '../types';
@@ -25,6 +26,7 @@ interface OverviewDashboardProps {
   theme: 'light' | 'dark';
   strings: UIStrings;
   onNavigate: (section: SectionId) => void;
+  onOpenAdminCenter?: (centerId?: string) => void;
 }
 
 export function OverviewDashboard({
@@ -32,6 +34,7 @@ export function OverviewDashboard({
   theme,
   strings,
   onNavigate,
+  onOpenAdminCenter,
 }: OverviewDashboardProps) {
   const activeIncidents = snapshot.health.filter((h) => h.kind !== 'healthy');
   const seenNewsKeys = new Set<string>();
@@ -487,6 +490,67 @@ export function OverviewDashboard({
               </button>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* All 12 Microsoft Admin Center Guides & Step-by-Step Visual Articles */}
+      <section className="glass-card rounded-3xl p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="font-display text-lg font-extrabold text-[var(--text-primary)] flex items-center gap-2">
+              <Server className="h-5 w-5 text-emerald-500" />
+              Microsoft Admin Centers — Visual Guides, Steps &amp; Articles ({ADMIN_CENTER_GUIDES.length} Portals)
+            </h2>
+            <p className="text-xs text-[var(--text-muted)]">
+              Illustrated portal walkthroughs, click paths, PowerShell commands, and architecture guides for every Microsoft admin portal
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => (onOpenAdminCenter ? onOpenAdminCenter('m365-admin') : onNavigate('tenant'))}
+            className="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer"
+          >
+            Open Full Guidebook →
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3.5">
+          {ADMIN_CENTER_GUIDES.map((ac) => (
+            <button
+              key={ac.id}
+              type="button"
+              onClick={() => (onOpenAdminCenter ? onOpenAdminCenter(ac.id) : onNavigate('tenant'))}
+              className="skeuo-well glass-3d-hover rounded-2xl overflow-hidden text-left flex flex-col justify-between cursor-pointer group border border-emerald-500/15"
+            >
+              <div className="relative h-28 w-full overflow-hidden bg-white/60 dark:bg-emerald-950/40">
+                <img
+                  src={ac.image}
+                  alt={ac.name}
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+                <span className="absolute top-2 right-2 rounded-full bg-slate-950/80 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-300">
+                  {ac.steps.length} Steps
+                </span>
+              </div>
+              <div className="p-3.5 space-y-1.5 flex-1 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <MsProductLogo product={ac.productKey} size={18} />
+                    <h3 className="text-xs font-extrabold text-[var(--text-primary)] line-clamp-1">
+                      {ac.name}
+                    </h3>
+                  </div>
+                  <p className="mt-1 text-[11px] text-[var(--text-secondary)] line-clamp-2">
+                    {ac.summary}
+                  </p>
+                </div>
+                <div className="pt-2 flex items-center justify-between text-[10px] font-bold">
+                  <span className="text-[var(--text-muted)]">~{ac.estimatedMinutes} min • {ac.deepArticles.length} Articles</span>
+                  <span className="text-emerald-600 dark:text-emerald-400">Open Guide →</span>
+                </div>
+              </div>
+            </button>
+          ))}
         </div>
       </section>
 
